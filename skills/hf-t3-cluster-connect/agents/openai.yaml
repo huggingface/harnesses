@@ -1,0 +1,4 @@
+interface:
+  display_name: "HF T3 Cluster Connect"
+  short_description: "Connect T3 Desktop to your Hugging Face cluster account"
+  default_prompt: "Use $hf-t3-cluster-connect to check my SSH setup and connect T3 Desktop to my cluster account."

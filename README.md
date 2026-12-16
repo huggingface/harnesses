@@ -23,3 +23,7 @@ Run each app’s build and test commands from its own directory.
 
 - [Harness Adapters Radar](apps/harness-adapters-radar/) compares benchmark scores, token counts and tool calls reported in model cards. [Open the dashboard](https://huggingface.co/spaces/harness-hub/harness-adapters-radar).
 - [Run Radar](apps/run-radar/) shows the training settings for each adapter and links to the sources for individual values. [Open the dashboard](https://huggingface.co/spaces/harness-hub/harness-adapter-run-radar).
+
+## T3 skills
+
+The [skills directory](skills/) contains reusable instructions for T3 Code users. Start with [HF T3 Cluster Connect](skills/hf-t3-cluster-connect/SKILL.md) to connect Desktop to your own Hugging Face cluster account. The [sharing skill](skills/share/SKILL.md) works with an existing `t3-share` installation.
