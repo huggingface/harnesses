@@ -26,4 +26,4 @@ Run each app’s build and test commands from its own directory.
 
 ## T3 skills
 
-The [skills directory](skills/) contains two skills for T3 Code. Use [HF T3 Cluster Connect](skills/hf-t3-cluster-connect/SKILL.md) to connect Desktop to your own Hugging Face cluster account. Use [Msgboard Share](skills/msgboard-share/SKILL.md) to share a thread through your configured `t3-share` CLI.
+The [skills guide](.agents/skills/README.md) covers two skills for T3 Code. Use [HF T3 Cluster Connect](.agents/skills/hf-t3-cluster-connect/SKILL.md) to connect Desktop to your own Hugging Face cluster account. Use [Msgboard Share](.agents/skills/msgboard-share/SKILL.md) to share a thread through your configured `t3-share` CLI.

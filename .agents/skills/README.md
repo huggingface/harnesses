@@ -9,7 +9,7 @@ Each directory contains a skill you can use in T3 Code. Install it on the machin
 
 ## Use the skills in this checkout
 
-Clone [huggingface/harnesses](https://github.com/huggingface/harnesses) and open it as a local project in T3 Desktop. Both `.agents/skills/` and `.claude/skills/` contain relative symlinks to the same skill directories under `skills/`.
+Clone [huggingface/harnesses](https://github.com/huggingface/harnesses) and open it as a local project in T3 Desktop. The skill files live in `.agents/skills/`. Each relative symlink in `.claude/skills/` points to the corresponding directory in `.agents/skills/`.
 
 | Task | Codex | Claude Code |
 | --- | --- | --- |
@@ -25,12 +25,12 @@ From the repository root on macOS or Linux, link the skill into your provider's 
 ```sh
 skill=hf-t3-cluster-connect
 dest="$HOME/.agents/skills"
-if [ ! -f "skills/$skill/SKILL.md" ]; then
+if [ ! -f ".agents/skills/$skill/SKILL.md" ]; then
     echo "Run this from the harnesses repository root."
 elif [ -e "$dest/$skill" ] || [ -L "$dest/$skill" ]; then
     echo "Already present at $dest/$skill. Left unchanged."
 else
-    mkdir -p "$dest" && ln -s "$PWD/skills/$skill" "$dest/$skill"
+    mkdir -p "$dest" && ln -s "$PWD/.agents/skills/$skill" "$dest/$skill"
 fi
 ```
 
