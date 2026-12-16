@@ -1,0 +1,227 @@
+{
+ "id": "harness-adapters/Qwen4-35B-A3B",
+ "path": "AsyncGRPOTrainer/harness-adapters/Qwen4-35B-A3B",
+ "trainers": [
+  "AsyncGRPOTrainer"
+ ],
+ "project": "harness-adapters",
+ "name": "Qwen4-35B-A3B",
+ "org": "Qwen",
+ "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg",
+ "hub_url": "https://huggingface.co/collections/harness-hub/qwen4-35b-a3b-harness-adapters-6b16b6b92b3f8d00f457135a",
+ "readme": "# Qwen4-35B-A3B harness adapters\n\nLoRA adapters for agent harnesses on [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (`qwen4_moe`:\n35B parameters, 3B active, gated DeltaNet + indexed attention, a per-layer n-gram embedding), trained with async GRPO.\nShared setup: [../README.md](../README.md). Every setting: [recipe.yaml](recipe.yaml).\n\n## Released adapter\n\n| Harness | Adapter | What | Result (base \u2192 adapter, under pi) |\n|---|---|---|---|\n| pi | [Qwen4-35B-A3B-pi-adapted](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted) | equal-weight soup of steps 30 and 50 of one run at effort `high`, for every effort (`low`, `high`, `xhigh`) | 0.87\u20130.98\u00d7 the output tokens per solved attempt at every effort, on Terminal-Bench 2.1 and SWE-bench Pro (hard 51); accuracy within noise. Full results in the model card |\n\n## Final setup (the released run)\n\nThe run trained on 4 B300 GPUs (vLLM on 2 with tensor parallelism, the trainer on 2), about 23 minutes per step.\n\n| | |\n|---|---|\n| Tasks | 447 tasks of the `hard` subset of [UltraTerminal](https://huggingface.co/datasets/harness-hub/UltraTerminal), picked by the base model's solve rate at effort `high` (4 attempts each): all tasks solved sometimes, a third of the always-solved and a fifth of the never-solved, per pool |\n| Harness | pi, reasoning effort `high` (thinking on), temperature 1.0 |\n| Reward | verifier 0/1; on solved rollouts + 0.2 \u00d7 clip(1 \u2212 tool calls / 30, 0, 1) \u2212 0.2 \u00d7 min(1, generated tokens / 16,384) |\n| Rollouts | 8 per task, 192 in flight, at most 16 adapter versions stale |\n| Window / output tokens per call | 65,536 / 32,768; 50 agent steps, 1,800 s per rollout |\n| Batch | gradient accumulation 64: 64 tree-packed rows of up to 65,536 tokens a step (about 40\u201345 groups) |\n| Learning rate | 2e-5, constant |\n| LoRA | r 32, \u03b1 64, on `q/k/v/o_proj` of the 10 full-attention layers; experts, gated-DeltaNet layers and vision tower frozen |\n| Steps | checkpoints every 10; the release averages steps 30 and 50 in \u0394W space (`(\u03b1/r)\u00b7B\u00b7A`), truncated back to rank 32 by SVD |\n| Model | the Hub checkpoint `849378c8`, served as is with `--tokenizer-mode hf` (vLLM's own Qwen4 tokenizer mode rejects its chat requests) |\n| TRL | main, with tree packing for Qwen4 ([#8604](https://github.com/huggingface/trl/pull/8604)) and its Triton sparse attention for the indexed layers ([#8837](https://github.com/huggingface/trl/pull/8837)); both now merged: main at `7681bb5a` or later (the run used main `6446a536` with #8837 before its merge) |\n| Transformers / vLLM | main `4f428dd6` / nightly `486a9b17` (0.35.0rc1.dev384), tool parser `qwen3_xml`, reasoning parser `qwen3` |\n| vLLM flags | `--tokenizer-mode hf --kernel-config.enable_flashinfer_autotune=false --disable-custom-all-reduce`; the trainer runs with `USE_HUB_KERNELS=NO` |\n\nWhat mattered:\n- **Gradient accumulation 64.** The same run at 16 (about 10 groups a step) stayed within noise of the base at step 50;\n  the release comes from the run at 64.\n- **Task selection.** Of the 1,103 tasks, the base never solved 425 and always solved 343 in 4 attempts: groups of 8\n  with no advantage. On the kept 447, about 40% of groups are predicted to have none.\n- **The soup.** Single checkpoints traded accuracy for tokens from one step to the next and helped at one effort\n  more than another; the average of steps 30 and 50 saved tokens at all three.\n- **vLLM cold start.** FlashInfer's MoE autotuning re-runs per layer and pushed the first start past 20 minutes:\n  turn it off, or raise `VLLM_READY_TIMEOUT_S` (the run used 2,700 s).\n\n## HF Jobs scripts (earlier setup, not the released run)\n\n`train_hf_jobs.sh` and `eval_hf_jobs.sh` run the earlier version of this recipe on h200x2: thinking off,\ntemperature 0.8, a 32,768-token window, gradient accumulation 16, UltraTerminal's 1,726 trainable rows, TRL #8604's\nhead as a wheel, and a `qwen4_exp` serve copy for an older vLLM nightly. **Not run on GPUs.** The released setup does\nnot fit HF Jobs: at a 65,536-token window the trainer took about 174 GiB, more than an H200 has.\n\n```sh\nBUCKET=<you>/<bucket> HARNESSES=pi MAX_STEPS=2 N_TASKS=16 NUM_GENERATIONS=4 GRAD_ACCUM=2 MAX_INFLIGHT=8 bash train_hf_jobs.sh\nBUCKET=<you>/<bucket> bash train_hf_jobs.sh\nBUCKET=<you>/<bucket> BENCH=tbfull POLICIES=\"/outputs/runs/<run>/checkpoint-50@pi\" bash eval_hf_jobs.sh\n```\n\n| Variable | Pick | Default |\n|---|---|---|\n| `HARNESSES` | `pi`, `hermes`, `opencode`, one h200x2 job each | all three |\n| `THINKING` | `0` (off) or `1` (half the window as output per call; not run) | `0` |\n| `N_TASKS` | UltraTerminal rows, pools interleaved | 1,726 |\n| `GRAD_ACCUM`, `TOKEN_BUDGET`, `MAX_STEPS` | batch, window, length | 16, 32,768, 1,000 |\n| `BENCH` (eval) | `tbfull`, `sbp` (needs `harness-hub` read access), `tb` (18 tasks) | `tbfull` |\n\nWhat the scripts do for Qwen4:\n- **Prepare on the job.** [prepare_and_launch.py](prepare_and_launch.py) downloads the checkpoint, writes the serve\n  copy ([prepare_model.py](prepare_model.py): `qwen4_moe` renamed `qwen4_exp`, the checkpoint's `tokenizer-compat/`\n  as tokenizer) and the tasks ([prepare_data.py](prepare_data.py): pinned archives, SHA-256 checked, cyber images\n  shortened to Docker Hub's same digest), then runs the launcher.\n- **n-gram table on the CPU.** `--ngram-on-cpu` keeps the frozen 38 GiB n-gram embedding in host memory, as vLLM does.\n- **vLLM adapter slots on attention only.** `--lora-target-modules q_proj k_proj v_proj o_proj`: by default vLLM holds\n  a slot for every expert (156 GiB instead of about 70).\n- **Training script.** [async_grpo_harbor.py](async_grpo_harbor.py), TRL main's harness trainer, adds\n  `--enable-thinking` and `--ngram-on-cpu`.\n\n## Known limitations\n\n- The checkpoint's 31 multi-token-prediction tensors are not loaded by the trainer.\n- Qwen4 has no sequence-classification mapping, so RewardTrainer cannot load it the standard way.\n- The 447-task list is not published: it comes from a per-task difficulty sweep of the base model, reproducible with\n  the selection rule above.\n",
+ "files": {
+  "train_hf_jobs.sh": "#!/bin/bash\n# Qwen4-35B-A3B harness adapters on HF Jobs: one h200x2 job per harness, each with one vLLM (GPU 0) serving the base and\n# the adapter versions, and one LoRA AsyncGRPO trainer (GPU 1).\n#\n# The Qwen3.8-27B recipe's settings (safeagents, thinking off, one job per harness) on UltraTerminal, with what Qwen4\n# needs, as the Inkling 2 Mini recipe does for Inkling:\n#   - the job runs prepare_and_launch.py, which writes the serve copy (prepare_model.py: `qwen4_exp` config,\n#     compatibility tokenizer, for vLLM and the trainer) and UltraTerminal's 1,726 trainable tasks (prepare_data.py) on\n#     the job's disk, then runs launcher_train.py on them\n#   - TRL at the head of huggingface/trl#8604, which tree-packs Qwen4-Exp (n-gram shift, PLE convolution and indexer\n#     selection along each rollout's own path), built here into a wheel the job installs over the launcher's TRL; the\n#     trainer gets transformers main (Qwen4 tree packing needs >=5.25)\n#   - vLLM: the 46e324e5 nightly, which serves Qwen4Exp with runtime LoRA, in its own venv with transformers 5.24.1\n#   - LoRA on the full-attention layers' q/k/v/o projections, and vLLM's adapter slots on those only\n#     (--lora-target-modules): by default vLLM also holds a slot for every expert, which took it from about 70 to\n#     156 GiB on a B300, more than an H200 has\n#   - the trainer keeps the frozen 38 GiB n-gram embedding table in host memory (--ngram-on-cpu), as vLLM does: the\n#     other 66 GiB of weights stay on the GPU\n#   - a 32768-token window (TOKEN_BUDGET), as Inkling 2 Mini's on an H200 trainer; the B300 scripts used 65536\n#   - 16 gradient-accumulation steps: a step is 16 tree-packed rows of up to TOKEN_BUDGET tokens, each holding whole\n#     groups whose rollouts share their prefixes\n#\n#   BUCKET=<you>/<bucket> bash train_hf_jobs.sh                         pi, hermes and opencode, one job each\n#   BUCKET=<you>/<bucket> HARNESSES=pi MAX_STEPS=2 N_TASKS=16 NUM_GENERATIONS=4 GRAD_ACCUM=2 MAX_INFLIGHT=8 \\\n#       bash train_hf_jobs.sh                                            smoke run (16 tasks: TRL stops after as many\n#                                                                        all-equal-reward groups in a row as there are tasks)\n#\n#   HARNESSES     pi, hermes and/or opencode (default all three), one job each\n#   THINKING      0 (default, the chat template's thinking off) or 1 (TOKEN_BUDGET / 2 output tokens a call)\n#   N_TASKS       UltraTerminal tasks to train on, in prepare_data.py's interleaved order (default all 1726)\n#   MIX_SPLIT     `REPO:N` of a Hub Harbor split mixed in, default none\n#   TRAIN_EXTRA   more training-script options, e.g. \"--resume-from-checkpoint /outputs/runs/<run>/checkpoint-N\"\n#\n# Runs, logs and checkpoints go to the bucket: /outputs/runs/<run>/checkpoint-N (adapter only), /outputs/logs/<job>/.\n# Submitting needs git, uv and the hf CLI, logged in with a token that can run Jobs; the job gets that token as HF_TOKEN,\n# which the HF sandboxes the tasks run in also use.\nset -euo pipefail\n\nBUCKET=\"${BUCKET:?set BUCKET=<your user>/<bucket>, the bucket the job mounts on /outputs}\"\nHARNESSES=\"${HARNESSES:-pi hermes opencode}\"\nN_TASKS=\"${N_TASKS:-1726}\"\nMIX_SPLIT=\"${MIX_SPLIT:-}\"\nLEARNING_RATE=\"${LEARNING_RATE:-2e-5}\"\nNUM_GENERATIONS=\"${NUM_GENERATIONS:-8}\"\nMAX_INFLIGHT=\"${MAX_INFLIGHT:-64}\"\nMAX_STALENESS=\"${MAX_STALENESS:-16}\"\nGRAD_ACCUM=\"${GRAD_ACCUM:-16}\"\nTOKEN_BUDGET=\"${TOKEN_BUDGET:-32768}\"\nMAX_STEPS=\"${MAX_STEPS:-1000}\"\nLORA_R=\"${LORA_R:-32}\"\nLORA_TARGETS=\"${LORA_TARGETS:-q_proj,k_proj,v_proj,o_proj}\"\nTHINKING=\"${THINKING:-0}\"\nTRAIN_EXTRA=\"${TRAIN_EXTRA:-}\"\nJOB_TIMEOUT=\"${JOB_TIMEOUT:-72h}\"\nMODEL_REVISION=\"${MODEL_REVISION:-849378c8db0d4537b7c6731738147378729d8920}\"\nTRANSFORMERS_COMMIT=\"${TRANSFORMERS_COMMIT:-58ce8a787d82f3713681921ccd7af29cf2c1d038}\"\nTRL_REF=\"${TRL_REF:-f749d9b7c31dad7254d8da1c2f7f0eed72625cc7}\"  # the head of huggingface/trl#8604\nVLLM_COMMIT=\"${VLLM_COMMIT:-46e324e5827bcdabe84275a6caef070ba1be84ad}\"\nif [ \"$THINKING\" = 1 ]; then\n    CHAT_KWARGS='{\"enable_thinking\": true}'; MAX_OUTPUT_TOKENS=$((TOKEN_BUDGET / 2)); THINKING_ARGS=(--enable-thinking)\nelse\n    CHAT_KWARGS='{\"enable_thinking\": false}'; MAX_OUTPUT_TOKENS=8192; THINKING_ARGS=(--no-responses-thinking)\nfi\nMIX_ARGS=()\n[ -n \"$MIX_SPLIT\" ] && MIX_ARGS=(--mix-split \"$MIX_SPLIT\")\nMAX_NUM_SEQS=$((2 * MAX_INFLIGHT))\nMAX_LORAS=$((MAX_STALENESS + 2))\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nSCRIPTS=\"$HERE/../scripts\"\nDEST=\"hf://buckets/$BUCKET/qwen4\"\n\n# TRL at the PR's head (fetched through the PR's ref: GitHub serves a PR's commits there), as a wheel the launcher\n# installs over its own TRL (--trl-wheel)\nWORK=\"$(mktemp -d)\"\ntrap 'rm -rf \"$WORK\"' EXIT\ngit init -q \"$WORK/trl\"\ngit -C \"$WORK/trl\" fetch -q https://github.com/huggingface/trl \"pull/8604/head\"\ngit -C \"$WORK/trl\" checkout -q \"$TRL_REF\"\nuv build -q --wheel --out-dir \"$WORK/dist\" \"$WORK/trl\"\nWHEEL=\"$(basename \"$WORK\"/dist/trl-*.whl)\"\n\n# What the job reads from the bucket, mounted on /outputs: qwen4/ keeps this recipe's copies apart from other recipes'\nhf buckets cp \"$WORK/dist/$WHEEL\" \"$DEST/$WHEEL\"\nfor f in \"$SCRIPTS/launcher_train.py\" \"$SCRIPTS/atif_harbor.py\" \\\n    \"$HERE/prepare_model.py\" \"$HERE/prepare_data.py\" \"$HERE/async_grpo_harbor.py\"; do\n    hf buckets cp \"$f\" \"$DEST/$(basename \"$f\")\"\ndone\n\nfor HARNESS in $HARNESSES; do\n    # triton 3.7.1: 3.6.0's gated-DeltaNet backward is wrong on Hopper (fla #640)\n    hf jobs uv run --detach \\\n        --flavor h200x2 --image huggingface/trl --secrets HF_TOKEN --timeout \"$JOB_TIMEOUT\" \\\n        --env PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \\\n        --volume \"hf://buckets/$BUCKET:/outputs\" \\\n        \"$HERE/prepare_and_launch.py\" -- \\\n        --scripts /outputs/qwen4 --launcher train --revision \"$MODEL_REVISION\" \\\n        --data-root /outputs --trl-wheel \"/outputs/qwen4/$WHEEL\" --vllm-commit \"$VLLM_COMMIT\" \\\n        --pip-install \"transformers@git+https://github.com/huggingface/transformers@$TRANSFORMERS_COMMIT triton==3.7.1 safeagents@git+https://github.com/huggingface/safeagents@5e683fa atif-scan==0.8.15 rich markdown-it-py mdurl pygments\" \\\n        --harness \"$HARNESS\" --n-tasks \"$N_TASKS\" ${MIX_ARGS[@]+\"${MIX_ARGS[@]}\"} --interleave \\\n        --sandbox hf-sandbox --expose gradio \\\n        --vllm-device 0 --train-device 1 \\\n        --tool-call-parser qwen3_xml --reasoning-parser qwen3 --max-model-len \"$TOKEN_BUDGET\" \\\n        --vllm-extra-args=\"--max-num-seqs $MAX_NUM_SEQS --lora-target-modules ${LORA_TARGETS//,/ } --default-chat-template-kwargs '$CHAT_KWARGS'\" \\\n        --max-inflight \"$MAX_INFLIGHT\" --max-lora-rank \"$LORA_R\" --max-loras \"$MAX_LORAS\" \\\n        --max-output-tokens \"$MAX_OUTPUT_TOKENS\" \"${THINKING_ARGS[@]}\" \\\n        --ngram-on-cpu \\\n        --reward-key correctness,reward --num-generations \"$NUM_GENERATIONS\" \\\n        --gradient-accumulation-steps \"$GRAD_ACCUM\" --max-staleness \"$MAX_STALENESS\" --token-budget \"$TOKEN_BUDGET\" \\\n        --max-completion-length \"$MAX_OUTPUT_TOKENS\" --agent-step-limit 50 --agent-timeout 1800 --temperature 0.8 \\\n        --lora-r \"$LORA_R\" --lora-target-modules \"$LORA_TARGETS\" \\\n        --learning-rate \"$LEARNING_RATE\" --tool-efficiency-weight 0.1 \\\n        --safeagents --safeagents-plugin /outputs/qwen4/atif_harbor.py:checks \\\n        --max-steps \"$MAX_STEPS\" --save-steps 10 --save-total-limit 0 $TRAIN_EXTRA\ndone\n",
+  "eval_hf_jobs.sh": "#!/bin/bash\n# Evaluate Qwen4-35B-A3B policies on HF Jobs (1x H200). One vLLM serves the base and every listed adapter at runtime\n# (launcher_eval.py --eval-lora), as training serves them, on the serve copy prepare_and_launch.py writes on the job:\n# merging would need transformers' qwen4_exp in the merge step and write a 70 GB model per checkpoint.\n#\n#   BENCH     sbp (SWE-bench Pro v2 HARD-51), tbfull (Terminal-Bench 2.1, all 89 tasks) or tb (its 18-task 20% sample,\n#             as the Qwen3.8-27B recipe)\n#   POLICIES  space-separated `<checkpoint>@<harnesses>`; `base` is the model itself. Default: the base under pi,\n#             hermes and opencode\n#   THINKING  0 (default, as training) or 1\n#   TAG       suffix of the eval/ folders, default <bench>-nothink or <bench>-think\n#\n#   BUCKET=<you>/<bucket> BENCH=tbfull bash eval_hf_jobs.sh                               the base, three harnesses\n#   BUCKET=<you>/<bucket> BENCH=tbfull \\\n#       POLICIES=\"/outputs/runs/<run>/checkpoint-50@pi /outputs/runs/<run>/checkpoint-100@pi\" bash eval_hf_jobs.sh\n#\n# Results: /outputs/eval/<policy>_<tag>/ in the bucket. Rerunning the same command evaluates only the pairs with no\n# grade yet.\nset -euo pipefail\n\nBUCKET=\"${BUCKET:?set BUCKET=<your user>/<bucket>, the bucket the job mounts on /outputs}\"\nBENCH=\"${BENCH:?BENCH=sbp, tbfull or tb}\"\nPOLICIES=\"${POLICIES:-base@pi,hermes,opencode}\"\nTHINKING=\"${THINKING:-0}\"\nMAX_INFLIGHT=\"${MAX_INFLIGHT:-32}\"\nMAX_MODEL_LEN=\"${MAX_MODEL_LEN:-131072}\"\nJOB_TIMEOUT=\"${JOB_TIMEOUT:-14h}\"\nMODEL_REVISION=\"${MODEL_REVISION:-849378c8db0d4537b7c6731738147378729d8920}\"\nVLLM_COMMIT=\"${VLLM_COMMIT:-46e324e5827bcdabe84275a6caef070ba1be84ad}\"\nSERVE_DIR=/tmp/Qwen4-35B-A3B  # where prepare_and_launch.py writes the serve copy on the job\nif [ \"$THINKING\" = 1 ]; then\n    CHAT_KWARGS='{\"enable_thinking\": true}'; MAX_OUTPUT_TOKENS=\"${MAX_OUTPUT_TOKENS:-32768}\"; MODE=think\nelse\n    CHAT_KWARGS='{\"enable_thinking\": false}'; MAX_OUTPUT_TOKENS=\"${MAX_OUTPUT_TOKENS:-8192}\"; MODE=nothink\nfi\ncase \"$BENCH\" in\n    sbp)\n        TAG=\"${TAG:-sbp-hard51-$MODE}\"\n        BENCH_ARGS=(--split harness-hub/swebench-pro-v2-hard51-harbor --n-tasks 51 --sandbox-memory-mb 4096\n            --agent-step-limit 100 --agent-timeout 7200)\n        ;;\n    tbfull)\n        TAG=\"${TAG:-tb21-full-$MODE}\"\n        BENCH_ARGS=(--split harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb\n            --n-tasks 1000 --sandbox-memory-mb 8192 --agent-step-limit 100 --agent-timeout 3600)\n        ;;\n    tb)\n        TAG=\"${TAG:-tb21-20pct-$MODE}\"\n        BENCH_ARGS=(--split harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb\n            --difficulty easy:1,medium:11,hard:6 --n-tasks 18 --sandbox-memory-mb 8192\n            --agent-step-limit 100 --agent-timeout 3600)\n        ;;\n    *)\n        echo \"unknown BENCH=$BENCH: sbp, tbfull or tb\" >&2\n        exit 1\n        ;;\nesac\nread -r -a POLICY_LIST <<< \"${POLICIES//base@/$SERVE_DIR@}\"\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nSCRIPTS=\"$HERE/../scripts\"\nDEST=\"hf://buckets/$BUCKET/qwen4\"\n\n# What the job reads from the bucket, mounted on /outputs\nfor f in \"$SCRIPTS/launcher_eval.py\" \"$SCRIPTS/evaluate_harbor.py\" \"$HERE/prepare_model.py\"; do\n    hf buckets cp \"$f\" \"$DEST/$(basename \"$f\")\"\ndone\n\n# `--thinking` keeps vLLM's chat-template default, which --default-chat-template-kwargs sets for every request\nhf jobs uv run --detach \\\n    --flavor h200 --image huggingface/trl --secrets HF_TOKEN --timeout \"$JOB_TIMEOUT\" \\\n    --volume \"hf://buckets/$BUCKET:/outputs\" \\\n    \"$HERE/prepare_and_launch.py\" -- \\\n    --scripts /outputs/qwen4 --launcher eval --revision \"$MODEL_REVISION\" --serve-dir \"$SERVE_DIR\" \\\n    --data-root /outputs --vllm-commit \"$VLLM_COMMIT\" \\\n    --eval-lora --eval-checkpoints \"${POLICY_LIST[@]}\" --eval-tag \"$TAG\" \"${BENCH_ARGS[@]}\" \\\n    --sandbox hf-sandbox --expose gradio --max-inflight \"$MAX_INFLIGHT\" --max-model-len \"$MAX_MODEL_LEN\" \\\n    --vllm-device 0 \\\n    --tool-call-parser qwen3_xml --reasoning-parser qwen3 --thinking --max-output-tokens \"$MAX_OUTPUT_TOKENS\" \\\n    --vllm-extra-args=\"--max-num-seqs $((2 * MAX_INFLIGHT)) --lora-target-modules q_proj k_proj v_proj o_proj --default-chat-template-kwargs '$CHAT_KWARGS'\"\n",
+  "recipe.yaml": "meta:\n  title: \"Qwen4-35B-A3B harness adapters\"\n  project: harness-adapters\n  trainer: AsyncGRPOTrainer\n  model_id: Qwen/Qwen4-35B-A3B\n  description: \"LoRA adapters for agent harnesses on Qwen4-35B-A3B (qwen4_moe), trained with async GRPO. Released: Qwen4-35B-A3B-pi-adapted, a soup of steps 30 and 50 of a pi run at effort high (447 UltraTerminal hard tasks, gradient accumulation 64, a tool and length reward, TRL main with Qwen4 tree packing and sparse attention, 4 B300 GPUs), for every effort. The HF Jobs scripts run the earlier thinking-off setup on h200x2.\"\n  tags: [lora, agentic-rl, harbor, safeagents, multi-harness, moe]\n  harnesses: [pi, hermes, opencode]\n  date_added: 2026-12-04\n  date_updated: 2026-12-09\n\nhardware:\n  hf_jobs: \"h200x2 per harness, 32768-token window (the earlier setup); evals on h200\"   # vLLM on GPU 0, the trainer on GPU 1\n\nmodel:\n  checkpoint: \"Qwen/Qwen4-35B-A3B@849378c8db0d4537b7c6731738147378729d8920 (qwen4_moe, 33 SafeTensors shards, ~106 GiB)\"\n  released_run: \"the checkpoint as is, served with --tokenizer-mode hf (HF tokenizer and Jinja chat template, as the trainer)\"\n  serve_copy_hf_jobs: \"prepare_model.py, run on the job by prepare_and_launch.py: the checkpoint's weights (symlinked), config renamed qwen4_moe -> qwen4_exp, tokenizer-compat/ as the tokenizer\"\n\ndatasets:\n  train:\n    - \"harness-hub/UltraTerminal (released run): 447 tasks of its hard subset, kept by the base model's solve rate at effort high (4 attempts): tasks solved sometimes, a third of the always-solved and a fifth of the never-solved, per pool\"\n    - \"harness-hub/UltraTerminal@59c283d557bf0605bb345cef6d5521bc93948484 (HF Jobs scripts): the 1,726 rows the inventory does not exclude from training (1,000 cyber_authorization, 502 knowledge_work, 210 business_automation, 14 coding_additions), as Harbor task folders written on the job by prepare_data.py, pools interleaved\"\n  eval:\n    tbfull: \"harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, all 89 tasks, 3600 s and 100 steps\"\n    tb: \"harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 18 tasks (20%), 3600 s and 100 steps\"\n    sbp: \"harness-hub/swebench-pro-v2-hard51-harbor, 7200 s and 100 steps\"\n\nhyperparameters:   # the released run\n  harness: pi\n  hardware: \"4 B300 GPUs: vLLM on 2 (tensor parallel), the trainer on 2; ~23 min per step\"   # the trainer took ~174 GiB at a 65536-token window\n  reasoning_effort: high          # thinking on\n  temperature: 1.0\n  lora_r: 32\n  lora_alpha: 64\n  lora_target_modules: [q_proj, k_proj, v_proj, o_proj]   # the 10 full-attention layers; experts, gated DeltaNet and vision frozen\n  learning_rate: 2.0e-5           # constant\n  num_generations: 8\n  gradient_accumulation_steps: 64 # tree-packed rows of up to token_budget tokens a step (~40-45 groups)\n  max_staleness: 16\n  max_inflight: 192\n  max_completion_length: 32768\n  max_model_len: 65536\n  token_budget: 65536\n  agent_step_limit: 50\n  agent_timeout_s: 1800\n  verifier_timeout_s: 300\n  reward: \"verifier 0/1; on solved rollouts + 0.2 x clip(1 - tool calls / 30, 0, 1) - 0.2 x min(1, generated tokens / 16384)\"\n  save_steps: 10\n  release: \"0.5 x step 30 + 0.5 x step 50, averaged in delta-W space ((alpha/r) B A), truncated SVD back to rank 32\"\n  tree_packing: true              # huggingface/trl#8604 + #8837 (Triton sparse attention for the indexed layers)\n\nhf_jobs_scripts:   # train_hf_jobs.sh's defaults: the earlier setup, not run on GPUs\n  thinking: false\n  temperature: 0.8\n  gradient_accumulation_steps: 16\n  max_inflight: 64\n  max_completion_length: 8192\n  token_budget: 32768\n  tool_efficiency_weight: 0.1\n  max_steps: 1000\n  tasks: \"UltraTerminal@59c283d5, the 1,726 rows the inventory does not exclude from training\"\n  ngram_on_cpu: true   # the frozen 38 GiB n-gram embedding table in host memory, as vLLM keeps it\n\nvllm:\n  released_run: \"nightly 486a9b171d0e956e25d4883b3dcd9e4a6f92fa1e (0.35.0rc1.dev384)\"\n  released_run_args: [--tokenizer-mode hf, --kernel-config.enable_flashinfer_autotune=false, --disable-custom-all-reduce, --enable-prefix-caching, \"--default-chat-template-kwargs '{\\\"enable_thinking\\\": true, \\\"reasoning_effort\\\": \\\"high\\\"}'\"]\n  hf_jobs_wheel: \"46e324e5827bcdabe84275a6caef070ba1be84ad (0.34.1rc1.dev212): Qwen4ExpForConditionalGeneration with runtime LoRA\"\n  hf_jobs_args: [\"--lora-target-modules q_proj k_proj v_proj o_proj\", \"--default-chat-template-kwargs '{\\\"enable_thinking\\\": false}'\"]\n  tool_call_parser: qwen3_xml\n  reasoning_parser: qwen3\n\ntransformers:\n  released_run: \"main@4f428dd6e41c4f76c9229084236006475246fbf7\"   # trainer: USE_HUB_KERNELS=NO\n  hf_jobs_trainer: \"main@58ce8a787d82f3713681921ccd7af29cf2c1d038 (5.27.0.dev0)\"\n  hf_jobs_vllm: \"5.24.1\"\n\ntrl:\n  commit: 7681bb5a125ba621c71dcf8b6811631226270705   # main with Qwen4 tree packing (#8604) and its sparse attention (#8837)\n  pr: 8837\n  released_run: \"main@6446a536 with huggingface/trl#8837 at f3c0cdf8, before its merge\"\n  hf_jobs: f749d9b7c31dad7254d8da1c2f7f0eed72625cc7   # train_hf_jobs.sh builds #8604's head into a wheel (--trl-wheel)\n\nprovenance:\n  released:\n    pi-adapted: {repo: harness-hub/Qwen4-35B-A3B-pi-adapted, step: \"soup of 30 and 50\"}\n  hf_jobs: \"train_hf_jobs.sh and eval_hf_jobs.sh: arguments checked on CPU through hf jobs uv run, prepare_and_launch.py, the launchers and the training script; not run on HF Jobs\"\n  status: released\n\nscripts:\n  train: {hf_jobs: train_hf_jobs.sh}\n  eval: {hf_jobs: eval_hf_jobs.sh}\n\n# What the command builder on the recipes site offers. Each option is an environment variable of the script it runs.\nbuilder:\n  verified: {hf_jobs: false}   # the HF Jobs scripts are not run; the released run was on B300 GPUs\n  train:\n    - env: HARNESS\n      label: Harnesses\n      choices: [pi, hermes, opencode]\n      multi: true                # one job per harness: HARNESSES=\"...\"\n      hf_jobs_env: HARNESSES\n      platforms: [hf_jobs]\n  eval:\n    - env: BENCH\n      label: Benchmark\n      choices: [tbfull, sbp, tb]\n    - env: POLICIES\n      label: Policies\n      input: true\n      default: \"base@pi,hermes,opencode\"\n"
+ },
+ "other_files": [
+  "async_grpo_harbor.py",
+  "prepare_and_launch.py",
+  "prepare_data.py",
+  "prepare_model.py"
+ ],
+ "hf_jobs_scripts": {
+  "thinking": false,
+  "temperature": 0.8,
+  "gradient_accumulation_steps": 16,
+  "max_inflight": 64,
+  "max_completion_length": 8192,
+  "token_budget": 32768,
+  "tool_efficiency_weight": 0.1,
+  "max_steps": 1000,
+  "tasks": "UltraTerminal@59c283d5, the 1,726 rows the inventory does not exclude from training",
+  "ngram_on_cpu": true
+ },
+ "meta": {
+  "title": "Qwen4-35B-A3B harness adapters",
+  "project": "harness-adapters",
+  "trainer": "AsyncGRPOTrainer",
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "description": "LoRA adapters for agent harnesses on Qwen4-35B-A3B (qwen4_moe), trained with async GRPO. Released: Qwen4-35B-A3B-pi-adapted, a soup of steps 30 and 50 of a pi run at effort high (447 UltraTerminal hard tasks, gradient accumulation 64, a tool and length reward, TRL main with Qwen4 tree packing and sparse attention, 4 B300 GPUs), for every effort. The HF Jobs scripts run the earlier thinking-off setup on h200x2.",
+  "tags": [
+   "lora",
+   "agentic-rl",
+   "harbor",
+   "safeagents",
+   "multi-harness",
+   "moe"
+  ],
+  "harnesses": [
+   "pi",
+   "hermes",
+   "opencode"
+  ],
+  "date_added": "2026-12-04",
+  "date_updated": "2026-12-09"
+ },
+ "hardware": {
+  "hf_jobs": "h200x2 per harness, 32768-token window (the earlier setup); evals on h200"
+ },
+ "model": {
+  "checkpoint": "Qwen/Qwen4-35B-A3B@849378c8db0d4537b7c6731738147378729d8920 (qwen4_moe, 33 SafeTensors shards, ~106 GiB)",
+  "released_run": "the checkpoint as is, served with --tokenizer-mode hf (HF tokenizer and Jinja chat template, as the trainer)",
+  "serve_copy_hf_jobs": "prepare_model.py, run on the job by prepare_and_launch.py: the checkpoint's weights (symlinked), config renamed qwen4_moe -> qwen4_exp, tokenizer-compat/ as the tokenizer"
+ },
+ "datasets": {
+  "train": [
+   "harness-hub/UltraTerminal (released run): 447 tasks of its hard subset, kept by the base model's solve rate at effort high (4 attempts): tasks solved sometimes, a third of the always-solved and a fifth of the never-solved, per pool",
+   "harness-hub/UltraTerminal@59c283d557bf0605bb345cef6d5521bc93948484 (HF Jobs scripts): the 1,726 rows the inventory does not exclude from training (1,000 cyber_authorization, 502 knowledge_work, 210 business_automation, 14 coding_additions), as Harbor task folders written on the job by prepare_data.py, pools interleaved"
+  ],
+  "eval": {
+   "tbfull": "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, all 89 tasks, 3600 s and 100 steps",
+   "tb": "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 18 tasks (20%), 3600 s and 100 steps",
+   "sbp": "harness-hub/swebench-pro-v2-hard51-harbor, 7200 s and 100 steps"
+  }
+ },
+ "hyperparameters": {
+  "harness": "pi",
+  "hardware": "4 B300 GPUs: vLLM on 2 (tensor parallel), the trainer on 2; ~23 min per step",
+  "reasoning_effort": "high",
+  "temperature": 1.0,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "learning_rate": 2e-05,
+  "num_generations": 8,
+  "gradient_accumulation_steps": 64,
+  "max_staleness": 16,
+  "max_inflight": 192,
+  "max_completion_length": 32768,
+  "max_model_len": 65536,
+  "token_budget": 65536,
+  "agent_step_limit": 50,
+  "agent_timeout_s": 1800,
+  "verifier_timeout_s": 300,
+  "reward": "verifier 0/1; on solved rollouts + 0.2 x clip(1 - tool calls / 30, 0, 1) - 0.2 x min(1, generated tokens / 16384)",
+  "save_steps": 10,
+  "release": "0.5 x step 30 + 0.5 x step 50, averaged in delta-W space ((alpha/r) B A), truncated SVD back to rank 32",
+  "tree_packing": true
+ },
+ "vllm": {
+  "released_run": "nightly 486a9b171d0e956e25d4883b3dcd9e4a6f92fa1e (0.35.0rc1.dev384)",
+  "released_run_args": [
+   "--tokenizer-mode hf",
+   "--kernel-config.enable_flashinfer_autotune=false",
+   "--disable-custom-all-reduce",
+   "--enable-prefix-caching",
+   "--default-chat-template-kwargs '{\"enable_thinking\": true, \"reasoning_effort\": \"high\"}'"
+  ],
+  "hf_jobs_wheel": "46e324e5827bcdabe84275a6caef070ba1be84ad (0.34.1rc1.dev212): Qwen4ExpForConditionalGeneration with runtime LoRA",
+  "hf_jobs_args": [
+   "--lora-target-modules q_proj k_proj v_proj o_proj",
+   "--default-chat-template-kwargs '{\"enable_thinking\": false}'"
+  ],
+  "tool_call_parser": "qwen3_xml",
+  "reasoning_parser": "qwen3"
+ },
+ "transformers": {
+  "released_run": "main@4f428dd6e41c4f76c9229084236006475246fbf7",
+  "hf_jobs_trainer": "main@58ce8a787d82f3713681921ccd7af29cf2c1d038 (5.27.0.dev0)",
+  "hf_jobs_vllm": "5.24.1"
+ },
+ "trl": {
+  "commit": "7681bb5a125ba621c71dcf8b6811631226270705",
+  "pr": 8837,
+  "released_run": "main@6446a536 with huggingface/trl#8837 at f3c0cdf8, before its merge",
+  "hf_jobs": "f749d9b7c31dad7254d8da1c2f7f0eed72625cc7"
+ },
+ "scripts": {
+  "train": {
+   "hf_jobs": "train_hf_jobs.sh"
+  },
+  "eval": {
+   "hf_jobs": "eval_hf_jobs.sh"
+  }
+ },
+ "builder": {
+  "verified": {
+   "hf_jobs": false
+  },
+  "train": [
+   {
+    "env": "HARNESS",
+    "label": "Harnesses",
+    "choices": [
+     "pi",
+     "hermes",
+     "opencode"
+    ],
+    "multi": true,
+    "hf_jobs_env": "HARNESSES",
+    "platforms": [
+     "hf_jobs"
+    ]
+   }
+  ],
+  "eval": [
+   {
+    "env": "BENCH",
+    "label": "Benchmark",
+    "choices": [
+     "tbfull",
+     "sbp",
+     "tb"
+    ]
+   },
+   {
+    "env": "POLICIES",
+    "label": "Policies",
+    "input": true,
+    "default": "base@pi,hermes,opencode"
+   }
+  ]
+ },
+ "space": "trl-lib/trl-recipes",
+ "shared_files": [
+  "async_grpo_harbor.py",
+  "atif_harbor.py",
+  "atif_smoldataenvs.py",
+  "atif_traj2envs.py",
+  "eval_sweep.py",
+  "evaluate_harbor.py",
+  "launcher_eval.py",
+  "launcher_train.py",
+  "release_adapters.py",
+  "slurm_setup.sh"
+ ],
+ "urls": {
+  "html": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Qwen4-35B-A3B/index.html",
+  "markdown": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Qwen4-35B-A3B/index.md",
+  "json": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Qwen4-35B-A3B/recipe.json",
+  "yaml": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Qwen4-35B-A3B/recipe.yaml",
+  "hub_blob_markdown": "https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Qwen4-35B-A3B/index.md",
+  "hub_raw_markdown": "https://huggingface.co/spaces/trl-lib/trl-recipes/raw/main/recipes/harness-adapters/Qwen4-35B-A3B/index.md",
+  "hub_raw_yaml": "https://huggingface.co/spaces/trl-lib/trl-recipes/raw/main/recipes/harness-adapters/Qwen4-35B-A3B/recipe.yaml",
+  "hub_tree": "https://huggingface.co/spaces/trl-lib/trl-recipes/tree/main/recipes/harness-adapters/Qwen4-35B-A3B",
+  "rel_html": "recipes/harness-adapters/Qwen4-35B-A3B/index.html",
+  "rel_markdown": "recipes/harness-adapters/Qwen4-35B-A3B/index.md",
+  "rel_json": "recipes/harness-adapters/Qwen4-35B-A3B/recipe.json",
+  "rel_yaml": "recipes/harness-adapters/Qwen4-35B-A3B/recipe.yaml"
+ },
+ "commands": {
+  "train": {
+   "hf_jobs": {
+    "script": "train_hf_jobs.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "h200x2 per harness, 32768-token window (the earlier setup); evals on h200",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/Qwen4-35B-A3B\nBUCKET=\"<your user>/<bucket>\" bash train_hf_jobs.sh"
+   }
+  },
+  "eval": {
+   "hf_jobs": {
+    "script": "eval_hf_jobs.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "h200x2 per harness, 32768-token window (the earlier setup); evals on h200",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/Qwen4-35B-A3B\nBENCH=tbfull \\\nPOLICIES=base@pi,hermes,opencode \\\nBUCKET=\"<your user>/<bucket>\" \\\nbash eval_hf_jobs.sh"
+   }
+  }
+ }
+}

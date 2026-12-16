@@ -1,0 +1,240 @@
+{
+ "id": "harness-adapters/Nanbeige4.3-3B",
+ "path": "AsyncGRPOTrainer/harness-adapters/Nanbeige4.3-3B",
+ "trainers": [
+  "AsyncGRPOTrainer"
+ ],
+ "project": "harness-adapters",
+ "name": "Nanbeige4.3-3B",
+ "org": "Nanbeige",
+ "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/646f0d118ff94af23bc44aab/GXHCollpMRgvYqUXQ2BQ7.png",
+ "hub_url": null,
+ "meta": {
+  "title": "Nanbeige4.3-3B harness adapter for pi",
+  "project": "harness-adapters",
+  "trainer": "AsyncGRPOTrainer",
+  "model_id": "Nanbeige/Nanbeige4.3-3B",
+  "description": "Train a LoRA adapter for pi with async GRPO on UltraTerminal. With a binary reward and thinking enabled, the original step-40 adapter raised Terminal-Bench 2.1 pass@1 from 46.0% to 58.0%.",
+  "tags": [
+   "lora",
+   "agentic-rl",
+   "harbor",
+   "safeagents"
+  ],
+  "harnesses": [
+   "pi"
+  ],
+  "date_added": "2026-12-14"
+ },
+ "hardware": {
+  "hf_jobs": "h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation"
+ },
+ "model": {
+  "checkpoint": "Nanbeige/Nanbeige4.3-3B@e46ac262e4e8baad8ac4c34ea96e49ab4d3a81de",
+  "adapter": "harness-hub/Nanbeige4.3-3B-pi-adapted@ee3d3cc9659ed26e708e96b30b5b5d0e4a314722",
+  "adapter_step": 40,
+  "serve_copy": "prepare_model.py preserves chat prefixes and adds tree_fa3 support for both decoder loops"
+ },
+ "datasets": {
+  "train": [
+   "harness-hub/UltraTerminal@bcf9795872190c41f407e20f54dbb053e0b2c298"
+  ],
+  "eval": {
+   "tbfull": "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 89 tasks",
+   "sbp": "burtenshaw/swebench-pro-v2-hard51-harbor@c2b27c1d5352ff1b48ace773750aa8204dde002a, 51 tasks, access required"
+  }
+ },
+ "training_data": {
+  "split": "hard",
+  "original_pool_size": 1312,
+  "original_schedule_rows": 2048,
+  "task_ids": "train_tasks.txt",
+  "unique_tasks": 831,
+  "schedule_rows": 1793
+ },
+ "hyperparameters": {
+  "harness": "pi",
+  "reward_mode": "binary",
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.0,
+  "lora_target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ],
+  "optim": "adamw_torch",
+  "learning_rate": 1.5e-05,
+  "lr_scheduler_type": "cosine_with_min_lr",
+  "min_lr_rate": 0.2,
+  "warmup_steps": 5,
+  "max_steps": 100,
+  "save_steps": 20,
+  "stop_after": 40,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 24,
+  "num_generations": 8,
+  "max_inflight": 192,
+  "max_staleness": 4,
+  "score_centering": false,
+  "epsilon": 0.2,
+  "epsilon_high": 0.28,
+  "thinking": true,
+  "preserve_thinking": true,
+  "pi_compaction": false,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_completion_length": 20480,
+  "max_model_len": 98304,
+  "token_budget": 98304,
+  "agent_step_limit": 80,
+  "agent_timeout_s": 2400,
+  "seed": 42
+ },
+ "evaluation": {
+  "max_model_len": 131072,
+  "max_output_tokens": 20480,
+  "agent_step_limit": 100,
+  "agent_timeout_s": 7200,
+  "concurrency": 32,
+  "repeats": 1,
+  "min_coverage": 0.97
+ },
+ "vllm": {
+  "version": "0.35.0",
+  "dtype": "bfloat16",
+  "kv_cache_dtype": "auto",
+  "tool_call_parser": "qwen3_coder",
+  "reasoning_parser": "qwen3",
+  "extra_args": [
+   "--trust-remote-code",
+   "--enable-auto-tool-choice",
+   "--enable-prefix-caching"
+  ]
+ },
+ "transformers": "5.25.1",
+ "trl": {
+  "version": "1.20.0"
+ },
+ "openenv": {
+  "commit": "d217bc8760a5e1cc2ad6f09116a385f931fc665d"
+ },
+ "harbor": "0.25.0",
+ "safeagents": {
+  "commit": "5e683fa27cb4f566233b2dec767be47f4ce353bf"
+ },
+ "scripts": {
+  "train": {
+   "hf_jobs": "train_hf_jobs.sh"
+  },
+  "eval": {
+   "hf_jobs": "eval_hf_jobs.sh"
+  }
+ },
+ "builder": {
+  "verified": {
+   "hf_jobs": false
+  },
+  "train": [
+   {
+    "env": "STOP_AFTER",
+    "label": "Stop at step",
+    "choices": [
+     "40",
+     "20",
+     "60",
+     "80",
+     "100"
+    ]
+   }
+  ],
+  "eval": [
+   {
+    "env": "BENCH",
+    "label": "Benchmark",
+    "choices": [
+     "tbfull",
+     "sbp"
+    ]
+   },
+   {
+    "env": "CHECKPOINT",
+    "label": "Checkpoint",
+    "choices": [
+     "base",
+     "40",
+     "20",
+     "60",
+     "80",
+     "100",
+     "adapter"
+    ]
+   }
+  ]
+ },
+ "readme": "# Nanbeige4.3-3B harness adapter for pi\n\nWe trained a LoRA adapter for [Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) inside\n[pi](https://github.com/earendil-works/pi) with async GRPO. The reward was binary. A rollout earned 1\nfor passing the task's tests and 0 for failing. We gave no bonus for shorter answers or fewer tool calls.\nThe adapter still solved more tasks and used fewer output tokens on the tasks both models solved.\n\n## Why step 40?\n\nWe evaluated the base model and checkpoints 20, 40, 60 and 80 in pi with thinking enabled and one\nattempt per task. We chose the [step-40 adapter](https://huggingface.co/harness-hub/Nanbeige4.3-3B-pi-adapted)\n(access required) because it had the highest average pass@1 across these two benchmarks.\n\n| Benchmark | Base | Step 40 |\n|---|---:|---:|\n| [Terminal-Bench 2.1](https://huggingface.co/datasets/harborframework/terminal-bench-2.1) | 46.0% (40/87) | **58.0% (51/88)** |\n| SWE-bench Pro (hard 51) | 35.3% (18/51) | **43.1% (22/51)** |\n\nThe denominators count graded tasks. On the 86 Terminal-Bench tasks graded for both models, the adapter\nsolved 50 and the base solved 39. That's a **net gain of 11 tasks** (+12.8 percentage points).\nOn SWE-bench Pro, the adapter solved 9 tasks the base missed and lost 5 that the base solved.\n\nOn the 34 Terminal-Bench tasks both models solved, mean output fell from 24.6k to 22.5k tokens.\nOn the 13 shared SWE-bench Pro solves it fell from 61.7k to 47.4k tokens, a **23% reduction**.\n\n## How we chose the tasks\n\nWe started with 1,685 training tasks from [UltraTerminal](https://huggingface.co/datasets/harness-hub/UltraTerminal)\n(`hard`). We removed 136 with unreliable grades, 144 that always passed and 93 with no passes in at least\n14 attempts. Of the 1,312 remaining tasks, we prioritized the 595 with both passes and failures. When all\neight rollouts get the same reward, GRPO drops the group. Timeouts and tool calls blocked by safeagents\ncount as failures. We leave rollouts unscored when the verifier fails to run or reports an empty test suite.\n\nThe original schedule had 2,048 entries across five domains. The [downloadable list](train_tasks.txt)\nomits the security tasks and keeps the order and repeats for the other four domains. It has **1,793 entries\nfrom 831 distinct tasks**. The scores above are from the original run.\n\n## Train on HF Jobs\n\nUse an existing private bucket and an `hf` login with access to Jobs, Sandboxes and the bucket. From this\nfolder, preview the job without uploading files or reserving GPUs.\n\n```sh\nexport BUCKET=\"your-user/your-bucket\"\nDRY_RUN=1 bash train_hf_jobs.sh\n```\n\nRun `bash train_hf_jobs.sh` to submit one paid `h200x8` job. Six GPUs serve rollouts with vLLM and two\ntrain the adapter. The command builder's smoke run (`MAX_STEPS=2`) uses the same eight GPUs for two\nupdates and adds `-smoke` to the run name.\n\nEach HF Sandbox needs network access to reach the model. [prepare_data.py](prepare_data.py) adapts\nthe tasks to prebuilt images, runs MiMo Code grading in the task container and skips the offline-only\nnetwork test on affected training tasks.\n\n**Keep the 100-step schedule.** The launcher saves every 20 steps and stops at `STOP_AFTER=40`.\nAt step 40 the learning rate was still `1.16e-5`. A 40-step schedule would have lowered it to `3e-6` by then.\nThe model processed 159.8M tokens through step 40, including 52.5M completion tokens that contributed to the loss.\n\n| Setting | Training run |\n|---|---|\n| LoRA | Rank 32, alpha 64, attention and MLP projections in all 22 layers |\n| Rollouts | 8 per task, 192 in flight, at most 4 policy updates behind |\n| Limits | 98,304 tokens per window, 20,480 per turn, 80 agent steps, 40 minutes |\n| Batch | 24 gradient accumulation steps per GPU, 48 packed rows per update |\n| Optimizer | AdamW, 5 warmup steps to `1.5e-5`, cosine decay to `3e-6` at step 100 |\n| GRPO | Lower clip 0.20, upper clip 0.28, `score_centering=False` |\n\n## Evaluate\n\nUse the same bucket for both commands. The first evaluates the base model. The second requires your saved\nstep-40 checkpoint. Each submits a paid `h200x4` job. Set `DRY_RUN=1` to preview either command.\n\n```sh\nCHECKPOINT=base bash eval_hf_jobs.sh\nCHECKPOINT=40 bash eval_hf_jobs.sh\n```\n\nThe default benchmark is Terminal-Bench 2.1. Use `CHECKPOINT=adapter` to evaluate the reference adapter\ndirectly if you have access. Set `BENCH=sbp` for the restricted SWE-bench Pro hard-51 subset.\nBoth models use temperature 1.0, `top_p=1.0`, a 131,072-token context, 20,480 tokens per turn, 100 agent\nsteps and a two-hour timeout per task.\n\nThe bucket stores adapters in `runs/<run>/checkpoint-40/` and results in `eval/<run>/`. Check `summary.json`\nfor coverage and `pairs/` for individual tasks. `RUN_NAME` defaults to `Nanbeige4.3-3B-pi`. Use the same\nname for training and evaluation. To continue a run, set `RESUME_STEP` to a saved step and `STOP_AFTER` to\na later one.\n\n## What Nanbeige needs\n\n- **Preserve previous turns.** [prepare_model.py](prepare_model.py) keeps whitespace around reasoning and\n  tool calls intact. With `enable_thinking` and `preserve_thinking` on, pi sends the same token prefix back\n  after each tool result. Training disables automatic context compaction.\n- **Keep the KV cache in BF16.** Uncalibrated FP8 caused repetition on the first turn. Use\n  `--kv-cache-dtype auto` with BF16 weights and the `qwen3` and `qwen3_coder` parsers.\n- **Account for the two loops.** Nanbeige runs each decoder layer twice. The trainer uses a static DDP\n  graph and passes the tree attention indices through both loops during gradient checkpointing.\n\nSee the [shared setup](../README.md) and [recipe.yaml](recipe.yaml) for all settings and version pins.\n",
+ "files": {
+  "train_hf_jobs.sh": "#!/bin/bash\n# Train one pi adapter. Evaluate it separately with eval_hf_jobs.sh.\n# STOP_AFTER selects the checkpoint. Keep the 100-step cosine schedule intact.\nset -euo pipefail\n\nBUCKET=\"${BUCKET:?set BUCKET to your user/bucket}\"\n# The site's \"Smoke run\" checkbox sets MAX_STEPS=2. Keep that run separate.\nSTOP_AFTER=\"${MAX_STEPS:-${STOP_AFTER:-40}}\"\nRUN_NAME=\"${RUN_NAME:-Nanbeige4.3-3B-pi}\"\nif [[ \"$STOP_AFTER\" == 2 ]]; then\n    RUN_NAME=\"$RUN_NAME-smoke\"\nfi\nRESUME_STEP=\"${RESUME_STEP:-0}\"\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nDIR=\"nanbeige43/train/$RUN_NAME\"\n\n[[ \"$RUN_NAME\" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || { echo \"Invalid RUN_NAME\" >&2; exit 1; }\n[[ \"$STOP_AFTER\" =~ ^([1-9][0-9]?|100)$ ]] || { echo \"STOP_AFTER must be 1 to 100\" >&2; exit 1; }\n[[ \"$RESUME_STEP\" =~ ^(0|[1-9][0-9]?)$ ]] && (( RESUME_STEP < STOP_AFTER )) || {\n    echo \"RESUME_STEP must be a saved step before STOP_AFTER, or 0 for a new run\" >&2\n    exit 1\n}\n\nextra=()\nif (( RESUME_STEP > 0 )); then\n    extra+=(--resume-from-checkpoint \"/outputs/runs/$RUN_NAME/checkpoint-$RESUME_STEP\")\nfi\nfor host in example.com example.org example.net example.invalid static.rust-lang.org sh.rustup.rs \\\n            repo.rust-lang.org proxy.golang.org download.pytorch.org cdn.jsdelivr.net deb.debian.org \\\n            archive.debian.org security.debian.org archive.ubuntu.com; do\n    extra+=(--safeagents-allow-host \"$host\")\ndone\n\ncase \"${DRY_RUN:-0}\" in\n    1) mode=--dry-run ;;\n    0) mode=--detach\n       hf buckets info \"$BUCKET\" >/dev/null\n       for file in \"$HERE\"/{prepare_model.py,prepare_data.py,train_tasks.txt,async_grpo_nanbeige.py} \\\n                   \"$HERE/../scripts/atif_harbor.py\"; do\n           hf buckets cp \"$file\" \"hf://buckets/$BUCKET/$DIR/$(basename \"$file\")\"\n       done ;;\n    *) echo \"DRY_RUN must be 0 or 1\" >&2; exit 1 ;;\nesac\n\nhf jobs uv run \"$mode\" --name nanbeige43-pi-train \\\n    --flavor h200x8 --image huggingface/trl --secrets HF_TOKEN --timeout \"${JOB_TIMEOUT:-48h}\" \\\n    --env PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \\\n    --env OPENBLAS_NUM_THREADS=4 --env OMP_NUM_THREADS=4 --env MKL_NUM_THREADS=4 \\\n    --env TOKENIZERS_PARALLELISM=false --volume \"hf://buckets/$BUCKET:/outputs\" \\\n    \"$HERE/launcher_train_nanbeige.py\" -- \\\n    --scripts \"/outputs/$DIR\" --run-name \"$RUN_NAME\" --harness pi --disable-pi-compaction \\\n    --vllm-devices 0,1,2,3,4,5 --train-devices 6,7 --kv-cache-dtype auto \\\n    --max-model-len 98304 --max-output-tokens 20480 --temperature 1.0 \\\n    --agent-step-limit 80 --agent-timeout 2400 --num-harbor-servers 4 \\\n    --num-generations 8 --max-inflight 192 --max-staleness 4 \\\n    --lora-r 32 --lora-alpha 64 --gradient-accumulation-steps 24 \\\n    --learning-rate 1.5e-5 --lr-scheduler-type cosine_with_min_lr --min-lr-rate 0.2 --warmup-steps 5 \\\n    --epsilon 0.20 --epsilon-high 0.28 --reward-mode binary \\\n    --safeagents --safeagents-plugin \"/outputs/$DIR/atif_harbor.py:checks\" \\\n    --max-steps 100 --save-steps 20 --stop-after \"$STOP_AFTER\" --seed 42 \"${extra[@]}\"\n",
+  "eval_hf_jobs.sh": "#!/bin/bash\n# Evaluate one policy on one benchmark. Each task stays on the same GPU for all turns.\nset -euo pipefail\n\nBUCKET=\"${BUCKET:?set BUCKET to your user/bucket}\"\nRUN_NAME=\"${RUN_NAME:-Nanbeige4.3-3B-pi}\"\nBENCH=\"${BENCH:-tbfull}\"\nCHECKPOINT=\"${CHECKPOINT:-base}\"\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nDIR=\"nanbeige43/eval/$RUN_NAME\"\n\n[[ \"$RUN_NAME\" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || { echo \"Invalid RUN_NAME\" >&2; exit 1; }\ncase \"$BENCH\" in\n    tbfull|sbp) ;;\n    *) echo \"BENCH must be tbfull or sbp\" >&2; exit 1 ;;\nesac\ncase \"$CHECKPOINT\" in\n    base|adapter) policy=\"$CHECKPOINT\" ;;\n    [1-9]|[1-9][0-9]|100) policy=\"/outputs/runs/$RUN_NAME/checkpoint-$CHECKPOINT\" ;;\n    *) echo \"CHECKPOINT must be base, adapter or a step (1 to 100)\" >&2; exit 1 ;;\nesac\n\ncase \"${DRY_RUN:-0}\" in\n    1) mode=--dry-run ;;\n    0) mode=--detach\n       hf buckets info \"$BUCKET\" >/dev/null\n       # Check access before reserving GPUs. The public baseline needs neither private repo.\n       if [[ \"$CHECKPOINT\" == adapter ]]; then\n           hf models info harness-hub/Nanbeige4.3-3B-pi-adapted >/dev/null\n       elif [[ \"$CHECKPOINT\" != base ]]; then\n           hf buckets list --quiet \"hf://buckets/$BUCKET/runs/$RUN_NAME/checkpoint-$CHECKPOINT\" \\\n               | grep '/adapter_model[.]safetensors$' >/dev/null || {\n               echo \"No adapter found for $RUN_NAME at step $CHECKPOINT\" >&2\n               exit 1\n           }\n       fi\n       if [[ \"$BENCH\" == sbp ]]; then\n           hf datasets info burtenshaw/swebench-pro-v2-hard51-harbor >/dev/null\n       fi\n       for file in \"$HERE\"/{prepare_model.py,launcher_train_nanbeige.py} \"$HERE/../scripts/evaluate_harbor.py\"; do\n           hf buckets cp \"$file\" \"hf://buckets/$BUCKET/$DIR/$(basename \"$file\")\"\n       done ;;\n    *) echo \"DRY_RUN must be 0 or 1\" >&2; exit 1 ;;\nesac\n\nhf jobs uv run \"$mode\" --name \"nanbeige43-pi-$BENCH-$CHECKPOINT\" \\\n    --flavor h200x4 --image huggingface/trl --secrets HF_TOKEN --timeout \"${JOB_TIMEOUT:-8h}\" \\\n    --volume \"hf://buckets/$BUCKET:/outputs\" \\\n    \"$HERE/launcher_eval_nanbeige.py\" -- \\\n    --scripts \"/outputs/$DIR\" --run-name \"$RUN_NAME\" --harness pi \\\n    --checkpoint \"$policy\" --benches \"$BENCH\" --concurrency 32 \\\n    --kv-cache-dtype auto --max-model-len 131072 --max-output-tokens 20480 \\\n    --temperature 1.0 --top-p 1.0 --agent-step-limit 100 --tb21-timeout 7200 --sbp-timeout 7200\n",
+  "recipe.yaml": "meta:\n  title: \"Nanbeige4.3-3B harness adapter for pi\"\n  project: harness-adapters\n  trainer: AsyncGRPOTrainer\n  model_id: Nanbeige/Nanbeige4.3-3B\n  description: \"Train a LoRA adapter for pi with async GRPO on UltraTerminal. With a binary reward and thinking enabled, the original step-40 adapter raised Terminal-Bench 2.1 pass@1 from 46.0% to 58.0%.\"\n  tags: [lora, agentic-rl, harbor, safeagents]\n  harnesses: [pi]\n  date_added: 2026-12-14\n\nhardware:\n  hf_jobs: \"h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation\"\n\nmodel:\n  checkpoint: Nanbeige/Nanbeige4.3-3B@e46ac262e4e8baad8ac4c34ea96e49ab4d3a81de\n  adapter: harness-hub/Nanbeige4.3-3B-pi-adapted@ee3d3cc9659ed26e708e96b30b5b5d0e4a314722\n  adapter_step: 40\n  serve_copy: \"prepare_model.py preserves chat prefixes and adds tree_fa3 support for both decoder loops\"\n\ndatasets:\n  train:\n    - harness-hub/UltraTerminal@bcf9795872190c41f407e20f54dbb053e0b2c298\n  eval:\n    tbfull: \"harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 89 tasks\"\n    sbp: \"burtenshaw/swebench-pro-v2-hard51-harbor@c2b27c1d5352ff1b48ace773750aa8204dde002a, 51 tasks, access required\"\n\ntraining_data:\n  split: hard\n  original_pool_size: 1312\n  original_schedule_rows: 2048\n  task_ids: train_tasks.txt\n  unique_tasks: 831\n  schedule_rows: 1793  # Original order and repeats, excluding security tasks.\n\nhyperparameters:\n  harness: pi\n  reward_mode: binary\n  lora_r: 32\n  lora_alpha: 64\n  lora_dropout: 0.0\n  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]\n  optim: adamw_torch\n  learning_rate: 1.5e-5\n  lr_scheduler_type: cosine_with_min_lr\n  min_lr_rate: 0.2\n  warmup_steps: 5\n  max_steps: 100  # Schedule length, including warmup.\n  save_steps: 20\n  stop_after: 40\n  per_device_train_batch_size: 1\n  gradient_accumulation_steps: 24\n  num_generations: 8\n  max_inflight: 192\n  max_staleness: 4\n  score_centering: false\n  epsilon: 0.20\n  epsilon_high: 0.28\n  thinking: true\n  preserve_thinking: true\n  pi_compaction: false\n  temperature: 1.0\n  top_p: 1.0\n  max_completion_length: 20480\n  max_model_len: 98304\n  token_budget: 98304\n  agent_step_limit: 80\n  agent_timeout_s: 2400\n  seed: 42\n\nevaluation:\n  max_model_len: 131072\n  max_output_tokens: 20480\n  agent_step_limit: 100\n  agent_timeout_s: 7200\n  concurrency: 32\n  repeats: 1\n  min_coverage: 0.97\n\nvllm:\n  version: \"0.35.0\"\n  dtype: bfloat16\n  kv_cache_dtype: auto\n  tool_call_parser: qwen3_coder\n  reasoning_parser: qwen3\n  extra_args: [--trust-remote-code, --enable-auto-tool-choice, --enable-prefix-caching]\n\ntransformers: \"5.25.1\"\ntrl:\n  version: \"1.20.0\"\nopenenv:\n  commit: d217bc8760a5e1cc2ad6f09116a385f931fc665d\nharbor: \"0.25.0\"\nsafeagents:\n  commit: 5e683fa27cb4f566233b2dec767be47f4ce353bf\n\nscripts:\n  train: {hf_jobs: train_hf_jobs.sh}\n  eval: {hf_jobs: eval_hf_jobs.sh}\n\nbuilder:\n  verified: {hf_jobs: false}  # The packaged scripts use the four-domain list and separate evaluation jobs.\n  train:\n    - env: STOP_AFTER\n      label: Stop at step\n      choices: [\"40\", \"20\", \"60\", \"80\", \"100\"]\n  eval:\n    - env: BENCH\n      label: Benchmark\n      choices: [tbfull, sbp]\n    - env: CHECKPOINT\n      label: Checkpoint\n      choices: [base, \"40\", \"20\", \"60\", \"80\", \"100\", adapter]\n"
+ },
+ "other_files": [
+  "async_grpo_nanbeige.py",
+  "launcher_eval_nanbeige.py",
+  "launcher_train_nanbeige.py",
+  "prepare_data.py",
+  "prepare_model.py",
+  "train_tasks.txt"
+ ],
+ "space": "trl-lib/trl-recipes",
+ "shared_files": [
+  "async_grpo_harbor.py",
+  "atif_harbor.py",
+  "atif_smoldataenvs.py",
+  "atif_traj2envs.py",
+  "eval_sweep.py",
+  "evaluate_harbor.py",
+  "launcher_eval.py",
+  "launcher_train.py",
+  "release_adapters.py",
+  "slurm_setup.sh"
+ ],
+ "urls": {
+  "html": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/index.html",
+  "markdown": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/index.md",
+  "json": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/recipe.json",
+  "yaml": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/recipe.yaml",
+  "hub_blob_markdown": "https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/index.md",
+  "hub_raw_markdown": "https://huggingface.co/spaces/trl-lib/trl-recipes/raw/main/recipes/harness-adapters/Nanbeige4.3-3B/index.md",
+  "hub_raw_yaml": "https://huggingface.co/spaces/trl-lib/trl-recipes/raw/main/recipes/harness-adapters/Nanbeige4.3-3B/recipe.yaml",
+  "hub_tree": "https://huggingface.co/spaces/trl-lib/trl-recipes/tree/main/recipes/harness-adapters/Nanbeige4.3-3B",
+  "rel_html": "recipes/harness-adapters/Nanbeige4.3-3B/index.html",
+  "rel_markdown": "recipes/harness-adapters/Nanbeige4.3-3B/index.md",
+  "rel_json": "recipes/harness-adapters/Nanbeige4.3-3B/recipe.json",
+  "rel_yaml": "recipes/harness-adapters/Nanbeige4.3-3B/recipe.yaml"
+ },
+ "commands": {
+  "train": {
+   "hf_jobs": {
+    "script": "train_hf_jobs.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/Nanbeige4.3-3B\nSTOP_AFTER=40 \\\nBUCKET=\"<your user>/<bucket>\" \\\nbash train_hf_jobs.sh"
+   }
+  },
+  "eval": {
+   "hf_jobs": {
+    "script": "eval_hf_jobs.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/Nanbeige4.3-3B\nBENCH=tbfull \\\nCHECKPOINT=base \\\nBUCKET=\"<your user>/<bucket>\" \\\nbash eval_hf_jobs.sh"
+   }
+  }
+ }
+}

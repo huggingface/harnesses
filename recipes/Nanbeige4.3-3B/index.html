@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nanbeige/Nanbeige4.3-3B · Harness adapters · TRL Recipes</title>
+  <meta name="description" content="Train a LoRA adapter for pi with async GRPO on UltraTerminal. With a binary reward and thinking enabled, the original step-40 adapter raised Terminal-Bench 2.1 pass@1 from 46.0% to 58.0%.">
+  <link rel="canonical" href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/index.html">
+  <link rel="describedby" type="text/markdown" href="../../../llms.txt">
+  <link rel="alternate" type="application/json" href="../../../catalog.json" title="TRL Recipes Catalog (JSON)">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="alternate" type="application/json" href="recipe.json">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Nanbeige/Nanbeige4.3-3B · Harness adapters · TRL Recipes", "description": "Train a LoRA adapter for pi with async GRPO on UltraTerminal. With a binary reward and thinking enabled, the original step-40 adapter raised Terminal-Bench 2.1 pass@1 from 46.0% to 58.0%.", "url": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/index.html", "datePublished": "2026-12-14", "keywords": "AsyncGRPOTrainer, lora, agentic-rl, harbor, safeagents", "encoding": [{"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/index.md"}, {"@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/recipe.json"}]}</script>
+  <meta property="og:title" content="Nanbeige/Nanbeige4.3-3B · Harness adapters · TRL Recipes">
+  <meta property="og:description" content="Train a LoRA adapter for pi with async GRPO on UltraTerminal. With a binary reward and thinking enabled, the original step-40 adapter raised Terminal-Bench 2.1 pass@1 from 46.0% to 58.0%.">
+  <meta property="og:url" content="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Nanbeige4.3-3B/index.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/zG5_UiVpP1hkuRQOD73de.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html" aria-label="TRL Recipes home">
+        <img class="brand-mark" src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/zG5_UiVpP1hkuRQOD73de.png" alt="TRL">
+        <span class="brand-slash">/</span><span class="brand-sub">Recipes</span>
+      </a>
+      <button class="search-trigger" id="search-trigger" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <span class="search-placeholder">Search models, projects or trainers…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <nav class="topnav">
+        <a href="../../../index.html#/browse">Browse</a>
+        <a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">Docs</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 017.5 3.5a7 7 0 109 9z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="app" data-page="recipe" data-root="../../../" data-project="harness-adapters" data-recipe="harness-adapters/Nanbeige4.3-3B">
+<div class="layout">
+    <aside class="sidebar"><div class="sidebar-inner"><a class="sidebar-title" href="../../../index.html#/browse">Recipes</a><div class="tree-trainer"><a class="tree-project" href="../../../recipes/carbon-x/index.html">Carbon-X</a><div class="tree-models"><a class="tree-model" href="../../../recipes/carbon-x/Carbon-X/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/5f0c746619cb630495b814fd/Alv1BYsORk-HMLuEqKhD7.png" alt="" loading="lazy">Carbon-X</a></div><a class="tree-project" href="../../../recipes/cyber/index.html">Cyber</a><div class="tree-models"><a class="tree-model" href="../../../recipes/cyber/Qwen4-35B-A3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen4-35B-A3B</a></div><a class="tree-project" href="../../../recipes/harness-adapters/index.html">Harness adapters</a><div class="tree-models"><a class="tree-model is-current" href="../../../recipes/harness-adapters/Nanbeige4.3-3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/646f0d118ff94af23bc44aab/GXHCollpMRgvYqUXQ2BQ7.png" alt="" loading="lazy">Nanbeige4.3-3B</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen4-35B-A3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen4-35B-A3B</a><a class="tree-model" href="../../../recipes/harness-adapters/Inkling-2-Mini/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" alt="" loading="lazy">Inkling-2-Mini</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen3.8-Flash-Next/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-Flash-Next</a><a class="tree-model" href="../../../recipes/harness-adapters/LFM2.5-24B-A2B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM2.5-24B-A2B</a><a class="tree-model" href="../../../recipes/harness-adapters/LFM3-1.7B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM3-1.7B</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen3.8-27B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-27B</a><a class="tree-model" href="../../../recipes/harness-adapters/TwIL-8B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6483b6ffa7e293d5722577cd/Dh0hsjEncJ0NOAIZzEahN.png" alt="" loading="lazy">TwIL-8B</a></div><a class="tree-project" href="../../../guides/multi-harness-rl/index.html">Multi-Harness RL</a><div class="tree-models"><a class="tree-model" href="../../../guides/multi-harness-rl/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM2.5-2.6B</a></div><a class="tree-project" href="../../../guides/openenv-coding-tasks/index.html">RL Environment Pipeline</a><div class="tree-models"><a class="tree-model" href="../../../guides/openenv-coding-tasks/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-27B</a></div></div></div></aside>
+    <div class="main">
+      <nav class="crumbs"><a href="../../../index.html#/browse">Recipes</a><span class="crumb-sep">/</span><a href="../index.html">Harness adapters</a><span class="crumb-sep">/</span><span>Nanbeige4.3-3B</span></nav>
+      <header class="recipe-head">
+        <img class="avatar avatar-lg" src="https://cdn-avatars.huggingface.co/v1/production/uploads/646f0d118ff94af23bc44aab/GXHCollpMRgvYqUXQ2BQ7.png" alt="" loading="lazy">
+        <div class="recipe-head-body">
+          <h1><span class="muted-org">Nanbeige/</span>Nanbeige4.3-3B</h1>
+          <p class="lede">Train a LoRA adapter for pi with async GRPO on UltraTerminal. With a binary reward and thinking enabled, the original step-40 adapter raised Terminal-Bench 2.1 pass@1 from 46.0% to 58.0%.</p>
+          <div class="chips"><span class="chip chip-mono">AsyncGRPOTrainer</span><span class="chip" title="HF Jobs: h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation">H200</span><span class="chip">LoRA r32</span><span class="chip">100 steps</span><span class="chip chip-wrap"><span class="nowrap">pi</span></span><span class="chip chip-soft">lora</span><span class="chip chip-soft">agentic-rl</span><span class="chip chip-soft">harbor</span><span class="chip chip-soft">safeagents</span></div>
+          <div class="actions">
+            <a class="btn" href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B" target="_blank" rel="noopener"><span class="hf">🤗</span> View on Hugging Face</a>
+            <a class="btn btn-ghost" href="https://huggingface.co/spaces/trl-lib/trl-recipes/tree/main/recipes/harness-adapters/Nanbeige4.3-3B" target="_blank" rel="noopener">Browse files</a>
+            <a class="btn btn-ghost" href="index.md">Markdown</a>
+            <a class="btn btn-ghost" href="recipe.json">JSON</a>
+            
+            <button class="btn btn-ghost" type="button" id="copy-link">Copy link</button>
+            
+          </div>
+        </div>
+      </header>
+      <section class="builder" id="builder"><div class="builder-head">
+          <div><h2>Command builder</h2><p class="builder-summary" id="builder-summary">Train · HF Jobs · h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation</p></div>
+          <span class="status is-untested">Not run as written yet</span>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="tabs" role="tablist"><button type="button" class="tab is-on" data-tab="command">Command</button><button type="button" class="tab" data-tab="script" id="script-tab">train_hf_jobs.sh</button></div>
+            <button type="button" class="btn btn-sm btn-term" id="copy-command">Copy</button>
+          </div>
+          <pre class="code terminal-code"><code id="command-code" class="language-bash">hf download trl-lib/trl-recipes --repo-type space --include &quot;recipes/harness-adapters/*&quot; --local-dir trl-recipes
+cd trl-recipes/recipes/harness-adapters/Nanbeige4.3-3B
+STOP_AFTER=40 \
+BUCKET=&quot;&lt;your user&gt;/&lt;bucket&gt;&quot; \
+bash train_hf_jobs.sh</code></pre>
+        </div></section>
+      <section class="section" id="guide"><h2 class="section-title">Guide</h2><div class="prose" id="recipe-guide"><p>We trained a LoRA adapter for <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B" target="_blank" rel="noopener">Nanbeige4.3-3B</a> inside
+<a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">pi</a> with async GRPO. The reward was binary. A rollout earned 1
+for passing the task's tests and 0 for failing. We gave no bonus for shorter answers or fewer tool calls.
+The adapter still solved more tasks and used fewer output tokens on the tasks both models solved.</p>
+<h2 id="why-step-40">Why step 40? <a class="anchor" href="#why-step-40" aria-label="Link to section">#</a></h2>
+<p>We evaluated the base model and checkpoints 20, 40, 60 and 80 in pi with thinking enabled and one
+attempt per task. We chose the <a href="https://huggingface.co/harness-hub/Nanbeige4.3-3B-pi-adapted" target="_blank" rel="noopener">step-40 adapter</a>
+(access required) because it had the highest average pass@1 across these two benchmarks.</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Step 40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.1" target="_blank" rel="noopener">Terminal-Bench 2.1</a></td>
+<td style="text-align: right;">46.0% (40/87)</td>
+<td style="text-align: right;"><strong>58.0% (51/88)</strong></td>
+</tr>
+<tr>
+<td>SWE-bench Pro (hard 51)</td>
+<td style="text-align: right;">35.3% (18/51)</td>
+<td style="text-align: right;"><strong>43.1% (22/51)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The denominators count graded tasks. On the 86 Terminal-Bench tasks graded for both models, the adapter
+solved 50 and the base solved 39. That's a <strong>net gain of 11 tasks</strong> (+12.8 percentage points).
+On SWE-bench Pro, the adapter solved 9 tasks the base missed and lost 5 that the base solved.</p>
+<p>On the 34 Terminal-Bench tasks both models solved, mean output fell from 24.6k to 22.5k tokens.
+On the 13 shared SWE-bench Pro solves it fell from 61.7k to 47.4k tokens, a <strong>23% reduction</strong>.</p>
+<h2 id="how-we-chose-the-tasks">How we chose the tasks <a class="anchor" href="#how-we-chose-the-tasks" aria-label="Link to section">#</a></h2>
+<p>We started with 1,685 training tasks from <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal" target="_blank" rel="noopener">UltraTerminal</a>
+(<code>hard</code>). We removed 136 with unreliable grades, 144 that always passed and 93 with no passes in at least
+14 attempts. Of the 1,312 remaining tasks, we prioritized the 595 with both passes and failures. When all
+eight rollouts get the same reward, GRPO drops the group. Timeouts and tool calls blocked by safeagents
+count as failures. We leave rollouts unscored when the verifier fails to run or reports an empty test suite.</p>
+<p>The original schedule had 2,048 entries across five domains. The <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/train_tasks.txt" target="_blank" rel="noopener">downloadable list</a>
+omits the security tasks and keeps the order and repeats for the other four domains. It has <strong>1,793 entries
+from 831 distinct tasks</strong>. The scores above are from the original run.</p>
+<h2 id="train-on-hf-jobs">Train on HF Jobs <a class="anchor" href="#train-on-hf-jobs" aria-label="Link to section">#</a></h2>
+<p>Use an existing private bucket and an <code>hf</code> login with access to Jobs, Sandboxes and the bucket. From this
+folder, preview the job without uploading files or reserving GPUs.</p>
+<pre class="code"><code class="language-sh">export BUCKET=&quot;your-user/your-bucket&quot;
+DRY_RUN=1 bash train_hf_jobs.sh
+</code></pre>
+<p>Run <code>bash train_hf_jobs.sh</code> to submit one paid <code>h200x8</code> job. Six GPUs serve rollouts with vLLM and two
+train the adapter. The command builder's smoke run (<code>MAX_STEPS=2</code>) uses the same eight GPUs for two
+updates and adds <code>-smoke</code> to the run name.</p>
+<p>Each HF Sandbox needs network access to reach the model. <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/prepare_data.py" target="_blank" rel="noopener">prepare_data.py</a> adapts
+the tasks to prebuilt images, runs MiMo Code grading in the task container and skips the offline-only
+network test on affected training tasks.</p>
+<p><strong>Keep the 100-step schedule.</strong> The launcher saves every 20 steps and stops at <code>STOP_AFTER=40</code>.
+At step 40 the learning rate was still <code>1.16e-5</code>. A 40-step schedule would have lowered it to <code>3e-6</code> by then.
+The model processed 159.8M tokens through step 40, including 52.5M completion tokens that contributed to the loss.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Training run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoRA</td>
+<td>Rank 32, alpha 64, attention and MLP projections in all 22 layers</td>
+</tr>
+<tr>
+<td>Rollouts</td>
+<td>8 per task, 192 in flight, at most 4 policy updates behind</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>98,304 tokens per window, 20,480 per turn, 80 agent steps, 40 minutes</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>24 gradient accumulation steps per GPU, 48 packed rows per update</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>AdamW, 5 warmup steps to <code>1.5e-5</code>, cosine decay to <code>3e-6</code> at step 100</td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>Lower clip 0.20, upper clip 0.28, <code>score_centering=False</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="evaluate">Evaluate <a class="anchor" href="#evaluate" aria-label="Link to section">#</a></h2>
+<p>Use the same bucket for both commands. The first evaluates the base model. The second requires your saved
+step-40 checkpoint. Each submits a paid <code>h200x4</code> job. Set <code>DRY_RUN=1</code> to preview either command.</p>
+<pre class="code"><code class="language-sh">CHECKPOINT=base bash eval_hf_jobs.sh
+CHECKPOINT=40 bash eval_hf_jobs.sh
+</code></pre>
+<p>The default benchmark is Terminal-Bench 2.1. Use <code>CHECKPOINT=adapter</code> to evaluate the reference adapter
+directly if you have access. Set <code>BENCH=sbp</code> for the restricted SWE-bench Pro hard-51 subset.
+Both models use temperature 1.0, <code>top_p=1.0</code>, a 131,072-token context, 20,480 tokens per turn, 100 agent
+steps and a two-hour timeout per task.</p>
+<p>The bucket stores adapters in <code>runs/&lt;run&gt;/checkpoint-40/</code> and results in <code>eval/&lt;run&gt;/</code>. Check <code>summary.json</code>
+for coverage and <code>pairs/</code> for individual tasks. <code>RUN_NAME</code> defaults to <code>Nanbeige4.3-3B-pi</code>. Use the same
+name for training and evaluation. To continue a run, set <code>RESUME_STEP</code> to a saved step and <code>STOP_AFTER</code> to
+a later one.</p>
+<h2 id="what-nanbeige-needs">What Nanbeige needs <a class="anchor" href="#what-nanbeige-needs" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>Preserve previous turns.</strong> <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/prepare_model.py" target="_blank" rel="noopener">prepare_model.py</a> keeps whitespace around reasoning and
+  tool calls intact. With <code>enable_thinking</code> and <code>preserve_thinking</code> on, pi sends the same token prefix back
+  after each tool result. Training disables automatic context compaction.</li>
+<li><strong>Keep the KV cache in BF16.</strong> Uncalibrated FP8 caused repetition on the first turn. Use
+  <code>--kv-cache-dtype auto</code> with BF16 weights and the <code>qwen3</code> and <code>qwen3_coder</code> parsers.</li>
+<li><strong>Account for the two loops.</strong> Nanbeige runs each decoder layer twice. The trainer uses a static DDP
+  graph and passes the tree attention indices through both loops during gradient checkpointing.</li>
+</ul>
+<p>See the <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/README.md" target="_blank" rel="noopener">shared setup</a> and <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/recipe.yaml" target="_blank" rel="noopener">recipe.yaml</a> for all settings and version pins.</p></div></section><section class="section" id="hyperparameters"><h2 class="section-title">Hyperparameters</h2><div class="kv"><div class="kv-row"><span class="kv-key mono">harness</span><span class="kv-val">pi</span></div><div class="kv-row"><span class="kv-key mono">reward_mode</span><span class="kv-val">binary</span></div><div class="kv-row"><span class="kv-key mono">lora_r</span><span class="kv-val">32</span></div><div class="kv-row"><span class="kv-key mono">lora_alpha</span><span class="kv-val">64</span></div><div class="kv-row"><span class="kv-key mono">lora_dropout</span><span class="kv-val">0</span></div><div class="kv-row"><span class="kv-key mono">lora_target_modules</span><span class="kv-val">q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj</span></div><div class="kv-row"><span class="kv-key mono">optim</span><span class="kv-val">adamw_torch</span></div><div class="kv-row"><span class="kv-key mono">learning_rate</span><span class="kv-val">1.5e-5</span></div><div class="kv-row"><span class="kv-key mono">lr_scheduler_type</span><span class="kv-val">cosine_with_min_lr</span></div><div class="kv-row"><span class="kv-key mono">min_lr_rate</span><span class="kv-val">0.2</span></div><div class="kv-row"><span class="kv-key mono">warmup_steps</span><span class="kv-val">5</span></div><div class="kv-row"><span class="kv-key mono">max_steps</span><span class="kv-val">100</span></div><div class="kv-row"><span class="kv-key mono">save_steps</span><span class="kv-val">20</span></div><div class="kv-row"><span class="kv-key mono">stop_after</span><span class="kv-val">40</span></div><div class="kv-row"><span class="kv-key mono">per_device_train_batch_size</span><span class="kv-val">1</span></div><div class="kv-row"><span class="kv-key mono">gradient_accumulation_steps</span><span class="kv-val">24</span></div><div class="kv-row"><span class="kv-key mono">num_generations</span><span class="kv-val">8</span></div><div class="kv-row"><span class="kv-key mono">max_inflight</span><span class="kv-val">192</span></div><div class="kv-row"><span class="kv-key mono">max_staleness</span><span class="kv-val">4</span></div><div class="kv-row"><span class="kv-key mono">score_centering</span><span class="kv-val">false</span></div><div class="kv-row"><span class="kv-key mono">epsilon</span><span class="kv-val">0.2</span></div><div class="kv-row"><span class="kv-key mono">epsilon_high</span><span class="kv-val">0.28</span></div><div class="kv-row"><span class="kv-key mono">thinking</span><span class="kv-val">true</span></div><div class="kv-row"><span class="kv-key mono">preserve_thinking</span><span class="kv-val">true</span></div><div class="kv-row"><span class="kv-key mono">pi_compaction</span><span class="kv-val">false</span></div><div class="kv-row"><span class="kv-key mono">temperature</span><span class="kv-val">1</span></div><div class="kv-row"><span class="kv-key mono">top_p</span><span class="kv-val">1</span></div><div class="kv-row"><span class="kv-key mono">max_completion_length</span><span class="kv-val">20,480</span></div><div class="kv-row"><span class="kv-key mono">max_model_len</span><span class="kv-val">98,304</span></div><div class="kv-row"><span class="kv-key mono">token_budget</span><span class="kv-val">98,304</span></div><div class="kv-row"><span class="kv-key mono">agent_step_limit</span><span class="kv-val">80</span></div><div class="kv-row"><span class="kv-key mono">agent_timeout_s</span><span class="kv-val">2,400</span></div><div class="kv-row"><span class="kv-key mono">seed</span><span class="kv-val">42</span></div></div><h3 class="sub-title">Serving (vLLM)</h3><div class="kv"><div class="kv-row"><span class="kv-key mono">version</span><span class="kv-val">0.35.0</span></div><div class="kv-row"><span class="kv-key mono">dtype</span><span class="kv-val">bfloat16</span></div><div class="kv-row"><span class="kv-key mono">kv_cache_dtype</span><span class="kv-val">auto</span></div><div class="kv-row"><span class="kv-key mono">tool_call_parser</span><span class="kv-val">qwen3_coder</span></div><div class="kv-row"><span class="kv-key mono">reasoning_parser</span><span class="kv-val">qwen3</span></div><div class="kv-row"><span class="kv-key mono">extra_args</span><span class="kv-val">--trust-remote-code, --enable-auto-tool-choice, --enable-prefix-caching</span></div></div><h3 class="sub-title">Hardware</h3><div class="kv"><div class="kv-row"><span class="kv-key">HF Jobs</span><span class="kv-val">h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation <span class="status is-untested status-sm">untested</span></span></div></div></section><section class="section" id="datasets"><h2 class="section-title">Datasets</h2><h3 class="sub-title">Training</h3><ul class="file-list"><li><a href="https://huggingface.co/datasets/harness-hub/UltraTerminal" target="_blank" rel="noopener"><code>harness-hub/UltraTerminal</code></a> <span class="muted mono">@bcf97958</span></li></ul><h3 class=sub-title>Evaluation</h3><div class=kv><div class="kv-row"><span class="kv-key mono">tbfull</span><span class="kv-val">harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 89 tasks</span></div><div class="kv-row"><span class="kv-key mono">sbp</span><span class="kv-val">burtenshaw/swebench-pro-v2-hard51-harbor@c2b27c1d5352ff1b48ace773750aa8204dde002a, 51 tasks, access required</span></div></div></section><section class="section" id="trl"><h2 class="section-title">TRL version</h2><p>This recipe runs on a TRL release from PyPI, with no fork and no patch.</p><pre class="code"><code class="language-bash">pip install &quot;trl[peft]==1.20.0&quot;</code></pre></section><section class="section" id="files"><h2 class="section-title">Files</h2><ul class="file-list"><li><button type="button" class="file-btn" data-view="train_hf_jobs.sh"><code>train_hf_jobs.sh</code></button></li><li><button type="button" class="file-btn" data-view="eval_hf_jobs.sh"><code>eval_hf_jobs.sh</code></button></li><li><button type="button" class="file-btn" data-view="recipe.yaml"><code>recipe.yaml</code></button></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/async_grpo_nanbeige.py" target="_blank" rel="noopener"><code>async_grpo_nanbeige.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/launcher_eval_nanbeige.py" target="_blank" rel="noopener"><code>launcher_eval_nanbeige.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/launcher_train_nanbeige.py" target="_blank" rel="noopener"><code>launcher_train_nanbeige.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/prepare_data.py" target="_blank" rel="noopener"><code>prepare_data.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/prepare_model.py" target="_blank" rel="noopener"><code>prepare_model.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Nanbeige4.3-3B/train_tasks.txt" target="_blank" rel="noopener"><code>train_tasks.txt</code> ↗</a></li><li><a href="index.md"><code>index.md</code></a></li><li><a href="recipe.json"><code>recipe.json</code></a></li></ul><h3 class="sub-title">Shared by the project</h3><ul class="file-list"><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/async_grpo_harbor.py" target="_blank" rel="noopener"><code>scripts/async_grpo_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_harbor.py" target="_blank" rel="noopener"><code>scripts/atif_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_smoldataenvs.py" target="_blank" rel="noopener"><code>scripts/atif_smoldataenvs.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_traj2envs.py" target="_blank" rel="noopener"><code>scripts/atif_traj2envs.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/eval_sweep.py" target="_blank" rel="noopener"><code>scripts/eval_sweep.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/evaluate_harbor.py" target="_blank" rel="noopener"><code>scripts/evaluate_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/launcher_eval.py" target="_blank" rel="noopener"><code>scripts/launcher_eval.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/launcher_train.py" target="_blank" rel="noopener"><code>scripts/launcher_train.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/release_adapters.py" target="_blank" rel="noopener"><code>scripts/release_adapters.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/slurm_setup.sh" target="_blank" rel="noopener"><code>scripts/slurm_setup.sh</code> ↗</a></li></ul></section>
+      <div class="recipe-foot">
+        <span>Added 2026-12-14</span>
+        <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/discussions/new?title=%5Bharness-adapters/Nanbeige4.3-3B%5D%20" target="_blank" rel="noopener">Report an issue</a>
+      </div>
+    </div>
+    <aside class="toc"><div class="toc-inner"><div class="toc-title">On this page</div><a href="#builder" data-scroll="builder">Command builder</a><a href="#guide" data-scroll="guide">Guide</a><a href="#hyperparameters" data-scroll="hyperparameters">Hyperparameters</a><a href="#datasets" data-scroll="datasets">Datasets</a><a href="#trl" data-scroll="trl">TRL version</a><a href="#files" data-scroll="files">Files</a></div></aside>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/discussions/new" target="_blank" rel="noopener">Request a recipe</a>
+        <a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">TRL documentation</a>
+        <a href="https://huggingface.co/docs/huggingface_hub/guides/jobs" target="_blank" rel="noopener">HF Jobs</a>
+        <a href="index.md">Markdown</a>
+        <a href="recipe.json">Recipe JSON</a>
+        <a href="../../../llms.txt">llms.txt</a>
+        <a href="../../../catalog.json">Catalog JSON</a>
+        <a href="../../../recipes.json" target="_blank" rel="noopener">Full JSON</a>
+      </div>
+      <p class="footer-note" id="footer-note">12 recipes, built 2026-12-14 12:32 UTC.</p>
+    </div>
+  </footer>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-close></div>
+    <div class="palette-box" role="dialog" aria-label="Search recipes">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <input id="palette-input" type="text" placeholder="Search models, projects or trainers…" autocomplete="off" spellcheck="false">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-results" id="palette-results"></ul>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog">
+      <div class="modal-head">
+        <span class="modal-title" id="modal-title"></span>
+        <div class="modal-actions">
+          <a class="btn btn-ghost btn-sm" id="modal-github" target="_blank" rel="noopener">Open in Space</a>
+          <button class="btn btn-ghost btn-sm" id="modal-copy" type="button">Copy</button>
+          <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+        </div>
+      </div>
+      <pre class="code modal-code"><code id="modal-code"></code></pre>
+    </div>
+  </div>
+
+  <script src="../../../app.js" defer></script>
+</body>
+</html>

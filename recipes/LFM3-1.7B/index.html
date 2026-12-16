@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiquidAI/LFM3-1.7B · Harness adapters · TRL Recipes</title>
+  <meta name="description" content="One LoRA adapter per agent harness (pi, hermes, opencode), trained with async GRPO inside the unmodified harness on verifiable Harbor tasks, with safeagents checking every tool call.">
+  <link rel="canonical" href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM3-1.7B/index.html">
+  <link rel="describedby" type="text/markdown" href="../../../llms.txt">
+  <link rel="alternate" type="application/json" href="../../../catalog.json" title="TRL Recipes Catalog (JSON)">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="alternate" type="application/json" href="recipe.json">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LiquidAI/LFM3-1.7B · Harness adapters · TRL Recipes", "description": "One LoRA adapter per agent harness (pi, hermes, opencode), trained with async GRPO inside the unmodified harness on verifiable Harbor tasks, with safeagents checking every tool call.", "url": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM3-1.7B/index.html", "datePublished": "2026-11-13", "keywords": "AsyncGRPOTrainer, lora, agentic-rl, harbor, safeagents, multi-harness", "encoding": [{"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM3-1.7B/index.md"}, {"@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM3-1.7B/recipe.json"}]}</script>
+  <meta property="og:title" content="LiquidAI/LFM3-1.7B · Harness adapters · TRL Recipes">
+  <meta property="og:description" content="One LoRA adapter per agent harness (pi, hermes, opencode), trained with async GRPO inside the unmodified harness on verifiable Harbor tasks, with safeagents checking every tool call.">
+  <meta property="og:url" content="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM3-1.7B/index.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/zG5_UiVpP1hkuRQOD73de.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html" aria-label="TRL Recipes home">
+        <img class="brand-mark" src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/zG5_UiVpP1hkuRQOD73de.png" alt="TRL">
+        <span class="brand-slash">/</span><span class="brand-sub">Recipes</span>
+      </a>
+      <button class="search-trigger" id="search-trigger" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <span class="search-placeholder">Search models, projects or trainers…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <nav class="topnav">
+        <a href="../../../index.html#/browse">Browse</a>
+        <a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">Docs</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 017.5 3.5a7 7 0 109 9z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="app" data-page="recipe" data-root="../../../" data-project="harness-adapters" data-recipe="harness-adapters/LFM3-1.7B">
+<div class="layout">
+    <aside class="sidebar"><div class="sidebar-inner"><a class="sidebar-title" href="../../../index.html#/browse">Recipes</a><div class="tree-trainer"><a class="tree-project" href="../../../recipes/carbon-x/index.html">Carbon-X</a><div class="tree-models"><a class="tree-model" href="../../../recipes/carbon-x/Carbon-X/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/5f0c746619cb630495b814fd/Alv1BYsORk-HMLuEqKhD7.png" alt="" loading="lazy">Carbon-X</a></div><a class="tree-project" href="../../../recipes/cyber/index.html">Cyber</a><div class="tree-models"><a class="tree-model" href="../../../recipes/cyber/Qwen4-35B-A3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen4-35B-A3B</a></div><a class="tree-project" href="../../../recipes/harness-adapters/index.html">Harness adapters</a><div class="tree-models"><a class="tree-model" href="../../../recipes/harness-adapters/Nanbeige4.3-3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/646f0d118ff94af23bc44aab/GXHCollpMRgvYqUXQ2BQ7.png" alt="" loading="lazy">Nanbeige4.3-3B</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen4-35B-A3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen4-35B-A3B</a><a class="tree-model" href="../../../recipes/harness-adapters/Inkling-2-Mini/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" alt="" loading="lazy">Inkling-2-Mini</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen3.8-Flash-Next/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-Flash-Next</a><a class="tree-model" href="../../../recipes/harness-adapters/LFM2.5-24B-A2B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM2.5-24B-A2B</a><a class="tree-model is-current" href="../../../recipes/harness-adapters/LFM3-1.7B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM3-1.7B</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen3.8-27B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-27B</a><a class="tree-model" href="../../../recipes/harness-adapters/TwIL-8B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6483b6ffa7e293d5722577cd/Dh0hsjEncJ0NOAIZzEahN.png" alt="" loading="lazy">TwIL-8B</a></div><a class="tree-project" href="../../../guides/multi-harness-rl/index.html">Multi-Harness RL</a><div class="tree-models"><a class="tree-model" href="../../../guides/multi-harness-rl/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM2.5-2.6B</a></div><a class="tree-project" href="../../../guides/openenv-coding-tasks/index.html">RL Environment Pipeline</a><div class="tree-models"><a class="tree-model" href="../../../guides/openenv-coding-tasks/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-27B</a></div></div></div></aside>
+    <div class="main">
+      <nav class="crumbs"><a href="../../../index.html#/browse">Recipes</a><span class="crumb-sep">/</span><a href="../index.html">Harness adapters</a><span class="crumb-sep">/</span><span>LFM3-1.7B</span></nav>
+      <header class="recipe-head">
+        <img class="avatar avatar-lg" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">
+        <div class="recipe-head-body">
+          <h1><span class="muted-org">LiquidAI/</span>LFM3-1.7B</h1>
+          <p class="lede">One LoRA adapter per agent harness (pi, hermes, opencode), trained with async GRPO inside the unmodified harness on verifiable Harbor tasks, with safeagents checking every tool call.</p>
+          <div class="chips"><span class="chip chip-mono">AsyncGRPOTrainer</span><span class="chip" title="HF Jobs: h200x2
+Local machine: 2 GPUs, H200 class (untested)">H200</span><span class="chip">LoRA r32</span><span class="chip">400 steps</span><span class="chip chip-wrap"><span class="nowrap">pi</span> · <span class="nowrap">hermes</span> · <span class="nowrap">opencode</span></span><span class="chip chip-soft">lora</span><span class="chip chip-soft">agentic-rl</span><span class="chip chip-soft">harbor</span><span class="chip chip-soft">safeagents</span><span class="chip chip-soft">multi-harness</span></div>
+          <div class="actions">
+            <a class="btn" href="https://huggingface.co/collections/harness-hub/lfm3-17b-harness-adapters-6af17c12ba04ccf2dcab301f" target="_blank" rel="noopener"><span class="hf">🤗</span> Released models</a><a class="btn btn-ghost" href="https://huggingface.co/LiquidAI/LFM3-1.7B" target="_blank" rel="noopener">Base model</a>
+            <a class="btn btn-ghost" href="https://huggingface.co/spaces/trl-lib/trl-recipes/tree/main/recipes/harness-adapters/LFM3-1.7B" target="_blank" rel="noopener">Browse files</a>
+            <a class="btn btn-ghost" href="index.md">Markdown</a>
+            <a class="btn btn-ghost" href="recipe.json">JSON</a>
+            
+            <button class="btn btn-ghost" type="button" id="copy-link">Copy link</button>
+            <a class="btn btn-ghost" href="https://huggingface.co/spaces/harness-hub/harness-adapters" target="_blank" rel="noopener">Blog post ↗</a>
+          </div>
+        </div>
+      </header>
+      <section class="builder" id="builder"><div class="builder-head">
+          <div><h2>Command builder</h2><p class="builder-summary" id="builder-summary">Train · Local machine · 2 GPUs, H200 class (untested)</p></div>
+          <span class="status is-untested">Not run as written yet</span>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="tabs" role="tablist"><button type="button" class="tab is-on" data-tab="command">Command</button><button type="button" class="tab" data-tab="script" id="script-tab">train_local.sh</button></div>
+            <button type="button" class="btn btn-sm btn-term" id="copy-command">Copy</button>
+          </div>
+          <pre class="code terminal-code"><code id="command-code" class="language-bash">hf download trl-lib/trl-recipes --repo-type space --include &quot;recipes/harness-adapters/*&quot; --local-dir trl-recipes
+cd trl-recipes/recipes/harness-adapters/LFM3-1.7B
+bash train_local.sh</code></pre>
+        </div></section>
+      <section class="section" id="guide"><h2 class="section-title">Guide</h2><div class="prose" id="recipe-guide"><p>LoRA adapters for pi, hermes and opencode on <a href="https://huggingface.co/LiquidAI/LFM3-1.7B" target="_blank" rel="noopener"><code>LiquidAI/LFM3-1.7B</code></a>,
+trained for 400 steps on 550 SmolDataEnvs tasks (300 medium, 250 hard) and 230 traj2envs tasks. Setup and shared
+settings: <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/README.md" target="_blank" rel="noopener">../README.md</a>. Full hyperparameters: <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/LFM3-1.7B/recipe.yaml" target="_blank" rel="noopener">recipe.yaml</a>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>HF Jobs</th>
+<th>Local (untested)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td><code>bash train_hf_jobs.sh</code> (h200x2, ~48h)</td>
+<td><code>bash train_local.sh</code> (2 GPUs)</td>
+</tr>
+<tr>
+<td>Eval</td>
+<td><code>bash eval_hf_jobs.sh</code> (h200)</td>
+<td><code>bash eval_local.sh</code> (1 GPU)</td>
+</tr>
+</tbody>
+</table>
+<p>Model-specific flags:
+- LFM3 is not in released vLLM yet. The launcher builds vLLM at commit <code>fac2ce2e</code>
+  (<code>--vllm-commit</code>) and overlays three model files from
+  <a href="https://github.com/atmikshetty/vllm/tree/5f67fbcbb2336b0e551c0df2b4c0eb51b030c553" target="_blank" rel="noopener">atmikshetty/vllm@5f67fbcb</a>
+  (<code>--vllm-overlay</code>).
+- <code>--trust-remote-code</code> for both the trainer and vLLM.
+- <code>--tool-call-parser qwen3_coder --reasoning-parser qwen3</code>, <code>--token-budget 65536</code>
+- The model is small, so the three trainers share GPU 1 (<code>--train-device 1,1,1</code>).</p>
+<p>Released checkpoints (job <code>6aedb4820e0338d1bb8107eb</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Harness</th>
+<th style="text-align: right;">Step</th>
+<th>Repo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pi</td>
+<td style="text-align: right;">400</td>
+<td><code>harness-hub/LFM3-1.7B-pi</code></td>
+</tr>
+<tr>
+<td>hermes</td>
+<td style="text-align: right;">400</td>
+<td><code>harness-hub/LFM3-1.7B-hermes</code></td>
+</tr>
+<tr>
+<td>opencode</td>
+<td style="text-align: right;">400</td>
+<td><code>harness-hub/LFM3-1.7B-opencode</code></td>
+</tr>
+</tbody>
+</table></div></section><section class="section" id="hyperparameters"><h2 class="section-title">Hyperparameters</h2><div class="kv"><div class="kv-row"><span class="kv-key mono">lora_r</span><span class="kv-val">32</span></div><div class="kv-row"><span class="kv-key mono">lora_target_modules</span><span class="kv-val">all-linear</span></div><div class="kv-row"><span class="kv-key mono">learning_rate</span><span class="kv-val">1e-5</span></div><div class="kv-row"><span class="kv-key mono">num_generations</span><span class="kv-val">8</span></div><div class="kv-row"><span class="kv-key mono">gradient_accumulation_steps</span><span class="kv-val">4</span></div><div class="kv-row"><span class="kv-key mono">max_staleness</span><span class="kv-val">4</span></div><div class="kv-row"><span class="kv-key mono">temperature</span><span class="kv-val">0.8</span></div><div class="kv-row"><span class="kv-key mono">max_completion_length</span><span class="kv-val">16,384</span></div><div class="kv-row"><span class="kv-key mono">max_output_tokens</span><span class="kv-val">32,768</span></div><div class="kv-row"><span class="kv-key mono">max_model_len</span><span class="kv-val">131,072</span></div><div class="kv-row"><span class="kv-key mono">token_budget</span><span class="kv-val">65,536</span></div><div class="kv-row"><span class="kv-key mono">agent_step_limit</span><span class="kv-val">17</span></div><div class="kv-row"><span class="kv-key mono">agent_timeout_s</span><span class="kv-val">600</span></div><div class="kv-row"><span class="kv-key mono">max_inflight</span><span class="kv-val">48</span></div><div class="kv-row"><span class="kv-key mono">tool_efficiency_weight</span><span class="kv-val">0.1</span></div><div class="kv-row"><span class="kv-key mono">max_steps</span><span class="kv-val">400</span></div><div class="kv-row"><span class="kv-key mono">save_steps</span><span class="kv-val">10</span></div></div><h3 class="sub-title">Serving (vLLM)</h3><div class="kv"><div class="kv-row"><span class="kv-key mono">tool_call_parser</span><span class="kv-val">qwen3_coder</span></div><div class="kv-row"><span class="kv-key mono">reasoning_parser</span><span class="kv-val">qwen3</span></div><div class="kv-row"><span class="kv-key mono">trust_remote_code</span><span class="kv-val">true</span></div><div class="kv-row"><span class="kv-key mono">commit</span><span class="kv-val">fac2ce2eb3633c44a104a66dbb30d0e6c7f4493e</span></div><div class="kv-row"><span class="kv-key mono">overlays_from</span><span class="kv-val">https://github.com/atmikshetty/vllm/tree/5f67fbcbb2336b0e551c0df2b4c0eb51b030c553</span></div></div><h3 class="sub-title">Hardware</h3><div class="kv"><div class="kv-row"><span class="kv-key">HF Jobs</span><span class="kv-val">h200x2 <span class="status is-untested status-sm">untested</span></span></div><div class="kv-row"><span class="kv-key">Local machine</span><span class="kv-val">2 GPUs, H200 class (untested) <span class="status is-untested status-sm">untested</span></span></div></div></section><section class="section" id="datasets"><h2 class="section-title">Datasets</h2><h3 class="sub-title">Training</h3><ul class="file-list"><li><a href="https://huggingface.co/datasets/FineEnvs/SmolDataEnvs-harbor-train" target="_blank" rel="noopener"><code>FineEnvs/SmolDataEnvs-harbor-train</code></a></li><li><a href="https://huggingface.co/datasets/harness-hub/traj2envs-rl" target="_blank" rel="noopener"><code>harness-hub/traj2envs-rl</code></a> <span class="muted mono">@191a751b</span></li></ul><h3 class=sub-title>Evaluation</h3><div class=kv><div class="kv-row"><span class="kv-key mono">final-heldout</span><span class="kv-val">FineEnvs/SmolDataEnvs-harbor-train, 150 easy/medium tasks from index 1000</span></div><div class="kv-row"><span class="kv-key mono">traj2envs-heldout</span><span class="kv-val">harness-hub/traj2envs-rl, the 40 tasks from index 230</span></div></div></section><section class="section" id="trl"><h2 class="section-title">TRL version</h2><p>This recipe runs on <code>huggingface/trl</code> main at <a href="https://github.com/huggingface/trl/commit/9f8725f7ac8e840f1304c10c4521fc3c38de8ca5" target="_blank" rel="noopener"><code>9f8725f7</code></a>, the merge of <a href="https://github.com/huggingface/trl/pull/7966" target="_blank" rel="noopener">#7966</a>: no fork and no patch, but not in a release yet. The launchers install it for you.</p><pre class="code"><code class="language-bash">pip install &quot;trl @ git+https://github.com/huggingface/trl.git@9f8725f7ac8e840f1304c10c4521fc3c38de8ca5&quot;</code></pre></section><section class="section" id="files"><h2 class="section-title">Files</h2><ul class="file-list"><li><button type="button" class="file-btn" data-view="train_local.sh"><code>train_local.sh</code></button></li><li><button type="button" class="file-btn" data-view="train_hf_jobs.sh"><code>train_hf_jobs.sh</code></button></li><li><button type="button" class="file-btn" data-view="eval_local.sh"><code>eval_local.sh</code></button></li><li><button type="button" class="file-btn" data-view="eval_hf_jobs.sh"><code>eval_hf_jobs.sh</code></button></li><li><button type="button" class="file-btn" data-view="recipe.yaml"><code>recipe.yaml</code></button></li><li><a href="index.md"><code>index.md</code></a></li><li><a href="recipe.json"><code>recipe.json</code></a></li></ul><h3 class="sub-title">Shared by the project</h3><ul class="file-list"><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/async_grpo_harbor.py" target="_blank" rel="noopener"><code>scripts/async_grpo_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_harbor.py" target="_blank" rel="noopener"><code>scripts/atif_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_smoldataenvs.py" target="_blank" rel="noopener"><code>scripts/atif_smoldataenvs.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_traj2envs.py" target="_blank" rel="noopener"><code>scripts/atif_traj2envs.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/eval_sweep.py" target="_blank" rel="noopener"><code>scripts/eval_sweep.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/evaluate_harbor.py" target="_blank" rel="noopener"><code>scripts/evaluate_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/launcher_eval.py" target="_blank" rel="noopener"><code>scripts/launcher_eval.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/launcher_train.py" target="_blank" rel="noopener"><code>scripts/launcher_train.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/release_adapters.py" target="_blank" rel="noopener"><code>scripts/release_adapters.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/slurm_setup.sh" target="_blank" rel="noopener"><code>scripts/slurm_setup.sh</code> ↗</a></li></ul></section>
+      <div class="recipe-foot">
+        <span>Added 2026-11-13</span>
+        <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/discussions/new?title=%5Bharness-adapters/LFM3-1.7B%5D%20" target="_blank" rel="noopener">Report an issue</a>
+      </div>
+    </div>
+    <aside class="toc"><div class="toc-inner"><div class="toc-title">On this page</div><a href="#builder" data-scroll="builder">Command builder</a><a href="#guide" data-scroll="guide">Guide</a><a href="#hyperparameters" data-scroll="hyperparameters">Hyperparameters</a><a href="#datasets" data-scroll="datasets">Datasets</a><a href="#trl" data-scroll="trl">TRL version</a><a href="#files" data-scroll="files">Files</a></div></aside>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/discussions/new" target="_blank" rel="noopener">Request a recipe</a>
+        <a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">TRL documentation</a>
+        <a href="https://huggingface.co/docs/huggingface_hub/guides/jobs" target="_blank" rel="noopener">HF Jobs</a>
+        <a href="index.md">Markdown</a>
+        <a href="recipe.json">Recipe JSON</a>
+        <a href="../../../llms.txt">llms.txt</a>
+        <a href="../../../catalog.json">Catalog JSON</a>
+        <a href="../../../recipes.json" target="_blank" rel="noopener">Full JSON</a>
+      </div>
+      <p class="footer-note" id="footer-note">12 recipes, built 2026-12-14 12:32 UTC.</p>
+    </div>
+  </footer>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-close></div>
+    <div class="palette-box" role="dialog" aria-label="Search recipes">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <input id="palette-input" type="text" placeholder="Search models, projects or trainers…" autocomplete="off" spellcheck="false">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-results" id="palette-results"></ul>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog">
+      <div class="modal-head">
+        <span class="modal-title" id="modal-title"></span>
+        <div class="modal-actions">
+          <a class="btn btn-ghost btn-sm" id="modal-github" target="_blank" rel="noopener">Open in Space</a>
+          <button class="btn btn-ghost btn-sm" id="modal-copy" type="button">Copy</button>
+          <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+        </div>
+      </div>
+      <pre class="code modal-code"><code id="modal-code"></code></pre>
+    </div>
+  </div>
+
+  <script src="../../../app.js" defer></script>
+</body>
+</html>

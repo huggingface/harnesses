@@ -1,0 +1,74 @@
+meta:
+  title: "TwIL-8B harness adapters"
+  project: harness-adapters
+  trainer: AsyncGRPOTrainer
+  model_id: webAI-Official/TwIL-8B
+  description: "Experiment: one LoRA adapter per agent harness (pi, hermes, opencode) on a model not trained on agentic data, with more agent steps and a longer rollout timeout."
+  tags: [lora, agentic-rl, harbor, safeagents, multi-harness, experiment]
+  harnesses: [pi, hermes, opencode]
+  date_added: 2026-11-13
+  blog: https://huggingface.co/spaces/harness-hub/harness-adapters
+
+hardware:
+  hf_jobs: h200x4            # vLLM on GPU 0, one trainer per harness on GPUs 1-3
+  local: "4 GPUs, H200 class (untested)"
+
+datasets:
+  train:
+    - FineEnvs/SmolDataEnvs-harbor-train       # 150 medium + 250 hard
+    - harness-hub/traj2envs-rl@191a751bda511eada76f6a9a76513d143321a64a  # first 230 tasks
+  eval:
+    final-heldout: "FineEnvs/SmolDataEnvs-harbor-train, 150 easy/medium tasks from index 1000"
+    traj2envs-heldout: "harness-hub/traj2envs-rl, the 40 tasks from index 230"
+
+hyperparameters:
+  lora_r: 32
+  lora_target_modules: all-linear
+  learning_rate: 1.0e-5
+  num_generations: 8
+  gradient_accumulation_steps: 4
+  max_staleness: 4
+  temperature: 0.8
+  max_completion_length: 16384
+  max_output_tokens: 32768
+  max_model_len: 131072
+  token_budget: 65536
+  agent_step_limit: 30
+  agent_timeout_s: 1200
+  max_inflight: 12
+  tool_efficiency_weight: 0.1
+  max_steps: 100              # the blog post says 300; the launch command and the released checkpoints stop at 100
+  save_steps: 10
+
+vllm:
+  tool_call_parser: qwen3_coder
+  reasoning_parser: qwen3
+  chat_template: chat_template.jinja
+  trainer_flags: [--qwen3-5-response-template]
+
+trl:
+  commit: 9f8725f7ac8e840f1304c10c4521fc3c38de8ca5  # huggingface/trl main: LFM tree attention (#7966), in no release yet
+  pr: 7966
+
+provenance:
+  hf_job: 6aedb49dc78863f9c63408be
+  released:
+    pi: {step: 90, repo: harness-hub/TwIL-8B-pi}
+    hermes: {step: 60, repo: harness-hub/TwIL-8B-hermes}
+    opencode: {step: 100, repo: harness-hub/TwIL-8B-opencode}
+
+scripts:
+  train: {hf_jobs: train_hf_jobs.sh, local: train_local.sh}
+  eval: {hf_jobs: eval_hf_jobs.sh, local: eval_local.sh}
+
+# What the command builder on the recipes site offers. Each option is an environment variable of the script it runs.
+builder:
+  verified: {hf_jobs: false, local: false}   # whether the scripts of each platform ran as written (not yet on TRL main)
+  eval:
+    - env: SPLIT
+      label: Held-out split
+      choices: [final-heldout, traj2envs-heldout]
+    - env: CHECKPOINTS
+      label: Checkpoints
+      input: true
+      placeholder: "<path|glob|hub id>@<harnesses> ... (empty: the script's default)"

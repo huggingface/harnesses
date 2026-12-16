@@ -1,0 +1,59 @@
+meta:
+  title: "Qwen3.8-Flash-Next harness adapter"
+  project: harness-adapters
+  trainer: AsyncGRPOTrainer
+  model_id: Qwen/Qwen3.8-Flash-Next
+  description: "A pi harness adapter for the 180B Qwen3.8-Flash-Next, thinking on, trained with async GRPO on agentic coding and terminal tasks (scale800 + TermGrade). One 8-GPU B300 node: vLLM tensor + expert parallel on 4 GPUs, the LoRA trainer sharded with FSDP2 over the other 4. SLURM scripts only."
+  tags: [lora, agentic-rl, harbor, safeagents, fsdp2, slurm, thinking]
+  harnesses: [pi]
+  date_added: 2026-11-25
+
+hardware:
+  slurm: "one node with 8 B300 GPUs (288 GB each), exclusive; evals on 2 of them"
+
+datasets:
+  train:
+    - harness-hub/scale800-harbor@56c7f75d01f70859ec1354e97866e32a175c1a40   # 750 tasks
+    - harness-hub/termgrade-train-harbor                                      # 300 tasks, interleaved
+  eval:
+    tbfull: "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, all 89 tasks, 3600 s and 100 steps"
+    sbp: "harness-hub/swebench-pro-v2-hard51-harbor, 7200 s and 100 steps"
+
+hyperparameters:
+  lora_r: 32
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 2.0e-5
+  num_generations: 8
+  gradient_accumulation_steps: 4        # per trainer rank: 16 rows a step over 4 GPUs
+  max_staleness: 16
+  temperature: 0.8
+  max_completion_length: 32768          # half the token budget, thinking included
+  max_model_len: 65536
+  token_budget: 65536
+  agent_step_limit: 50
+  agent_timeout_s: 1800
+  max_inflight: 64
+  tool_efficiency_weight: 0.1
+  max_steps: 1000
+  save_steps: 5
+  thinking: true
+
+vllm:
+  tool_call_parser: qwen3_coder
+  reasoning_parser: qwen3
+  extra_args: [--language-model-only, --enable-prefix-caching, "--mamba-cache-mode align", "--tensor-parallel-size 4",
+               --enable-expert-parallel, --disable-custom-all-reduce, "--model-loader-extra-config '{\"enable_weights_track\": false}'"]
+  env: {VLLM_ALLREDUCE_USE_FLASHINFER: "0"}
+
+transformers: "huggingface/transformers@66f51e76, with modeling_qwen4_exp.py replaced by modeling_qwen4_exp.flashnext.py"
+
+trl:
+  upstream_base: d115286bc5aef8d346e8510bfe312803c7881c4a
+  patch: trl.patch            # tree packing for Qwen4-Exp in AsyncGRPO, relative to upstream_base
+
+provenance:
+  status: training
+
+scripts:
+  train: {slurm: train_slurm.sh}
+  eval: {slurm: eval_slurm.sh}

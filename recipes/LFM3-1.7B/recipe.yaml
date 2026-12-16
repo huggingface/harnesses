@@ -1,0 +1,75 @@
+meta:
+  title: "LFM3-1.7B harness adapters"
+  project: harness-adapters
+  trainer: AsyncGRPOTrainer
+  model_id: LiquidAI/LFM3-1.7B
+  description: "One LoRA adapter per agent harness (pi, hermes, opencode), trained with async GRPO inside the unmodified harness on verifiable Harbor tasks, with safeagents checking every tool call."
+  tags: [lora, agentic-rl, harbor, safeagents, multi-harness]
+  harnesses: [pi, hermes, opencode]
+  date_added: 2026-11-13
+  blog: https://huggingface.co/spaces/harness-hub/harness-adapters
+
+hardware:
+  hf_jobs: h200x2            # vLLM on GPU 0, the three trainers sharing GPU 1
+  local: "2 GPUs, H200 class (untested)"
+
+datasets:
+  train:
+    - FineEnvs/SmolDataEnvs-harbor-train       # 300 medium + 250 hard
+    - harness-hub/traj2envs-rl@191a751bda511eada76f6a9a76513d143321a64a  # first 230 tasks
+  eval:
+    final-heldout: "FineEnvs/SmolDataEnvs-harbor-train, 150 easy/medium tasks from index 1000"
+    traj2envs-heldout: "harness-hub/traj2envs-rl, the 40 tasks from index 230"
+
+hyperparameters:
+  lora_r: 32
+  lora_target_modules: all-linear
+  learning_rate: 1.0e-5
+  num_generations: 8
+  gradient_accumulation_steps: 4
+  max_staleness: 4
+  temperature: 0.8
+  max_completion_length: 16384
+  max_output_tokens: 32768
+  max_model_len: 131072
+  token_budget: 65536
+  agent_step_limit: 17
+  agent_timeout_s: 600
+  max_inflight: 48
+  tool_efficiency_weight: 0.1
+  max_steps: 400
+  save_steps: 10
+
+vllm:
+  tool_call_parser: qwen3_coder
+  reasoning_parser: qwen3
+  trust_remote_code: true
+  commit: fac2ce2eb3633c44a104a66dbb30d0e6c7f4493e
+  overlays_from: https://github.com/atmikshetty/vllm/tree/5f67fbcbb2336b0e551c0df2b4c0eb51b030c553
+
+trl:
+  commit: 9f8725f7ac8e840f1304c10c4521fc3c38de8ca5  # huggingface/trl main: LFM tree attention (#7966), in no release yet
+  pr: 7966
+
+provenance:
+  hf_job: 6aedb4820e0338d1bb8107eb
+  released:
+    pi: {step: 400, repo: harness-hub/LFM3-1.7B-pi}
+    hermes: {step: 400, repo: harness-hub/LFM3-1.7B-hermes}
+    opencode: {step: 400, repo: harness-hub/LFM3-1.7B-opencode}
+
+scripts:
+  train: {hf_jobs: train_hf_jobs.sh, local: train_local.sh}
+  eval: {hf_jobs: eval_hf_jobs.sh, local: eval_local.sh}
+
+# What the command builder on the recipes site offers. Each option is an environment variable of the script it runs.
+builder:
+  verified: {hf_jobs: false, local: false}   # whether the scripts of each platform ran as written (not yet on TRL main)
+  eval:
+    - env: SPLIT
+      label: Held-out split
+      choices: [final-heldout, traj2envs-heldout]
+    - env: CHECKPOINTS
+      label: Checkpoints
+      input: true
+      placeholder: "<path|glob|hub id>@<harnesses> ... (empty: the script's default)"

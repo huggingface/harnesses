@@ -1,0 +1,89 @@
+meta:
+  title: "Qwen3.8-27B harness adapters"
+  project: harness-adapters
+  trainer: AsyncGRPOTrainer
+  model_id: Qwen/Qwen3.8-27B
+  description: "One LoRA adapter per agent harness (pi, hermes, opencode) on Qwen3.8-27B, trained with async GRPO on agentic coding and terminal tasks (scale800 + TermGrade), one job per harness, thinking off."
+  tags: [lora, agentic-rl, harbor, safeagents, multi-harness]
+  harnesses: [pi, hermes, opencode]
+  date_added: 2026-11-13
+
+hardware:
+  local: "2 GPUs per harness, H200 or B200 class (untested)"
+  hf_jobs: "h200x2 per harness (untested)"
+
+datasets:
+  train:
+    - harness-hub/scale800-harbor@56c7f75d01f70859ec1354e97866e32a175c1a40   # 750 tasks
+    - harness-hub/termgrade-train-harbor                                      # 300 tasks, interleaved
+  eval:
+    sbp-hard51: harness-hub/swebench-pro-v2-hard51-harbor
+    tb21-20pct: "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 18 tasks"
+    s800-heldout: "harness-hub/scale800-heldout-harbor (the repositories left out of training), 1800 s and 50 steps as in training"
+    automationbench: "Zapier AutomationBench, 10 tasks per domain (60), as the base eval"
+
+hyperparameters:
+  lora_r: 32
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 2.0e-5
+  num_generations: 8
+  gradient_accumulation_steps: 16
+  max_staleness: 16
+  temperature: 0.8
+  max_completion_length: 16384
+  max_model_len: 65536
+  token_budget: 65536
+  agent_step_limit: 50
+  agent_timeout_s: 1800
+  max_inflight: 64
+  tool_efficiency_weight: 0.1
+  max_steps: 1000
+  save_steps: 10
+  thinking: false
+
+vllm:
+  tool_call_parser: qwen3_xml
+  reasoning_parser: qwen3
+  extra_args: [--language-model-only, --enable-prefix-caching, --mamba-cache-mode align]
+
+trl:
+  fork: "younesbelkada/trl@e498acc637084cffff14deb09ccdc423a766adb2 (async-grpo-shared-vllm)"
+  upstream_base: d115286bc5aef8d346e8510bfe312803c7881c4a
+  patch: trl.patch            # the fork's changes to trl/, relative to upstream_base
+
+scripts:
+  train: {hf_jobs: train_hf_jobs.sh, local: train_local.sh}
+  eval: {hf_jobs: eval_hf_jobs.sh, local: eval_local.sh}
+
+# What the command builder on the recipes site offers. Each option is an environment variable of the script it runs.
+builder:
+  verified: {hf_jobs: false, local: false}   # whether the scripts of each platform ran as written
+  train:
+    - env: HARNESS
+      label: Harnesses
+      choices: [pi, hermes, opencode]
+      multi: true                # one job per harness: HARNESSES="..." on HF Jobs
+      hf_jobs_env: HARNESSES
+      platforms: [hf_jobs]
+    - env: HARNESS
+      label: Harness
+      choices: [pi, hermes, opencode]
+      platforms: [local]         # one machine trains one harness
+  eval:
+    - env: BENCH
+      label: Benchmark
+      choices:
+        - sbp
+        - tb
+        - s800
+        - {value: automationbench, platforms: [hf_jobs, local]}
+    - env: POLICIES
+      label: Policies
+      input: true
+      default: "Qwen/Qwen3.8-27B@pi,hermes,opencode"
+      unless: {BENCH: automationbench}
+    - env: CHECKPOINTS
+      label: Checkpoints
+      input: true
+      default: "base"
+      when: {BENCH: automationbench}

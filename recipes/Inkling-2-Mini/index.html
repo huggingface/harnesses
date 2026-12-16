@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>thinkingmachines/Inkling-2-Mini · Harness adapters · TRL Recipes</title>
+  <meta name="description" content="LoRA adapters for six agent harnesses on Inkling 2 Mini, trained with async GRPO. Released at reasoning effort high: pi, Hermes, Codex, oh-my-pi, OpenCode and DeepSeek Harness (+ GGUF). PRESET=&lt;harness&gt;-adapted reruns a released adapter (b200x4); the default effort-none runs one h200x2 job per harness.">
+  <link rel="canonical" href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.html">
+  <link rel="describedby" type="text/markdown" href="../../../llms.txt">
+  <link rel="alternate" type="application/json" href="../../../catalog.json" title="TRL Recipes Catalog (JSON)">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="alternate" type="application/json" href="recipe.json">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "thinkingmachines/Inkling-2-Mini · Harness adapters · TRL Recipes", "description": "LoRA adapters for six agent harnesses on Inkling 2 Mini, trained with async GRPO. Released at reasoning effort high: pi, Hermes, Codex, oh-my-pi, OpenCode and DeepSeek Harness (+ GGUF). PRESET=<harness>-adapted reruns a released adapter (b200x4); the default effort-none runs one h200x2 job per harness.", "url": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.html", "datePublished": "2026-11-25", "keywords": "AsyncGRPOTrainer, lora, agentic-rl, harbor, safeagents, multi-harness, live", "encoding": [{"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.md"}, {"@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/recipe.json"}]}</script>
+  <meta property="og:title" content="thinkingmachines/Inkling-2-Mini · Harness adapters · TRL Recipes">
+  <meta property="og:description" content="LoRA adapters for six agent harnesses on Inkling 2 Mini, trained with async GRPO. Released at reasoning effort high: pi, Hermes, Codex, oh-my-pi, OpenCode and DeepSeek Harness (+ GGUF). PRESET=&lt;harness&gt;-adapted reruns a released adapter (b200x4); the default effort-none runs one h200x2 job per harness.">
+  <meta property="og:url" content="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/zG5_UiVpP1hkuRQOD73de.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html" aria-label="TRL Recipes home">
+        <img class="brand-mark" src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/zG5_UiVpP1hkuRQOD73de.png" alt="TRL">
+        <span class="brand-slash">/</span><span class="brand-sub">Recipes</span>
+      </a>
+      <button class="search-trigger" id="search-trigger" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <span class="search-placeholder">Search models, projects or trainers…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <nav class="topnav">
+        <a href="../../../index.html#/browse">Browse</a>
+        <a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">Docs</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 017.5 3.5a7 7 0 109 9z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="app" data-page="recipe" data-root="../../../" data-project="harness-adapters" data-recipe="harness-adapters/Inkling-2-Mini">
+<div class="layout">
+    <aside class="sidebar"><div class="sidebar-inner"><a class="sidebar-title" href="../../../index.html#/browse">Recipes</a><div class="tree-trainer"><a class="tree-project" href="../../../recipes/carbon-x/index.html">Carbon-X</a><div class="tree-models"><a class="tree-model" href="../../../recipes/carbon-x/Carbon-X/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/5f0c746619cb630495b814fd/Alv1BYsORk-HMLuEqKhD7.png" alt="" loading="lazy">Carbon-X</a></div><a class="tree-project" href="../../../recipes/cyber/index.html">Cyber</a><div class="tree-models"><a class="tree-model" href="../../../recipes/cyber/Qwen4-35B-A3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen4-35B-A3B</a></div><a class="tree-project" href="../../../recipes/harness-adapters/index.html">Harness adapters</a><div class="tree-models"><a class="tree-model" href="../../../recipes/harness-adapters/Nanbeige4.3-3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/646f0d118ff94af23bc44aab/GXHCollpMRgvYqUXQ2BQ7.png" alt="" loading="lazy">Nanbeige4.3-3B</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen4-35B-A3B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen4-35B-A3B</a><a class="tree-model is-current" href="../../../recipes/harness-adapters/Inkling-2-Mini/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" alt="" loading="lazy">Inkling-2-Mini</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen3.8-Flash-Next/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-Flash-Next</a><a class="tree-model" href="../../../recipes/harness-adapters/LFM2.5-24B-A2B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM2.5-24B-A2B</a><a class="tree-model" href="../../../recipes/harness-adapters/LFM3-1.7B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM3-1.7B</a><a class="tree-model" href="../../../recipes/harness-adapters/Qwen3.8-27B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-27B</a><a class="tree-model" href="../../../recipes/harness-adapters/TwIL-8B/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6483b6ffa7e293d5722577cd/Dh0hsjEncJ0NOAIZzEahN.png" alt="" loading="lazy">TwIL-8B</a></div><a class="tree-project" href="../../../guides/multi-harness-rl/index.html">Multi-Harness RL</a><div class="tree-models"><a class="tree-model" href="../../../guides/multi-harness-rl/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt="" loading="lazy">LFM2.5-2.6B</a></div><a class="tree-project" href="../../../guides/openenv-coding-tasks/index.html">RL Environment Pipeline</a><div class="tree-models"><a class="tree-model" href="../../../guides/openenv-coding-tasks/index.html"><img class="avatar avatar-xs" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" loading="lazy">Qwen3.8-27B</a></div></div></div></aside>
+    <div class="main">
+      <nav class="crumbs"><a href="../../../index.html#/browse">Recipes</a><span class="crumb-sep">/</span><a href="../index.html">Harness adapters</a><span class="crumb-sep">/</span><span>Inkling-2-Mini</span></nav>
+      <header class="recipe-head">
+        <img class="avatar avatar-lg" src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" alt="" loading="lazy">
+        <div class="recipe-head-body">
+          <h1><span class="muted-org">thinkingmachines/</span>Inkling-2-Mini</h1>
+          <p class="lede">LoRA adapters for six agent harnesses on Inkling 2 Mini, trained with async GRPO. Released at reasoning effort high: pi, Hermes, Codex, oh-my-pi, OpenCode and DeepSeek Harness (+ GGUF). PRESET=&lt;harness&gt;-adapted reruns a released adapter (b200x4); the default effort-none runs one h200x2 job per harness.</p>
+          <div class="chips"><span class="chip chip-mono">AsyncGRPOTrainer</span><span class="chip" title="HF Jobs: h200x2 per harness, 32768-token window; b200x4 for the presets (65536-token window)">H200 · B200</span><span class="chip">LoRA r32</span><span class="chip">1,000 steps</span><span class="chip chip-wrap"><span class="nowrap">pi</span> · <span class="nowrap">hermes</span> · <span class="nowrap">codex</span> · <span class="nowrap">oh-my-pi</span> · <span class="nowrap">opencode</span> · <span class="nowrap">deepseek-harness</span></span><span class="chip chip-soft">lora</span><span class="chip chip-soft">agentic-rl</span><span class="chip chip-soft">harbor</span><span class="chip chip-soft">safeagents</span><span class="chip chip-soft">multi-harness</span><span class="chip chip-soft">live</span></div>
+          <div class="actions">
+            <a class="btn" href="https://huggingface.co/collections/harness-hub/inkling-2-mini-harness-adapters-6b123a3810ba76a518e8d6f3" target="_blank" rel="noopener"><span class="hf">🤗</span> Released models</a><a class="btn btn-ghost" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">Base model</a>
+            <a class="btn btn-ghost" href="https://huggingface.co/spaces/trl-lib/trl-recipes/tree/main/recipes/harness-adapters/Inkling-2-Mini" target="_blank" rel="noopener">Browse files</a>
+            <a class="btn btn-ghost" href="index.md">Markdown</a>
+            <a class="btn btn-ghost" href="recipe.json">JSON</a>
+            
+            <button class="btn btn-ghost" type="button" id="copy-link">Copy link</button>
+            
+          </div>
+        </div>
+      </header>
+      <section class="builder" id="builder"><div class="builder-head">
+          <div><h2>Command builder</h2><p class="builder-summary" id="builder-summary">Train · HF Jobs · h200x2 per harness, 32768-token window; b200x4 for the presets (65536-token window)</p></div>
+          <span class="status is-untested">Not run as written yet</span>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="tabs" role="tablist"><button type="button" class="tab is-on" data-tab="command">Command</button><button type="button" class="tab" data-tab="script" id="script-tab">train_hf_jobs.sh</button></div>
+            <button type="button" class="btn btn-sm btn-term" id="copy-command">Copy</button>
+          </div>
+          <pre class="code terminal-code"><code id="command-code" class="language-bash">hf download trl-lib/trl-recipes --repo-type space --include &quot;recipes/harness-adapters/*&quot; --local-dir trl-recipes
+cd trl-recipes/recipes/harness-adapters/Inkling-2-Mini
+HARNESS=pi \
+PRESET=pi-adapted \
+BUCKET=&quot;&lt;your user&gt;/&lt;bucket&gt;&quot; \
+bash train_hf_jobs.sh</code></pre>
+        </div></section>
+      <section class="section" id="guide"><h2 class="section-title">Guide</h2><div class="prose" id="recipe-guide"><p>LoRA adapters on <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener"><code>thinkingmachines/Inkling-2-Mini</code></a>, one per
+harness. Collection: <a href="https://huggingface.co/collections/harness-hub/inkling-2-mini-harness-adapters" target="_blank" rel="noopener">harness-hub/inkling-2-mini-harness-adapters</a>.
+Shared setup: <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/README.md" target="_blank" rel="noopener">../README.md</a>. Every setting: <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/recipe.yaml" target="_blank" rel="noopener">recipe.yaml</a>.</p>
+<h2 id="released-adapters">Released adapters <a class="anchor" href="#released-adapters" aria-label="Link to section">#</a></h2>
+<p>All at reasoning effort high, temperature 1.0, trained on 4 B300 GPUs. Results are paired against the base model under
+the same harness; tokens are output tokens per solved task. Each has a <code>-GGUF</code> version.</p>
+<table>
+<thead>
+<tr>
+<th>Harness</th>
+<th>Adapter</th>
+<th>Step</th>
+<th>Headline result (base → adapter)</th>
+<th>Tokens</th>
+<th>Preset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pi</td>
+<td><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted" target="_blank" rel="noopener">Inkling-2-Mini-pi-adapted</a></td>
+<td>100</td>
+<td>Terminal-Bench 2.1 pass@3 56.2 → 70.8%, avg@3 44.2 → 56.9%; SWE-bench Pro 66.7 → 70.6%</td>
+<td>−40%</td>
+<td><code>pi-adapted</code></td>
+</tr>
+<tr>
+<td>Hermes</td>
+<td><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted" target="_blank" rel="noopener">Inkling-2-Mini-hermes-adapted</a></td>
+<td>180</td>
+<td>SWE-bench Pro pass@3 72.0 → 84.0%; Terminal-Bench 2.1 pass@3 69.8 → 73.3%</td>
+<td>−40%</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-codex-adapted" target="_blank" rel="noopener">Inkling-2-Mini-codex-adapted</a></td>
+<td>200</td>
+<td>SWE-bench Pro pass@3 66.0 → 74.0%, avg@3 46.7 → 60.7%; Terminal-Bench 2.1 pass@3 64.6 → 65.8%</td>
+<td>−44%</td>
+<td><code>codex-adapted</code></td>
+</tr>
+<tr>
+<td>oh-my-pi</td>
+<td><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-omp-adapted" target="_blank" rel="noopener">Inkling-2-Mini-omp-adapted</a></td>
+<td>180</td>
+<td>SWE-bench Pro pass@3 78.0 → 84.0%; Terminal-Bench 2.1 pass@3 69.0 → 71.8%</td>
+<td>−41%</td>
+<td><code>omp-adapted</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-opencode-adapted" target="_blank" rel="noopener">Inkling-2-Mini-opencode-adapted</a></td>
+<td>180</td>
+<td>SWE-bench Pro pass@1 47.1 → 64.7%; Terminal-Bench 2.1 56.1 → 57.3%</td>
+<td>−30%</td>
+<td><code>opencode-adapted</code></td>
+</tr>
+<tr>
+<td>DeepSeek Harness</td>
+<td><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-dsh-adapted" target="_blank" rel="noopener">Inkling-2-Mini-dsh-adapted</a></td>
+<td>140</td>
+<td>SWE-bench Pro pass@1 66.0 → 68.0%; Terminal-Bench 2.1 50.6 → 51.7%</td>
+<td>−15 to −20%</td>
+<td><code>dsh-adapted</code></td>
+</tr>
+</tbody>
+</table>
+<p>Also released: <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-preview" target="_blank" rel="noopener">Inkling-2-Mini-pi-adapted-preview</a>
+(pi, effort none, step 200). Hermes has no preset: its task mix and tool budget (15) differ from the others'. Full
+results in each model card.</p>
+<h2 id="train">Train <a class="anchor" href="#train" aria-label="Link to section">#</a></h2>
+<pre class="code"><code class="language-sh">BUCKET=&lt;user&gt;/&lt;bucket&gt; PRESET=codex-adapted bash train_hf_jobs.sh
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Pick</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRESET</code></td>
+<td>a released adapter's settings (table above), or <code>effort-none</code></td>
+<td><code>effort-none</code></td>
+</tr>
+<tr>
+<td><code>HARNESS</code></td>
+<td><code>pi</code>, <code>hermes</code>, <code>codex</code>, <code>oh-my-pi</code>, <code>opencode</code>, <code>deepseek-harness</code></td>
+<td>the preset's, else <code>pi</code></td>
+</tr>
+<tr>
+<td><code>MAX_STEPS</code></td>
+<td>steps to train</td>
+<td>the preset's released step, else 1,000</td>
+</tr>
+<tr>
+<td><code>GPU</code>, <code>TRAIN_GPUS</code></td>
+<td>job GPU type and trainer GPUs (vLLM gets one more)</td>
+<td>presets: <code>b200</code>, 3 (b200x4); else <code>h200</code>, 1 (h200x2)</td>
+</tr>
+<tr>
+<td><code>EFFORT</code></td>
+<td><code>none</code>, <code>low</code>, <code>medium</code>, <code>high</code></td>
+<td>presets: <code>high</code>; else <code>none</code></td>
+</tr>
+<tr>
+<td><code>TASK_IDS</code>, <code>N_TASKS</code></td>
+<td>task list in this folder, and how many</td>
+<td>presets: <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/filtered_tasks.txt" target="_blank" rel="noopener">filtered_tasks.txt</a>, 989 (pi: <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/pi_adapted_tasks.txt" target="_blank" rel="noopener">pi_adapted_tasks.txt</a>, 1,431)</td>
+</tr>
+<tr>
+<td><code>TRL_COMMIT</code></td>
+<td>huggingface/trl commit installed over the launcher's TRL</td>
+<td><code>bcd020ca</code> (main)</td>
+</tr>
+</tbody>
+</table>
+<p>Any variable overrides the preset; <code>train_hf_jobs.sh</code>'s header lists the rest (<code>TEMPERATURE</code>, <code>GRAD_ACCUM</code>,
+<code>TOKEN_BUDGET</code>, <code>MAX_INFLIGHT</code>, <code>SPLIT</code>, <code>MIX_SPLIT</code>, <code>TRAIN_EXTRA</code>). The presets have not run as written on HF Jobs:
+the released runs had vLLM on 2 GPUs (tensor parallel) and the trainer on 2.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Presets (released adapters)</th>
+<th><code>effort-none</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasks</td>
+<td><a href="https://huggingface.co/datasets/harness-hub/UltraTerminals" target="_blank" rel="noopener">UltraTerminals</a> <code>@24e4ce50</code>, coding (SWE-smith, Tasksmith) + Cedar/OpenFGA cyber, interleaved</td>
+<td>scale800 (750) + TermGrade (300), interleaved</td>
+</tr>
+<tr>
+<td>Reasoning effort / temperature</td>
+<td>high / 1.0</td>
+<td>none / 0.8</td>
+</tr>
+<tr>
+<td>Window / output tokens per call</td>
+<td>65,536 / 32,768</td>
+<td>32,768 / 8,192</td>
+</tr>
+<tr>
+<td>Gradient accumulation / in flight</td>
+<td>16 / 96</td>
+<td>32 / 64</td>
+</tr>
+<tr>
+<td>Reward on solved rollouts</td>
+<td>+ 0.1 × clip(1 − tool calls / 30, 0, 1) − 0.2 × min(1, tokens / 65,536)</td>
+<td>+ 0.1 tool-efficiency bonus</td>
+</tr>
+<tr>
+<td>Hardware on HF Jobs</td>
+<td>b200x4</td>
+<td>h200x2</td>
+</tr>
+<tr>
+<td>Common</td>
+<td>LoRA r32 α64 on attention q/k/v/o (experts frozen), lr 2e-5, 8 rollouts, staleness 16, 50 agent steps, 1,800 s</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p><code>filtered_tasks.txt</code> is <code>pi_adapted_tasks.txt</code> without the tasks the pi run solved every time.</p>
+<h2 id="evaluate">Evaluate <a class="anchor" href="#evaluate" aria-label="Link to section">#</a></h2>
+<pre class="code"><code class="language-sh">BUCKET=&lt;user&gt;/&lt;bucket&gt; BENCH=tbfull EFFORT=high TEMPERATURE=1.0 EVALS=&quot;codex@codex:base codex@codex:200&quot; bash eval_hf_jobs.sh
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Pick</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EVALS</code></td>
+<td><code>&lt;run folder part&gt;@&lt;harness&gt;:&lt;step or base&gt;</code>, space-separated; one h200 job each</td>
+<td>required</td>
+</tr>
+<tr>
+<td><code>BENCH</code></td>
+<td><code>tbfull</code> (Terminal-Bench 2.1, 89 tasks, 1 h) or <code>sbp</code> (SWE-bench Pro hard 51, 2 h)</td>
+<td><code>tbfull</code></td>
+</tr>
+<tr>
+<td><code>EFFORT</code></td>
+<td><code>none</code>, <code>default</code>, or a level (<code>high</code> as the released adapters, <code>max</code> for DeepSeek Harness)</td>
+<td><code>none</code></td>
+</tr>
+<tr>
+<td><code>TEMPERATURE</code></td>
+<td>1.0 as in training</td>
+<td>0.8</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoints are read from the bucket's <code>runs/</code>. <code>eval_listener_hf.sh</code> schedules an hourly eval of the newest one.</p>
+<h2 id="what-inkling-needs">What Inkling needs <a class="anchor" href="#what-inkling-needs" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>TRL</strong> main at <code>bcd020ca</code>, no patch: Inkling 2 tree packing and adapter-only LoRA sync. <code>async_grpo_harbor.py</code>
+  renames each synced adapter to vLLM's Inkling module names (<code>llm</code>, <code>attn.wq_du</code>, ...); checkpoints keep
+  transformers' names.</li>
+<li><strong>transformers 5.24.0</strong> (first with Inkling 2 Loop) and a <strong>vLLM nightly</strong> <code>b976fff8</code> (runtime LoRA, <code>inkling</code> tool and
+  reasoning parsers). vLLM serves the quantized checkpoint, the trainer trains the BF16-dequantized model.</li>
+<li><strong>LoRA on attention only</strong>: the four projections vLLM serves LoRA on for this model.</li>
+<li><strong>Effort, not <code>enable_thinking</code></strong>: Inkling's chat template has no thinking switch.</li>
+<li><strong>Window</strong>: on H200, 32,768 tokens (40,960 ran out of memory on the trainer); 65,536 needs B200/B300.</li>
+</ul></div></section><section class="section" id="hyperparameters"><h2 class="section-title">Hyperparameters</h2><div class="kv"><div class="kv-row"><span class="kv-key mono">lora_r</span><span class="kv-val">32</span></div><div class="kv-row"><span class="kv-key mono">lora_target_modules</span><span class="kv-val">.*language_model.*self_attn\.(q_proj|k_proj|v_proj|o_proj)\.linear</span></div><div class="kv-row"><span class="kv-key mono">learning_rate</span><span class="kv-val">2e-5</span></div><div class="kv-row"><span class="kv-key mono">num_generations</span><span class="kv-val">8</span></div><div class="kv-row"><span class="kv-key mono">gradient_accumulation_steps</span><span class="kv-val">32</span></div><div class="kv-row"><span class="kv-key mono">max_staleness</span><span class="kv-val">16</span></div><div class="kv-row"><span class="kv-key mono">temperature</span><span class="kv-val">0.8</span></div><div class="kv-row"><span class="kv-key mono">max_completion_length</span><span class="kv-val">8,192</span></div><div class="kv-row"><span class="kv-key mono">max_model_len</span><span class="kv-val">32,768</span></div><div class="kv-row"><span class="kv-key mono">token_budget</span><span class="kv-val">32,768</span></div><div class="kv-row"><span class="kv-key mono">agent_step_limit</span><span class="kv-val">50</span></div><div class="kv-row"><span class="kv-key mono">agent_timeout_s</span><span class="kv-val">1,800</span></div><div class="kv-row"><span class="kv-key mono">max_inflight</span><span class="kv-val">64</span></div><div class="kv-row"><span class="kv-key mono">tool_efficiency_weight</span><span class="kv-val">0.1</span></div><div class="kv-row"><span class="kv-key mono">max_steps</span><span class="kv-val">1,000</span></div><div class="kv-row"><span class="kv-key mono">save_steps</span><span class="kv-val">10</span></div><div class="kv-row"><span class="kv-key mono">thinking</span><span class="kv-val">false</span></div><div class="kv-row"><span class="kv-key mono">presets</span><span class="kv-val">PRESET=&lt;pi|codex|omp|opencode|dsh&gt;-adapted: reasoning effort high, temperature 1.0, 16 gradient-accumulation steps, 96 rollouts in flight, 65536-token window, 32768 output tokens a call, tool-efficiency bonus 0.1 x clip(1 - tool calls / 30, 0, 1), length penalty 0.2 x min(1, tokens / 65536) on correct rollouts, MAX_STEPS = the released step</span></div></div><h3 class="sub-title">Serving (vLLM)</h3><div class="kv"><div class="kv-row"><span class="kv-key mono">commit</span><span class="kv-val">b976fff86af82c559b19aa676f52ea193eb0c188</span></div><div class="kv-row"><span class="kv-key mono">tool_call_parser</span><span class="kv-val">inkling</span></div><div class="kv-row"><span class="kv-key mono">reasoning_parser</span><span class="kv-val">inkling</span></div><div class="kv-row"><span class="kv-key mono">extra_args</span><span class="kv-val">--enable-prefix-caching, --default-chat-template-kwargs &#x27;{&quot;reasoning_effort&quot;: &quot;none&quot;}&#x27;</span></div></div><h3 class="sub-title">Hardware</h3><div class="kv"><div class="kv-row"><span class="kv-key">HF Jobs</span><span class="kv-val">h200x2 per harness, 32768-token window; b200x4 for the presets (65536-token window) <span class="status is-untested status-sm">untested</span></span></div></div></section><section class="section" id="datasets"><h2 class="section-title">Datasets</h2><h3 class="sub-title">Training</h3><ul class="file-list"><li><a href="https://huggingface.co/datasets/harness-hub/scale800-harbor" target="_blank" rel="noopener"><code>harness-hub/scale800-harbor</code></a> <span class="muted mono">@56c7f75d</span></li><li><a href="https://huggingface.co/datasets/harness-hub/termgrade-train-harbor" target="_blank" rel="noopener"><code>harness-hub/termgrade-train-harbor</code></a></li><li><a href="https://huggingface.co/datasets/harness-hub/UltraTerminals" target="_blank" rel="noopener"><code>harness-hub/UltraTerminals</code></a> <span class="muted mono">@24e4ce50</span></li></ul><h3 class=sub-title>Evaluation</h3><div class=kv><div class="kv-row"><span class="kv-key mono">tbfull</span><span class="kv-val">harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, all 89 tasks, 3600 s and 100 steps</span></div><div class="kv-row"><span class="kv-key mono">sbp</span><span class="kv-val">harness-hub/swebench-pro-v2-hard51-harbor, 7200 s and 100 steps</span></div></div></section><section class="section" id="trl"><h2 class="section-title">TRL version</h2><p>This recipe runs on <code>huggingface/trl</code> main at <a href="https://github.com/huggingface/trl/commit/bcd020cab58b21f5b290012bd31f0cc3f6f49524" target="_blank" rel="noopener"><code>bcd020ca</code></a>: no fork and no patch, but not in a release yet. The launchers install it for you.</p><pre class="code"><code class="language-bash">pip install &quot;trl @ git+https://github.com/huggingface/trl.git@bcd020cab58b21f5b290012bd31f0cc3f6f49524&quot;</code></pre></section><section class="section" id="files"><h2 class="section-title">Files</h2><ul class="file-list"><li><button type="button" class="file-btn" data-view="train_hf_jobs.sh"><code>train_hf_jobs.sh</code></button></li><li><button type="button" class="file-btn" data-view="eval_hf_jobs.sh"><code>eval_hf_jobs.sh</code></button></li><li><button type="button" class="file-btn" data-view="recipe.yaml"><code>recipe.yaml</code></button></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/async_grpo_harbor.py" target="_blank" rel="noopener"><code>async_grpo_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/eval_listener_hf.py" target="_blank" rel="noopener"><code>eval_listener_hf.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/eval_listener_hf.sh" target="_blank" rel="noopener"><code>eval_listener_hf.sh</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/filtered_tasks.txt" target="_blank" rel="noopener"><code>filtered_tasks.txt</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/Inkling-2-Mini/pi_adapted_tasks.txt" target="_blank" rel="noopener"><code>pi_adapted_tasks.txt</code> ↗</a></li><li><a href="index.md"><code>index.md</code></a></li><li><a href="recipe.json"><code>recipe.json</code></a></li></ul><h3 class="sub-title">Shared by the project</h3><ul class="file-list"><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/async_grpo_harbor.py" target="_blank" rel="noopener"><code>scripts/async_grpo_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_harbor.py" target="_blank" rel="noopener"><code>scripts/atif_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_smoldataenvs.py" target="_blank" rel="noopener"><code>scripts/atif_smoldataenvs.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/atif_traj2envs.py" target="_blank" rel="noopener"><code>scripts/atif_traj2envs.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/eval_sweep.py" target="_blank" rel="noopener"><code>scripts/eval_sweep.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/evaluate_harbor.py" target="_blank" rel="noopener"><code>scripts/evaluate_harbor.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/launcher_eval.py" target="_blank" rel="noopener"><code>scripts/launcher_eval.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/launcher_train.py" target="_blank" rel="noopener"><code>scripts/launcher_train.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/release_adapters.py" target="_blank" rel="noopener"><code>scripts/release_adapters.py</code> ↗</a></li><li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/scripts/slurm_setup.sh" target="_blank" rel="noopener"><code>scripts/slurm_setup.sh</code> ↗</a></li></ul></section>
+      <div class="recipe-foot">
+        <span>Added 2026-11-25</span>
+        <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/discussions/new?title=%5Bharness-adapters/Inkling-2-Mini%5D%20" target="_blank" rel="noopener">Report an issue</a>
+      </div>
+    </div>
+    <aside class="toc"><div class="toc-inner"><div class="toc-title">On this page</div><a href="#builder" data-scroll="builder">Command builder</a><a href="#guide" data-scroll="guide">Guide</a><a href="#hyperparameters" data-scroll="hyperparameters">Hyperparameters</a><a href="#datasets" data-scroll="datasets">Datasets</a><a href="#trl" data-scroll="trl">TRL version</a><a href="#files" data-scroll="files">Files</a></div></aside>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://huggingface.co/spaces/trl-lib/trl-recipes/discussions/new" target="_blank" rel="noopener">Request a recipe</a>
+        <a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">TRL documentation</a>
+        <a href="https://huggingface.co/docs/huggingface_hub/guides/jobs" target="_blank" rel="noopener">HF Jobs</a>
+        <a href="index.md">Markdown</a>
+        <a href="recipe.json">Recipe JSON</a>
+        <a href="../../../llms.txt">llms.txt</a>
+        <a href="../../../catalog.json">Catalog JSON</a>
+        <a href="../../../recipes.json" target="_blank" rel="noopener">Full JSON</a>
+      </div>
+      <p class="footer-note" id="footer-note">12 recipes, built 2026-12-14 12:32 UTC.</p>
+    </div>
+  </footer>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-close></div>
+    <div class="palette-box" role="dialog" aria-label="Search recipes">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <input id="palette-input" type="text" placeholder="Search models, projects or trainers…" autocomplete="off" spellcheck="false">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-results" id="palette-results"></ul>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog">
+      <div class="modal-head">
+        <span class="modal-title" id="modal-title"></span>
+        <div class="modal-actions">
+          <a class="btn btn-ghost btn-sm" id="modal-github" target="_blank" rel="noopener">Open in Space</a>
+          <button class="btn btn-ghost btn-sm" id="modal-copy" type="button">Copy</button>
+          <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+        </div>
+      </div>
+      <pre class="code modal-code"><code id="modal-code"></code></pre>
+    </div>
+  </div>
+
+  <script src="../../../app.js" defer></script>
+</body>
+</html>

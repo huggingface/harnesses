@@ -1,0 +1,112 @@
+meta:
+  title: "Nanbeige4.3-3B harness adapter for pi"
+  project: harness-adapters
+  trainer: AsyncGRPOTrainer
+  model_id: Nanbeige/Nanbeige4.3-3B
+  description: "Train a LoRA adapter for pi with async GRPO on UltraTerminal. With a binary reward and thinking enabled, the original step-40 adapter raised Terminal-Bench 2.1 pass@1 from 46.0% to 58.0%."
+  tags: [lora, agentic-rl, harbor, safeagents]
+  harnesses: [pi]
+  date_added: 2026-12-14
+
+hardware:
+  hf_jobs: "h200x8 for training (6 vLLM, 2 DDP), h200x4 for evaluation"
+
+model:
+  checkpoint: Nanbeige/Nanbeige4.3-3B@e46ac262e4e8baad8ac4c34ea96e49ab4d3a81de
+  adapter: harness-hub/Nanbeige4.3-3B-pi-adapted@ee3d3cc9659ed26e708e96b30b5b5d0e4a314722
+  adapter_step: 40
+  serve_copy: "prepare_model.py preserves chat prefixes and adds tree_fa3 support for both decoder loops"
+
+datasets:
+  train:
+    - harness-hub/UltraTerminal@bcf9795872190c41f407e20f54dbb053e0b2c298
+  eval:
+    tbfull: "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 89 tasks"
+    sbp: "burtenshaw/swebench-pro-v2-hard51-harbor@c2b27c1d5352ff1b48ace773750aa8204dde002a, 51 tasks, access required"
+
+training_data:
+  split: hard
+  original_pool_size: 1312
+  original_schedule_rows: 2048
+  task_ids: train_tasks.txt
+  unique_tasks: 831
+  schedule_rows: 1793  # Original order and repeats, excluding security tasks.
+
+hyperparameters:
+  harness: pi
+  reward_mode: binary
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  optim: adamw_torch
+  learning_rate: 1.5e-5
+  lr_scheduler_type: cosine_with_min_lr
+  min_lr_rate: 0.2
+  warmup_steps: 5
+  max_steps: 100  # Schedule length, including warmup.
+  save_steps: 20
+  stop_after: 40
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 24
+  num_generations: 8
+  max_inflight: 192
+  max_staleness: 4
+  score_centering: false
+  epsilon: 0.20
+  epsilon_high: 0.28
+  thinking: true
+  preserve_thinking: true
+  pi_compaction: false
+  temperature: 1.0
+  top_p: 1.0
+  max_completion_length: 20480
+  max_model_len: 98304
+  token_budget: 98304
+  agent_step_limit: 80
+  agent_timeout_s: 2400
+  seed: 42
+
+evaluation:
+  max_model_len: 131072
+  max_output_tokens: 20480
+  agent_step_limit: 100
+  agent_timeout_s: 7200
+  concurrency: 32
+  repeats: 1
+  min_coverage: 0.97
+
+vllm:
+  version: "0.35.0"
+  dtype: bfloat16
+  kv_cache_dtype: auto
+  tool_call_parser: qwen3_coder
+  reasoning_parser: qwen3
+  extra_args: [--trust-remote-code, --enable-auto-tool-choice, --enable-prefix-caching]
+
+transformers: "5.25.1"
+trl:
+  version: "1.20.0"
+openenv:
+  commit: d217bc8760a5e1cc2ad6f09116a385f931fc665d
+harbor: "0.25.0"
+safeagents:
+  commit: 5e683fa27cb4f566233b2dec767be47f4ce353bf
+
+scripts:
+  train: {hf_jobs: train_hf_jobs.sh}
+  eval: {hf_jobs: eval_hf_jobs.sh}
+
+builder:
+  verified: {hf_jobs: false}  # The packaged scripts use the four-domain list and separate evaluation jobs.
+  train:
+    - env: STOP_AFTER
+      label: Stop at step
+      choices: ["40", "20", "60", "80", "100"]
+  eval:
+    - env: BENCH
+      label: Benchmark
+      choices: [tbfull, sbp]
+    - env: CHECKPOINT
+      label: Checkpoint
+      choices: [base, "40", "20", "60", "80", "100", adapter]

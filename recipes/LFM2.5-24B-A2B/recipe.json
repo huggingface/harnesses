@@ -1,0 +1,175 @@
+{
+ "id": "harness-adapters/LFM2.5-24B-A2B",
+ "path": "AsyncGRPOTrainer/harness-adapters/LFM2.5-24B-A2B",
+ "trainers": [
+  "AsyncGRPOTrainer"
+ ],
+ "project": "harness-adapters",
+ "name": "LFM2.5-24B-A2B",
+ "org": "LiquidAI",
+ "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png",
+ "hub_url": "https://huggingface.co/collections/harness-hub/lfm25-24b-harness-adapters-6ae46b6cb6922b3fd7916d2a",
+ "meta": {
+  "title": "LFM2.5-24B-A2B harness adapters",
+  "project": "harness-adapters",
+  "trainer": "AsyncGRPOTrainer",
+  "model_id": "LiquidAI/LFM2.5-24B-A2B",
+  "description": "One LoRA adapter per agent harness (pi, hermes, opencode), trained with async GRPO inside the unmodified harness on verifiable Harbor tasks, with safeagents checking every tool call.",
+  "tags": [
+   "lora",
+   "agentic-rl",
+   "harbor",
+   "safeagents",
+   "multi-harness"
+  ],
+  "harnesses": [
+   "pi",
+   "hermes",
+   "opencode"
+  ],
+  "date_added": "2026-11-13",
+  "blog": "https://huggingface.co/spaces/harness-hub/harness-adapters"
+ },
+ "hardware": {
+  "hf_jobs": "h200x4",
+  "local": "4 GPUs, H200 class (untested)"
+ },
+ "datasets": {
+  "train": [
+   "FineEnvs/SmolDataEnvs-harbor-train",
+   "harness-hub/traj2envs-rl@191a751bda511eada76f6a9a76513d143321a64a"
+  ],
+  "eval": {
+   "final-heldout": "FineEnvs/SmolDataEnvs-harbor-train, 150 easy/medium tasks from index 1000",
+   "traj2envs-heldout": "harness-hub/traj2envs-rl, the 40 tasks from index 230"
+  }
+ },
+ "hyperparameters": {
+  "lora_r": 32,
+  "lora_target_modules": "all-linear",
+  "learning_rate": 1e-05,
+  "num_generations": 8,
+  "gradient_accumulation_steps": 4,
+  "max_staleness": 4,
+  "temperature": 0.8,
+  "max_completion_length": 16384,
+  "max_output_tokens": 32768,
+  "max_model_len": 131072,
+  "agent_step_limit": 17,
+  "agent_timeout_s": 600,
+  "max_inflight": 48,
+  "tool_efficiency_weight": 0.1,
+  "max_steps": 200,
+  "save_steps": 10
+ },
+ "vllm": {
+  "tool_call_parser": "lfm2",
+  "reasoning_parser": "qwen3"
+ },
+ "trl": {
+  "commit": "9f8725f7ac8e840f1304c10c4521fc3c38de8ca5",
+  "pr": 7966
+ },
+ "scripts": {
+  "train": {
+   "hf_jobs": "train_hf_jobs.sh",
+   "local": "train_local.sh"
+  },
+  "eval": {
+   "hf_jobs": "eval_hf_jobs.sh",
+   "local": "eval_local.sh"
+  }
+ },
+ "builder": {
+  "verified": {
+   "hf_jobs": false,
+   "local": false
+  },
+  "eval": [
+   {
+    "env": "SPLIT",
+    "label": "Held-out split",
+    "choices": [
+     "final-heldout",
+     "traj2envs-heldout"
+    ]
+   },
+   {
+    "env": "CHECKPOINTS",
+    "label": "Checkpoints",
+    "input": true,
+    "placeholder": "<path|glob|hub id>@<harnesses> ... (empty: the script's default)"
+   }
+  ]
+ },
+ "readme": "# LFM2.5-24B-A2B harness adapters\n\nLoRA adapters for pi, hermes and opencode on [`LiquidAI/LFM2.5-24B-A2B`](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B),\ntrained for 200 steps on 300 SmolDataEnvs tasks (100 medium, 200 hard) and 230 traj2envs tasks. Setup and shared\nsettings: [../README.md](../README.md). Full hyperparameters: [recipe.yaml](recipe.yaml).\n\n| | HF Jobs | Local (untested) |\n|---|---|---|\n| Train | `bash train_hf_jobs.sh` (h200x4, ~36h) | `bash train_local.sh` (4 GPUs) |\n| Eval | `bash eval_hf_jobs.sh` (h200) | `bash eval_local.sh` (1 GPU) |\n\nModel-specific flags:\n- `--tool-call-parser lfm2 --reasoning-parser qwen3`\n- vLLM on GPU 0 and one trainer per harness on GPUs 1, 2 and 3 (`--train-device 1,2,3`)\n\nReleased checkpoints (job `6aedb47a0e0338d1bb8107e8`):\n\n| Harness | Step | Repo |\n|---|--:|---|\n| pi | 170 | `harness-hub/LFM2.5-24B-A2B-pi-v2` |\n| hermes | 50 | `harness-hub/LFM2.5-24B-A2B-hermes-v2` |\n| opencode | 160 | `harness-hub/LFM2.5-24B-A2B-opencode` |\n",
+ "files": {
+  "train_local.sh": "#!/bin/bash\n# LFM2.5-24B-A2B harness adapters on one local machine with 4 GPUs:\n# vLLM on GPU 0, one trainer per harness on GPUs 1, 2 and 3. The released run used H200s (141 GB).\n#\n# Same launcher and training flags as train_hf_jobs.sh, run here with `uv run` instead of on HF Jobs. Not run locally\n# yet. Needs uv, 4 GPUs and HF_TOKEN (also what the HF sandboxes run under). Runs are written to $DATA_ROOT/runs/.\n#\n#   bash train_local.sh\n#   MAX_STEPS=2 bash train_local.sh                   short smoke run\nset -euo pipefail\n\nMAX_STEPS=\"${MAX_STEPS:-200}\"\nDATA_ROOT=\"${DATA_ROOT:-$PWD/outputs}\"\nTRL_WHEEL=\"${TRL_WHEEL:-}\"\nREV=191a751bda511eada76f6a9a76513d143321a64a  # harness-hub/traj2envs-rl revision the adapters were trained on\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nSCRIPTS=\"$HERE/../scripts\"\nexport HF_TOKEN=\"${HF_TOKEN:-$(cat ~/.cache/huggingface/token)}\"\n# Names this run's folders (logs/<id>, runs/<model>-<harness>-<id>-...), as HF_JOB_ID does on HF Jobs\nexport JOB_ID=\"${JOB_ID:-local-$(date +%Y%m%d-%H%M%S)}\"\nexport PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True\n\nTRL_ARGS=()\nif [ -n \"$TRL_WHEEL\" ]; then TRL_ARGS=(--trl-wheel \"$TRL_WHEEL\"); fi\n\nuv run \"$SCRIPTS/launcher_train.py\" \\\n    --data-root \"$DATA_ROOT\" ${TRL_ARGS[@]+\"${TRL_ARGS[@]}\"} \\\n    --train-script-url \"file://$SCRIPTS/async_grpo_harbor.py\" --expose gradio \\\n    --pip-install \"safeagents@git+https://github.com/huggingface/safeagents@5e683fa atif-scan==0.8.15 rich markdown-it-py mdurl pygments\" \\\n    --model LiquidAI/LFM2.5-24B-A2B \\\n    --tool-call-parser lfm2 --reasoning-parser qwen3 --max-model-len 131072 \\\n    --run pi:pi:medium:100,hard:200 \\\n    --run hermes:hermes:medium:100,hard:200 \\\n    --run opencode:opencode:medium:100,hard:200 \\\n    --split FineEnvs/SmolDataEnvs-harbor-train --n-tasks 300 \\\n    --mix-split \"harness-hub/traj2envs-rl@$REV:230\" --max-output-tokens 32768 \\\n    --sandbox hf-sandbox --docker-image docker.io/ybelkada/env-data-agent-train:opencode-1.19.5 \\\n    --vllm-device 0 --train-device 1,2,3 \\\n    --max-inflight 48 --max-lora-rank 32 --max-loras 18 \\\n    --reward-key correctness,reward --num-generations 8 --gradient-accumulation-steps 4 --max-staleness 4 \\\n    --max-completion-length 16384 --agent-step-limit 17 --agent-timeout 600 --temperature 0.8 \\\n    --lora-r 32 --lora-target-modules all-linear --learning-rate 1e-5 --tool-efficiency-weight 0.1 \\\n    --safeagents --safeagents-plugin \"$SCRIPTS/atif_smoldataenvs.py:checks\" --safeagents-plugin \"$SCRIPTS/atif_traj2envs.py:checks\" \\\n    --max-steps \"$MAX_STEPS\" --save-steps 10 --save-total-limit 0\n",
+  "train_hf_jobs.sh": "#!/bin/bash\n# LFM2.5-24B-A2B harness adapters on HF Jobs: one vLLM (GPU 0) serving the base and every adapter version, and one LoRA\n# AsyncGRPO trainer per harness (pi, hermes, opencode on GPUs 1, 2, 3), on 4x H200.\n#\n# This is the command of the released run (HF job 6aedb47a0e0338d1bb8107e8, 2026-11-06), with the bucket as a variable.\n#\n#   bash train_hf_jobs.sh\n#   BUCKET=<user>/<bucket> MAX_STEPS=2 bash train_hf_jobs.sh          short smoke run\n#   TRL_WHEEL=/outputs/wheels/trl-....whl bash train_hf_jobs.sh       a TRL wheel already on the bucket, over the\n#                                                                     launcher's pinned TRL\nset -euo pipefail\n\nBUCKET=\"${BUCKET:?set BUCKET=<your user>/<bucket>, the bucket the job mounts on /outputs}\"\nMAX_STEPS=\"${MAX_STEPS:-200}\"\nTRL_WHEEL=\"${TRL_WHEEL:-}\"\nREV=191a751bda511eada76f6a9a76513d143321a64a  # harness-hub/traj2envs-rl revision the adapters were trained on\nSCRIPTS=\"$(cd \"$(dirname \"$0\")/../scripts\" && pwd)\"\n\n# The job reads the training script and the safeagents plugins from the bucket, mounted on /outputs\nfor f in async_grpo_harbor.py atif_smoldataenvs.py atif_traj2envs.py; do\n    hf buckets cp \"$SCRIPTS/$f\" \"hf://buckets/$BUCKET/$f\"\ndone\n\nTRL_ARGS=()\nif [ -n \"$TRL_WHEEL\" ]; then TRL_ARGS=(--trl-wheel \"$TRL_WHEEL\"); fi\n\nhf jobs uv run --detach \\\n    --flavor h200x4 --image huggingface/trl --secrets HF_TOKEN --timeout 36h \\\n    --env PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \\\n    --volume \"hf://buckets/$BUCKET:/outputs\" \\\n    \"$SCRIPTS/launcher_train.py\" -- \\\n    --data-root /outputs ${TRL_ARGS[@]+\"${TRL_ARGS[@]}\"} \\\n    --pip-install \"safeagents@git+https://github.com/huggingface/safeagents@5e683fa atif-scan==0.8.15 rich markdown-it-py mdurl pygments\" \\\n    --model LiquidAI/LFM2.5-24B-A2B \\\n    --tool-call-parser lfm2 --reasoning-parser qwen3 --max-model-len 131072 \\\n    --run pi:pi:medium:100,hard:200 \\\n    --run hermes:hermes:medium:100,hard:200 \\\n    --run opencode:opencode:medium:100,hard:200 \\\n    --split FineEnvs/SmolDataEnvs-harbor-train --n-tasks 300 \\\n    --mix-split \"harness-hub/traj2envs-rl@$REV:230\" --max-output-tokens 32768 \\\n    --sandbox hf-sandbox --docker-image docker.io/ybelkada/env-data-agent-train:opencode-1.19.5 \\\n    --vllm-device 0 --train-device 1,2,3 \\\n    --max-inflight 48 --max-lora-rank 32 --max-loras 18 \\\n    --reward-key correctness,reward --num-generations 8 --gradient-accumulation-steps 4 --max-staleness 4 \\\n    --max-completion-length 16384 --agent-step-limit 17 --agent-timeout 600 --temperature 0.8 \\\n    --lora-r 32 --lora-target-modules all-linear --learning-rate 1e-5 --tool-efficiency-weight 0.1 \\\n    --safeagents --safeagents-plugin /outputs/atif_smoldataenvs.py:checks --safeagents-plugin /outputs/atif_traj2envs.py:checks \\\n    --max-steps \"$MAX_STEPS\" --save-steps 10 --save-total-limit 0\n",
+  "eval_local.sh": "#!/bin/bash\n# Held-out pass@1 of LFM2.5-24B-A2B and its harness adapters on one local GPU. One vLLM serves the base and every\n# checkpoint as an adapter, with one sandbox server per checkpoint. Results land in $DATA_ROOT/eval/<label>_<split>/.\n#\n# Same flags as eval_hf_jobs.sh, run here with `uv run`. Not run locally yet.\n#\n#   bash eval_local.sh                                                         the base model\n#   CHECKPOINTS=\"LiquidAI/LFM2.5-24B-A2B@pi,hermes,opencode $PWD/outputs/runs/<run>/checkpoint-50@pi\" bash eval_local.sh\n#   SPLIT=traj2envs-heldout bash eval_local.sh\nset -euo pipefail\n\nDATA_ROOT=\"${DATA_ROOT:-$PWD/outputs}\"\nSPLIT=\"${SPLIT:-final-heldout}\"  # final-heldout | traj2envs-heldout\n# <path|glob|hub id>@<harnesses>, space-separated\nCHECKPOINTS=\"${CHECKPOINTS:-LiquidAI/LFM2.5-24B-A2B@pi,hermes,opencode}\"\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nSCRIPTS=\"$HERE/../scripts\"\nexport HF_TOKEN=\"${HF_TOKEN:-$(cat ~/.cache/huggingface/token)}\"\nexport JOB_ID=\"${JOB_ID:-local-$(date +%Y%m%d-%H%M%S)}\"\n\nif [ \"$SPLIT\" = final-heldout ]; then\n    SPLIT_ARGS=(--split FineEnvs/SmolDataEnvs-harbor-train --task-offset 1000 --difficulty easy,medium --n-tasks 150\n        --docker-image docker.io/ybelkada/env-data-agent-train:opencode-1.19.5)\nelse\n    SPLIT_ARGS=(--split harness-hub/traj2envs-rl@191a751bda511eada76f6a9a76513d143321a64a --task-offset 230 --n-tasks 40)\nfi\nread -r -a CHECKPOINT_LIST <<< \"$CHECKPOINTS\"\n\nuv run \"$SCRIPTS/launcher_eval.py\" \\\n    --data-root \"$DATA_ROOT\" --eval-script-url \"file://$SCRIPTS/evaluate_harbor.py\" \\\n    --eval-lora --thinking --sandbox hf-sandbox --expose gradio \\\n    --model LiquidAI/LFM2.5-24B-A2B --max-model-len 131072 --eval-tag \"$SPLIT\" \\\n    --eval-harnesses pi,hermes,opencode \\\n    --eval-checkpoints \"${CHECKPOINT_LIST[@]}\" \\\n    --tool-call-parser lfm2 --reasoning-parser qwen3 --max-inflight 32 \\\n    \"${SPLIT_ARGS[@]}\"\n",
+  "eval_hf_jobs.sh": "#!/bin/bash\n# Held-out pass@1 of LFM2.5-24B-A2B and its harness adapters on HF Jobs (1x H200). One vLLM serves the base and every\n# checkpoint as an adapter, with one sandbox server per checkpoint, all evaluated at once. Results land in\n# /outputs/eval/<label>_<split>/summary.json on the bucket.\n#\n# Same flags as the scheduled sweep that evaluated the released run (../scripts/eval_sweep.py).\n#\n#   bash eval_hf_jobs.sh                                      base + the released checkpoints, on SmolDataEnvs held-out\n#   SPLIT=traj2envs-heldout bash eval_hf_jobs.sh              the traj2envs held-out tasks instead\n#   CHECKPOINTS=\"/outputs/runs/<run>/checkpoint-50@pi\" bash eval_hf_jobs.sh\nset -euo pipefail\n\nBUCKET=\"${BUCKET:?set BUCKET=<your user>/<bucket>, the bucket the job mounts on /outputs}\"\nSPLIT=\"${SPLIT:-final-heldout}\"  # final-heldout | traj2envs-heldout\nJOB=6aedb47a0e0338d1bb8107e8     # the released training job, whose runs are under /outputs/runs\n# <path|glob|hub id>@<harnesses>, space-separated\nCHECKPOINTS=\"${CHECKPOINTS:-LiquidAI/LFM2.5-24B-A2B@pi,hermes,opencode \\\n/outputs/runs/LFM2.5-24B-A2B-pi-$JOB-*/checkpoint-170@pi \\\n/outputs/runs/LFM2.5-24B-A2B-hermes-$JOB-*/checkpoint-50@hermes \\\n/outputs/runs/LFM2.5-24B-A2B-opencode-$JOB-*/checkpoint-160@opencode}\"\nSCRIPTS=\"$(cd \"$(dirname \"$0\")/../scripts\" && pwd)\"\n\nif [ \"$SPLIT\" = final-heldout ]; then\n    SPLIT_ARGS=(--split FineEnvs/SmolDataEnvs-harbor-train --task-offset 1000 --difficulty easy,medium --n-tasks 150\n        --docker-image docker.io/ybelkada/env-data-agent-train:opencode-1.19.5)\nelse\n    SPLIT_ARGS=(--split harness-hub/traj2envs-rl@191a751bda511eada76f6a9a76513d143321a64a --task-offset 230 --n-tasks 40)\nfi\nread -r -a CHECKPOINT_LIST <<< \"$CHECKPOINTS\"\n\n# The job reads the eval client from the bucket, mounted on /outputs\nhf buckets cp \"$SCRIPTS/evaluate_harbor.py\" \"hf://buckets/$BUCKET/evaluate_harbor.py\"\n\nhf jobs uv run --detach \\\n    --flavor h200 --image huggingface/trl --secrets HF_TOKEN --timeout 6h \\\n    --volume \"hf://buckets/$BUCKET:/outputs\" \\\n    \"$SCRIPTS/launcher_eval.py\" -- \\\n    --data-root /outputs --eval-lora --thinking --sandbox hf-sandbox --expose gradio \\\n    --model LiquidAI/LFM2.5-24B-A2B --max-model-len 131072 --eval-tag \"$SPLIT\" \\\n    --eval-harnesses pi,hermes,opencode \\\n    --eval-checkpoints \"${CHECKPOINT_LIST[@]}\" \\\n    --tool-call-parser lfm2 --reasoning-parser qwen3 --max-inflight 32 \\\n    \"${SPLIT_ARGS[@]}\"\n",
+  "recipe.yaml": "meta:\n  title: \"LFM2.5-24B-A2B harness adapters\"\n  project: harness-adapters\n  trainer: AsyncGRPOTrainer\n  model_id: LiquidAI/LFM2.5-24B-A2B\n  description: \"One LoRA adapter per agent harness (pi, hermes, opencode), trained with async GRPO inside the unmodified harness on verifiable Harbor tasks, with safeagents checking every tool call.\"\n  tags: [lora, agentic-rl, harbor, safeagents, multi-harness]\n  harnesses: [pi, hermes, opencode]\n  date_added: 2026-11-13\n  blog: https://huggingface.co/spaces/harness-hub/harness-adapters\n\nhardware:\n  hf_jobs: h200x4            # vLLM on GPU 0, one trainer per harness on GPUs 1-3\n  local: \"4 GPUs, H200 class (untested)\"\n\ndatasets:\n  train:\n    - FineEnvs/SmolDataEnvs-harbor-train       # 100 medium + 200 hard\n    - harness-hub/traj2envs-rl@191a751bda511eada76f6a9a76513d143321a64a  # first 230 tasks\n  eval:\n    final-heldout: \"FineEnvs/SmolDataEnvs-harbor-train, 150 easy/medium tasks from index 1000\"\n    traj2envs-heldout: \"harness-hub/traj2envs-rl, the 40 tasks from index 230\"\n\nhyperparameters:\n  lora_r: 32\n  lora_target_modules: all-linear\n  learning_rate: 1.0e-5\n  num_generations: 8\n  gradient_accumulation_steps: 4\n  max_staleness: 4\n  temperature: 0.8\n  max_completion_length: 16384\n  max_output_tokens: 32768\n  max_model_len: 131072\n  agent_step_limit: 17\n  agent_timeout_s: 600\n  max_inflight: 48\n  tool_efficiency_weight: 0.1\n  max_steps: 200\n  save_steps: 10\n\nvllm:\n  tool_call_parser: lfm2\n  reasoning_parser: qwen3\n\ntrl:\n  commit: 9f8725f7ac8e840f1304c10c4521fc3c38de8ca5  # huggingface/trl main: LFM tree attention (#7966), in no release yet\n  pr: 7966\n\nprovenance:\n  hf_job: 6aedb47a0e0338d1bb8107e8\n  released:\n    pi: {step: 170, repo: harness-hub/LFM2.5-24B-A2B-pi-v2}\n    hermes: {step: 50, repo: harness-hub/LFM2.5-24B-A2B-hermes-v2}\n    opencode: {step: 160, repo: harness-hub/LFM2.5-24B-A2B-opencode}\n\nscripts:\n  train: {hf_jobs: train_hf_jobs.sh, local: train_local.sh}\n  eval: {hf_jobs: eval_hf_jobs.sh, local: eval_local.sh}\n\n# What the command builder on the recipes site offers. Each option is an environment variable of the script it runs.\nbuilder:\n  verified: {hf_jobs: false, local: false}   # whether the scripts of each platform ran as written (not yet on TRL main)\n  eval:\n    - env: SPLIT\n      label: Held-out split\n      choices: [final-heldout, traj2envs-heldout]\n    - env: CHECKPOINTS\n      label: Checkpoints\n      input: true\n      placeholder: \"<path|glob|hub id>@<harnesses> ... (empty: the script's default)\"\n"
+ },
+ "other_files": [],
+ "space": "trl-lib/trl-recipes",
+ "shared_files": [
+  "async_grpo_harbor.py",
+  "atif_harbor.py",
+  "atif_smoldataenvs.py",
+  "atif_traj2envs.py",
+  "eval_sweep.py",
+  "evaluate_harbor.py",
+  "launcher_eval.py",
+  "launcher_train.py",
+  "release_adapters.py",
+  "slurm_setup.sh"
+ ],
+ "urls": {
+  "html": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM2.5-24B-A2B/index.html",
+  "markdown": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM2.5-24B-A2B/index.md",
+  "json": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM2.5-24B-A2B/recipe.json",
+  "yaml": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM2.5-24B-A2B/recipe.yaml",
+  "hub_blob_markdown": "https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/harness-adapters/LFM2.5-24B-A2B/index.md",
+  "hub_raw_markdown": "https://huggingface.co/spaces/trl-lib/trl-recipes/raw/main/recipes/harness-adapters/LFM2.5-24B-A2B/index.md",
+  "hub_raw_yaml": "https://huggingface.co/spaces/trl-lib/trl-recipes/raw/main/recipes/harness-adapters/LFM2.5-24B-A2B/recipe.yaml",
+  "hub_tree": "https://huggingface.co/spaces/trl-lib/trl-recipes/tree/main/recipes/harness-adapters/LFM2.5-24B-A2B",
+  "rel_html": "recipes/harness-adapters/LFM2.5-24B-A2B/index.html",
+  "rel_markdown": "recipes/harness-adapters/LFM2.5-24B-A2B/index.md",
+  "rel_json": "recipes/harness-adapters/LFM2.5-24B-A2B/recipe.json",
+  "rel_yaml": "recipes/harness-adapters/LFM2.5-24B-A2B/recipe.yaml"
+ },
+ "commands": {
+  "train": {
+   "local": {
+    "script": "train_local.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "4 GPUs, H200 class (untested)",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/LFM2.5-24B-A2B\nbash train_local.sh"
+   },
+   "hf_jobs": {
+    "script": "train_hf_jobs.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "h200x4",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/LFM2.5-24B-A2B\nBUCKET=\"<your user>/<bucket>\" bash train_hf_jobs.sh"
+   }
+  },
+  "eval": {
+   "local": {
+    "script": "eval_local.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "4 GPUs, H200 class (untested)",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/LFM2.5-24B-A2B\nSPLIT=final-heldout bash eval_local.sh"
+   },
+   "hf_jobs": {
+    "script": "eval_hf_jobs.sh",
+    "direct": false,
+    "verified": false,
+    "hardware": "h200x4",
+    "command": "hf download trl-lib/trl-recipes --repo-type space --include \"recipes/harness-adapters/*\" --local-dir trl-recipes\ncd trl-recipes/recipes/harness-adapters/LFM2.5-24B-A2B\nSPLIT=final-heldout \\\nBUCKET=\"<your user>/<bucket>\" \\\nbash eval_hf_jobs.sh"
+   }
+  }
+ }
+}

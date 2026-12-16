@@ -1,0 +1,111 @@
+meta:
+  title: "Qwen4-35B-A3B harness adapters"
+  project: harness-adapters
+  trainer: AsyncGRPOTrainer
+  model_id: Qwen/Qwen4-35B-A3B
+  description: "LoRA adapters for agent harnesses on Qwen4-35B-A3B (qwen4_moe), trained with async GRPO. Released: Qwen4-35B-A3B-pi-adapted, a soup of steps 30 and 50 of a pi run at effort high (447 UltraTerminal hard tasks, gradient accumulation 64, a tool and length reward, TRL main with Qwen4 tree packing and sparse attention, 4 B300 GPUs), for every effort. The HF Jobs scripts run the earlier thinking-off setup on h200x2."
+  tags: [lora, agentic-rl, harbor, safeagents, multi-harness, moe]
+  harnesses: [pi, hermes, opencode]
+  date_added: 2026-12-04
+  date_updated: 2026-12-09
+
+hardware:
+  hf_jobs: "h200x2 per harness, 32768-token window (the earlier setup); evals on h200"   # vLLM on GPU 0, the trainer on GPU 1
+
+model:
+  checkpoint: "Qwen/Qwen4-35B-A3B@849378c8db0d4537b7c6731738147378729d8920 (qwen4_moe, 33 SafeTensors shards, ~106 GiB)"
+  released_run: "the checkpoint as is, served with --tokenizer-mode hf (HF tokenizer and Jinja chat template, as the trainer)"
+  serve_copy_hf_jobs: "prepare_model.py, run on the job by prepare_and_launch.py: the checkpoint's weights (symlinked), config renamed qwen4_moe -> qwen4_exp, tokenizer-compat/ as the tokenizer"
+
+datasets:
+  train:
+    - "harness-hub/UltraTerminal (released run): 447 tasks of its hard subset, kept by the base model's solve rate at effort high (4 attempts): tasks solved sometimes, a third of the always-solved and a fifth of the never-solved, per pool"
+    - "harness-hub/UltraTerminal@59c283d557bf0605bb345cef6d5521bc93948484 (HF Jobs scripts): the 1,726 rows the inventory does not exclude from training (1,000 cyber_authorization, 502 knowledge_work, 210 business_automation, 14 coding_additions), as Harbor task folders written on the job by prepare_data.py, pools interleaved"
+  eval:
+    tbfull: "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, all 89 tasks, 3600 s and 100 steps"
+    tb: "harborframework/terminal-bench-2.1@3e235dff6880252a587fa479c09bcb1e16edf2eb, 18 tasks (20%), 3600 s and 100 steps"
+    sbp: "harness-hub/swebench-pro-v2-hard51-harbor, 7200 s and 100 steps"
+
+hyperparameters:   # the released run
+  harness: pi
+  hardware: "4 B300 GPUs: vLLM on 2 (tensor parallel), the trainer on 2; ~23 min per step"   # the trainer took ~174 GiB at a 65536-token window
+  reasoning_effort: high          # thinking on
+  temperature: 1.0
+  lora_r: 32
+  lora_alpha: 64
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj]   # the 10 full-attention layers; experts, gated DeltaNet and vision frozen
+  learning_rate: 2.0e-5           # constant
+  num_generations: 8
+  gradient_accumulation_steps: 64 # tree-packed rows of up to token_budget tokens a step (~40-45 groups)
+  max_staleness: 16
+  max_inflight: 192
+  max_completion_length: 32768
+  max_model_len: 65536
+  token_budget: 65536
+  agent_step_limit: 50
+  agent_timeout_s: 1800
+  verifier_timeout_s: 300
+  reward: "verifier 0/1; on solved rollouts + 0.2 x clip(1 - tool calls / 30, 0, 1) - 0.2 x min(1, generated tokens / 16384)"
+  save_steps: 10
+  release: "0.5 x step 30 + 0.5 x step 50, averaged in delta-W space ((alpha/r) B A), truncated SVD back to rank 32"
+  tree_packing: true              # huggingface/trl#8604 + #8837 (Triton sparse attention for the indexed layers)
+
+hf_jobs_scripts:   # train_hf_jobs.sh's defaults: the earlier setup, not run on GPUs
+  thinking: false
+  temperature: 0.8
+  gradient_accumulation_steps: 16
+  max_inflight: 64
+  max_completion_length: 8192
+  token_budget: 32768
+  tool_efficiency_weight: 0.1
+  max_steps: 1000
+  tasks: "UltraTerminal@59c283d5, the 1,726 rows the inventory does not exclude from training"
+  ngram_on_cpu: true   # the frozen 38 GiB n-gram embedding table in host memory, as vLLM keeps it
+
+vllm:
+  released_run: "nightly 486a9b171d0e956e25d4883b3dcd9e4a6f92fa1e (0.35.0rc1.dev384)"
+  released_run_args: [--tokenizer-mode hf, --kernel-config.enable_flashinfer_autotune=false, --disable-custom-all-reduce, --enable-prefix-caching, "--default-chat-template-kwargs '{\"enable_thinking\": true, \"reasoning_effort\": \"high\"}'"]
+  hf_jobs_wheel: "46e324e5827bcdabe84275a6caef070ba1be84ad (0.34.1rc1.dev212): Qwen4ExpForConditionalGeneration with runtime LoRA"
+  hf_jobs_args: ["--lora-target-modules q_proj k_proj v_proj o_proj", "--default-chat-template-kwargs '{\"enable_thinking\": false}'"]
+  tool_call_parser: qwen3_xml
+  reasoning_parser: qwen3
+
+transformers:
+  released_run: "main@4f428dd6e41c4f76c9229084236006475246fbf7"   # trainer: USE_HUB_KERNELS=NO
+  hf_jobs_trainer: "main@58ce8a787d82f3713681921ccd7af29cf2c1d038 (5.27.0.dev0)"
+  hf_jobs_vllm: "5.24.1"
+
+trl:
+  commit: 7681bb5a125ba621c71dcf8b6811631226270705   # main with Qwen4 tree packing (#8604) and its sparse attention (#8837)
+  pr: 8837
+  released_run: "main@6446a536 with huggingface/trl#8837 at f3c0cdf8, before its merge"
+  hf_jobs: f749d9b7c31dad7254d8da1c2f7f0eed72625cc7   # train_hf_jobs.sh builds #8604's head into a wheel (--trl-wheel)
+
+provenance:
+  released:
+    pi-adapted: {repo: harness-hub/Qwen4-35B-A3B-pi-adapted, step: "soup of 30 and 50"}
+  hf_jobs: "train_hf_jobs.sh and eval_hf_jobs.sh: arguments checked on CPU through hf jobs uv run, prepare_and_launch.py, the launchers and the training script; not run on HF Jobs"
+  status: released
+
+scripts:
+  train: {hf_jobs: train_hf_jobs.sh}
+  eval: {hf_jobs: eval_hf_jobs.sh}
+
+# What the command builder on the recipes site offers. Each option is an environment variable of the script it runs.
+builder:
+  verified: {hf_jobs: false}   # the HF Jobs scripts are not run; the released run was on B300 GPUs
+  train:
+    - env: HARNESS
+      label: Harnesses
+      choices: [pi, hermes, opencode]
+      multi: true                # one job per harness: HARNESSES="..."
+      hf_jobs_env: HARNESSES
+      platforms: [hf_jobs]
+  eval:
+    - env: BENCH
+      label: Benchmark
+      choices: [tbfull, sbp, tb]
+    - env: POLICIES
+      label: Policies
+      input: true
+      default: "base@pi,hermes,opencode"
