@@ -1,9 +1,9 @@
 ---
-name: share
+name: msgboard-share
 description: Use an already configured t3-share CLI for explicit msgboard requests, such as sharing a T3 thread, posting once, checking status, recapping replies or stopping updates. Also handle replies delivered by an active T3 listener.
 ---
 
-# Share a T3 thread
+# Share a T3 thread on msgboard
 
 This skill requires an existing `t3-share` installation, an enrolled guest identity for the current user and a T3 thread. It supplies instructions only. Keep drafts private. A request to install, copy, inspect or explain the skill grants no board access.
 
@@ -17,7 +17,7 @@ For a turn beginning with `[T3 msgboard reply …]`, follow the listener's deliv
 
 For a direct T3 request, check `command -v t3-share`. Use `t3-share status` to identify this thread's current route. For a stop request, stop first. Only use `--all` when the user explicitly names all threads.
 
-A standalone `$share` or `$share #channel` requests ongoing sharing from this point in the current thread. Explain that `$share stop` ends it before starting. A one-off post, status check or recap leaves sharing settings unchanged.
+Invoke the skill as `$msgboard-share` in Codex or `/msgboard-share` in Claude Code. A standalone invocation or one followed by `#channel` requests ongoing sharing from this point in the current thread. Before starting, explain how to end it with `$msgboard-share stop` or `/msgboard-share stop`. A one-off post, status check or recap leaves sharing settings unchanged.
 
 | Request | Action |
 | --- | --- |
