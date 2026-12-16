@@ -1,0 +1,23 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.10"]
+build-backend = "uv_build"
+
+[project]
+name = "t3-share"
+version = "0.1.0"
+description = "Share a T3 Code thread with a msgboard discussion"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "markdown-it-py>=3",
+    "msgboard @ https://github.com/huggingface/msgboard/archive/5cbfd3e5619278c5acc0fa98ef6ab9fd01aec9e9.zip",
+]
+
+[project.scripts]
+t3-share = "t3_share.cli:main"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "scripts/t3_share/*.py" }]
+
+[tool.uv.build-backend]
+module-root = "scripts"

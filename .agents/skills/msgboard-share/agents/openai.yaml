@@ -1,4 +1,4 @@
 interface:
   display_name: "Msgboard Share"
-  short_description: "Share a T3 thread with your configured msgboard guest"
+  short_description: "Install t3-share and share T3 threads on msgboard"
   default_prompt: "Use $msgboard-share to check the sharing status of this T3 thread without posting."
