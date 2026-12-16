@@ -1,0 +1,191 @@
+{
+  "tags": [
+    "harness-adapter",
+    "harness-adapters"
+  ],
+  "repos": [
+    "bottlecapai/ThinkingCap-Qwen4-35B-A3B"
+  ],
+  "claims": {
+    "wolfiesch/Qwen4-35B-A3B-omp-v3-lora": [
+      {
+        "kind": "tps",
+        "benchmark": "Matched MTP draft head",
+        "metric": "Decode tokens/s (matched MTP draft head)",
+        "context": "60 held-out turns, A-B-A live; matched draft head versus shipped head; 60/60 identical text; hardware unspecified in table",
+        "value": 51.5,
+        "unit": "tok/s",
+        "direction": "higher",
+        "source": "https://huggingface.co/wolfiesch/Qwen4-35B-A3B-omp-v3-lora/blob/06c6afa80e7f9954ed7d77d15aad0127a3293833/README.md#L122",
+        "evidence": "| Benchmark | Base | v3t-mask | Delta |\n| Matched MTP draft head (60 held-out turns, A-B-A live) | 0.511 (41.4 tok/s) | 0.753 (51.5 tok/s) | +24.15 pts accept \u00b7 +24.4% decode tok/s (60/60 identical text) |"
+      }
+    ],
+    "bottlecapai/ThinkingCap-Qwen4-35B-A3B": [
+      {
+        "kind": "benchmark",
+        "benchmark": "\u03c4\u00b2-bench",
+        "metric": "Accuracy",
+        "context": "full set, 278 tasks across airline, retail and telecom; unweighted mean of the three domains; 16 seeds; mean accuracy across seeds, 95% t-interval \u00b10.94 (base \u00b11.23); README states the column macro average as 76.7% (base 77.9%); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 82.4,
+        "base_value": 82.3,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L39",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">&tau;&sup2;-bench</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.30<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;1.23</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.40<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;0.94</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">3,663</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">2,977</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 18.7%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "\u03c4\u00b2-bench",
+        "metric": "Output tokens (mean per task)",
+        "context": "full set, 278 tasks across airline, retail and telecom; unweighted mean of the three domains; 16 seeds; mean tokens per task, summed over every turn of the agentic episode (reasoning, messages and tool calls); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 2977.0,
+        "base_value": 3663.0,
+        "unit": "tokens",
+        "direction": "lower",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L39",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">&tau;&sup2;-bench</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.30<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;1.23</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.40<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;0.94</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">3,663</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">2,977</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 18.7%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "\u03c4\u00b2-bench",
+        "metric": "Output token reduction",
+        "context": "full set, 278 tasks across airline, retail and telecom; unweighted mean of the three domains; 16 seeds; (Ours - Base) / Base of the mean output tokens per task; reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 18.7,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L39",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">&tau;&sup2;-bench</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.30<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;1.23</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.40<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;0.94</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">3,663</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">2,977</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 18.7%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "benchmark",
+        "benchmark": "Terminal-Bench 2.1",
+        "metric": "Accuracy",
+        "context": "full set, 89 tasks; Terminus 2 agent; 4 seeds; mean accuracy across seeds, 95% t-interval \u00b11.71 (base \u00b13.10); README states the column macro average as 76.7% (base 77.9%); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 84.55,
+        "base_value": 84.83,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L40",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">Terminal-Bench 2.1</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.83<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;3.10</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.55<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;1.71</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">125,855</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">77,966</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 38.1%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "Terminal-Bench 2.1",
+        "metric": "Output tokens (mean per task)",
+        "context": "full set, 89 tasks; Terminus 2 agent; 4 seeds; mean tokens per task, summed over every turn of the agentic episode (reasoning, messages and tool calls); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 77966.0,
+        "base_value": 125855.0,
+        "unit": "tokens",
+        "direction": "lower",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L40",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">Terminal-Bench 2.1</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.83<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;3.10</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.55<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;1.71</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">125,855</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">77,966</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 38.1%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "Terminal-Bench 2.1",
+        "metric": "Output token reduction",
+        "context": "full set, 89 tasks; Terminus 2 agent; 4 seeds; (Ours - Base) / Base of the mean output tokens per task; reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 38.1,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L40",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">Terminal-Bench 2.1</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.83<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;3.10</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.55<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;1.71</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">125,855</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">77,966</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 38.1%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "benchmark",
+        "benchmark": "SWE-bench Pro HARD-51",
+        "metric": "Accuracy",
+        "context": "Scale's HARD-51 subset, 51 tasks; mini-swe-agent; 3 seeds; mean accuracy across seeds, 95% t-interval \u00b114.61 (base \u00b19.74); README states the column macro average as 76.7% (base 77.9%); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 84.31,
+        "base_value": 82.35,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L41",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">SWE-bench Pro</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.35<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;9.74</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.31<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;14.61</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">66,499</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">50,393</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 24.2%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "SWE-bench Pro HARD-51",
+        "metric": "Output tokens (mean per task)",
+        "context": "Scale's HARD-51 subset, 51 tasks; mini-swe-agent; 3 seeds; mean tokens per task, summed over every turn of the agentic episode (reasoning, messages and tool calls); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 50393.0,
+        "base_value": 66499.0,
+        "unit": "tokens",
+        "direction": "lower",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L41",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">SWE-bench Pro</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.35<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;9.74</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.31<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;14.61</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">66,499</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">50,393</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 24.2%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "SWE-bench Pro HARD-51",
+        "metric": "Output token reduction",
+        "context": "Scale's HARD-51 subset, 51 tasks; mini-swe-agent; 3 seeds; (Ours - Base) / Base of the mean output tokens per task; reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 24.2,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L41",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">SWE-bench Pro</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">82.35<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;9.74</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">84.31<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;14.61</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">66,499</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">50,393</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 24.2%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "benchmark",
+        "benchmark": "DeepSWE v1.1",
+        "metric": "Accuracy",
+        "context": "full set, 113 tasks; Claude Code agent; 4 seeds; mean accuracy across seeds, 95% t-interval \u00b13.64 (base \u00b15.32); README states the column macro average as 76.7% (base 77.9%); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 52.21,
+        "base_value": 59.07,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L42",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">DeepSWE</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">59.07<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;5.32</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">52.21<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;3.64</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">138,568</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">107,377</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 22.5%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "DeepSWE v1.1",
+        "metric": "Output tokens (mean per task)",
+        "context": "full set, 113 tasks; Claude Code agent; 4 seeds; mean tokens per task, summed over every turn of the agentic episode (reasoning, messages and tool calls); reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 107377.0,
+        "base_value": 138568.0,
+        "unit": "tokens",
+        "direction": "lower",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L42",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">DeepSWE</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">59.07<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;5.32</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">52.21<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;3.64</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">138,568</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">107,377</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 22.5%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      },
+      {
+        "kind": "output_tokens",
+        "benchmark": "DeepSWE v1.1",
+        "metric": "Output token reduction",
+        "context": "full set, 113 tasks; Claude Code agent; 4 seeds; (Ours - Base) / Base of the mean output tokens per task; reasoning_effort=xhigh; vLLM with MTP speculative decoding on H200/B300; table columns per the header at L29-L30",
+        "value": 22.5,
+        "unit": "%",
+        "direction": "higher",
+        "source": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B/blob/150d1874fc72137348cdafdd954295d0cc649da1/README.md#L42",
+        "evidence": "<tr><td style=\"text-align:left;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;\">DeepSWE</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">59.07<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;5.32</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">52.21<span style=\"color:#6b748a;font-size:11px;\"> &plusmn;3.64</span></td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);border-left:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">138,568</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);font-variant-numeric:tabular-nums;white-space:nowrap;\">107,377</td><td style=\"text-align:center;padding:8px 12px;border-bottom:1px solid rgba(128,128,128,0.22);color:#0a9d68;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;\">&darr; 22.5%</td></tr>",
+        "comparator": "Base: Qwen/Qwen4-35B-A3B",
+        "statistic": "mean"
+      }
+    ]
+  },
+  "lineage_depth": 1
+}

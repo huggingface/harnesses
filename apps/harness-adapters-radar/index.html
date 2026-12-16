@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore harness adapters on Hugging Face. Compare claimed benchmark scores, tool calls, output tokens, with source evidence.">
+<title>Harness Adapters</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="radar.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<main>
+<section class="hero" aria-labelledby="page-title">
+<h1 id="page-title"><img class="hero-huggy" src="assets/huggy-pop.gif" alt="" aria-hidden="true" width="220" height="220"><span class="hero-heading">Harness <span>Adapters</span></span></h1>
+</section>
+<section class="board" aria-label="Adapter results">
+<div id="model-panel">
+<div class="filters radar-filters">
+<div class="filter-field"><span id="base-label" class="filter-label">Base model</span>
+<details id="base-filter" class="filter-menu"><summary id="base-summary"></summary><div id="base-options" class="filter-options" role="group" aria-labelledby="base-label"></div></details></div>
+<div class="filter-field"><span id="harness-label" class="filter-label">Harness</span>
+<details id="harness-filter" class="filter-menu"><summary id="harness-summary"></summary><div id="harness-options" class="filter-options" role="group" aria-labelledby="harness-label"></div></details></div>
+<label>Sort By<select id="metric"></select></label>
+</div>
+<div class="result-line"><span id="count" role="status">Loading…</span></div>
+<div class="table-wrap"><table><thead id="table-head"></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" class="empty" hidden></div>
+</div>
+</section>
+
+</main>
+
+<div id="base-reference-tooltip" class="base-reference-tooltip" role="tooltip" hidden></div>
+</body>
+</html>

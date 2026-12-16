@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>run-radar</title>
+  <meta name="description" content="Compare harness adapter training runs by base model, parameter count, harness and framework.">
+  <link rel="icon" href="icons/hf-harness-hub.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img src="icons/hf-harness-hub.webp" alt="Harness Hub" width="200" height="200">
+    <div>
+      <h1>run-<span>radar</span></h1>
+      <p id="subtitle">Harness Adapters</p>
+    </div>
+  </header>
+
+  <div id="loading" role="status">Loading runs…</div>
+  <div id="explorer" hidden>
+    <section aria-label="Training runs" id="results">
+      <div class="filters">
+        <details id="base-filter" class="menu">
+          <summary>All base models</summary>
+          <div class="options" role="group" aria-label="Base model"></div>
+        </details>
+        <details id="harness-filter" class="menu">
+          <summary>All harnesses</summary>
+          <div class="options" role="group" aria-label="Harness"></div>
+        </details>
+        <div id="size-filter" role="group" aria-label="Base model size" title="Total base model parameters in billions. The slider snaps to sizes in the catalog.">
+          <div class="size-label">
+            <span>Base size</span>
+            <output id="size-summary" for="size-min size-max"></output>
+            <button type="button" id="reset-size" aria-label="Reset model size" title="All sizes" hidden>×</button>
+          </div>
+          <div class="size-slider">
+            <input id="size-min" type="range" min="0" step="1" aria-label="Minimum base model size" aria-controls="list">
+            <input id="size-max" type="range" min="0" step="1" aria-label="Maximum base model size" aria-controls="list">
+          </div>
+        </div>
+        <div class="switch" id="frameworks" role="group" aria-label="Filter runs by framework">
+          <button type="button" data-key="all" aria-pressed="true" aria-controls="list">All frameworks</button>
+        </div>
+      </div>
+      <div class="controls results-bar">
+        <div class="results-info">
+          <span role="status" id="run-count"><span id="total"></span> <span id="unit">runs</span></span>
+          <button id="clear" hidden></button>
+          <button id="reset" hidden>Clear filters</button>
+        </div>
+        <details class="menu" id="columns">
+          <summary>Columns</summary>
+          <div class="options">
+            <div class="switch" id="family" role="group" aria-label="Training parameters"></div>
+            <div id="settings"></div>
+            <div class="controls">
+              <button id="defaults">Restore defaults</button>
+              <button id="done">Done</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="scroll list">
+        <table id="list" aria-label="Training runs and parameter heatmap">
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+      <div id="empty" hidden>No runs match these filters. <button>Clear filters</button></div>
+    </section>
+    <footer><span id="stamp"></span><a id="inventory" target="_blank" rel="noopener">Radar inventory ↗</a></footer>
+  </div>
+</main>
+<dialog id="details" aria-labelledby="detail-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

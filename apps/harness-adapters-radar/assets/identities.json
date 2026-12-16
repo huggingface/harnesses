@@ -1,0 +1,476 @@
+{
+  "profiles": {
+    "Acct-XA1": {
+      "name": "acct xa1",
+      "image": "assets/avatars/hf-Acct-XA1.svg",
+      "organization": false
+    },
+    "Anthropic": {
+      "name": "Anthropic",
+      "image": "assets/avatars/hf-Anthropic.webp",
+      "organization": true
+    },
+    "AtomicChat": {
+      "name": "Atomic Chat",
+      "image": "assets/avatars/hf-AtomicChat.webp",
+      "organization": true
+    },
+    "Aule14": {
+      "name": "Gusev Nik",
+      "image": "assets/avatars/hf-Aule14.svg",
+      "organization": false
+    },
+    "Belluxx": {
+      "name": "Pietro Bellodi",
+      "image": "assets/avatars/hf-Belluxx.webp",
+      "organization": false
+    },
+    "CanadaApollo6": {
+      "name": "Riel St Amand",
+      "image": "assets/avatars/hf-CanadaApollo6.svg",
+      "organization": false
+    },
+    "DAXZEIT": {
+      "name": "DAX",
+      "image": "assets/avatars/hf-DAXZEIT.webp",
+      "organization": false
+    },
+    "DocPerez": {
+      "name": "Josh",
+      "image": "assets/avatars/hf-DocPerez.svg",
+      "organization": false
+    },
+    "Infinix-io": {
+      "name": "Infinix",
+      "image": "assets/avatars/hf-Infinix-io.svg",
+      "organization": false
+    },
+    "IsValorum": {
+      "name": "IsValorum",
+      "image": "assets/avatars/hf-IsValorum.webp",
+      "organization": false
+    },
+    "JMNI-Labs": {
+      "name": "Nero",
+      "image": "assets/avatars/hf-JMNI-Labs.webp",
+      "organization": false
+    },
+    "JamieBradfield": {
+      "name": "JamesonBradfield",
+      "image": "assets/avatars/hf-JamieBradfield.webp",
+      "organization": false
+    },
+    "LiquidAI": {
+      "name": "Liquid AI",
+      "image": "assets/avatars/hf-LiquidAI.webp",
+      "organization": true
+    },
+    "Makdok": {
+      "name": "CORBEL Pierre",
+      "image": "assets/avatars/hf-Makdok.svg",
+      "organization": false
+    },
+    "MarlzRana": {
+      "name": "Marlin Ranasinghe",
+      "image": "assets/avatars/hf-MarlzRana.webp",
+      "organization": false
+    },
+    "MikeKD": {
+      "name": "Mike",
+      "image": "assets/avatars/hf-MikeKD.svg",
+      "organization": false
+    },
+    "NousResearch": {
+      "name": "NousResearch",
+      "image": "assets/avatars/hf-NousResearch.webp",
+      "organization": true
+    },
+    "OnyxAILabs": {
+      "name": "Michael Gibbs",
+      "image": "assets/avatars/hf-OnyxAILabs.webp",
+      "organization": false
+    },
+    "PichlerD": {
+      "name": "Daniel Pichler",
+      "image": "assets/avatars/hf-PichlerD.svg",
+      "organization": false
+    },
+    "Qwen": {
+      "name": "Qwen",
+      "image": "assets/avatars/hf-Qwen.webp",
+      "organization": true
+    },
+    "RoundRobin237": {
+      "name": "Round Robin",
+      "image": "assets/avatars/hf-RoundRobin237.webp",
+      "organization": false
+    },
+    "SSWET": {
+      "name": "SSWETGAMING",
+      "image": "assets/avatars/hf-SSWET.svg",
+      "organization": false
+    },
+    "Shahin43": {
+      "name": "ShahinAli",
+      "image": "assets/avatars/hf-Shahin43.svg",
+      "organization": false
+    },
+    "Sliwka": {
+      "name": "YelloFeather Labs",
+      "image": "assets/avatars/hf-Sliwka.webp",
+      "organization": false
+    },
+    "TechnoBaptist": {
+      "name": "TechnoBaptist",
+      "image": "assets/avatars/hf-TechnoBaptist.webp",
+      "organization": false
+    },
+    "TendieLabs": {
+      "name": "Tendie Laboratories",
+      "image": "assets/avatars/hf-TendieLabs.webp",
+      "organization": true
+    },
+    "TensorFold": {
+      "name": "TensorFold",
+      "image": "assets/avatars/hf-TensorFold.webp",
+      "organization": true
+    },
+    "Vier7": {
+      "name": "Griebel",
+      "image": "assets/avatars/hf-Vier7.svg",
+      "organization": false
+    },
+    "XDE10": {
+      "name": "XDE",
+      "image": "assets/avatars/hf-XDE10.webp",
+      "organization": false
+    },
+    "agentscope-ai": {
+      "name": "agentscope-ai",
+      "image": "assets/avatars/hf-agentscope-ai.webp",
+      "organization": true
+    },
+    "ajgazin": {
+      "name": "AJ Gazin",
+      "image": "assets/avatars/hf-ajgazin.webp",
+      "organization": false
+    },
+    "anemll": {
+      "name": "ANEMLL: Open Source project (pronounced as animal)",
+      "image": "assets/avatars/hf-anemll.webp",
+      "organization": false
+    },
+    "audiohacking": {
+      "name": "audiohacking",
+      "image": "assets/avatars/hf-audiohacking.webp",
+      "organization": true
+    },
+    "benchflow": {
+      "name": "BenchFlow",
+      "image": "assets/avatars/hf-benchflow.webp",
+      "organization": true
+    },
+    "bottlecapai": {
+      "name": "BottleCapAI",
+      "image": "assets/avatars/hf-bottlecapai.webp",
+      "organization": true
+    },
+    "brendanboyle": {
+      "name": "Brendan Boyle",
+      "image": "assets/avatars/hf-brendanboyle.webp",
+      "organization": false
+    },
+    "bsulivn": {
+      "name": "Bob Sullivan",
+      "image": "assets/avatars/hf-bsulivn.svg",
+      "organization": false
+    },
+    "buddhist-nlp": {
+      "name": "Dharmamitra",
+      "image": "assets/avatars/hf-buddhist-nlp.webp",
+      "organization": true
+    },
+    "bytkim": {
+      "name": "Thomas Kim",
+      "image": "assets/avatars/hf-bytkim.webp",
+      "organization": false
+    },
+    "clzoro": {
+      "name": "kafkacc",
+      "image": "assets/avatars/hf-clzoro.svg",
+      "organization": false
+    },
+    "cowWhySo": {
+      "name": "whit3rabbit",
+      "image": "assets/avatars/hf-cowWhySo.webp",
+      "organization": false
+    },
+    "dawidvdh": {
+      "name": "Dawid",
+      "image": "assets/avatars/hf-dawidvdh.svg",
+      "organization": false
+    },
+    "deepseek-ai": {
+      "name": "DeepSeek",
+      "image": "assets/avatars/hf-deepseek-ai.webp",
+      "organization": true
+    },
+    "dkjfs": {
+      "name": "dkjfs",
+      "image": "assets/avatars/hf-dkjfs.svg",
+      "organization": false
+    },
+    "edithatogo": {
+      "name": "Dylan A Mordaunt",
+      "image": "assets/avatars/hf-edithatogo.webp",
+      "organization": false
+    },
+    "fjolsvin": {
+      "name": "Damoon",
+      "image": "assets/avatars/hf-fjolsvin.svg",
+      "organization": false
+    },
+    "gittensor-model-hub": {
+      "name": "Gittensor Model Hub",
+      "image": "assets/avatars/hf-gittensor-model-hub.webp",
+      "organization": true
+    },
+    "google": {
+      "name": "Google",
+      "image": "assets/avatars/hf-google.webp",
+      "organization": true
+    },
+    "grokked-it": {
+      "name": "Luca",
+      "image": "assets/avatars/hf-grokked-it.svg",
+      "organization": false
+    },
+    "harness-hub": {
+      "name": "harness-hub",
+      "image": "assets/avatars/hf-harness-hub.webp",
+      "organization": true
+    },
+    "hotdogs": {
+      "name": "hotdogs",
+      "image": "assets/avatars/hf-hotdogs.webp",
+      "organization": false
+    },
+    "ibm-granite": {
+      "name": "IBM Granite",
+      "image": "assets/avatars/hf-ibm-granite.webp",
+      "organization": true
+    },
+    "jashepp": {
+      "name": "Jashepp",
+      "image": "assets/avatars/hf-jashepp.webp",
+      "organization": false
+    },
+    "kai-os": {
+      "name": "Kai Stephens",
+      "image": "assets/avatars/hf-kai-os.webp",
+      "organization": false
+    },
+    "leyholsjAob": {
+      "name": "Jhon leo Banzuela",
+      "image": "assets/avatars/hf-leyholsjAob.svg",
+      "organization": false
+    },
+    "lyffseba": {
+      "name": "Seb\u00e6",
+      "image": "assets/avatars/hf-lyffseba.webp",
+      "organization": false
+    },
+    "matrixy": {
+      "name": "Yossi Elkrief",
+      "image": "assets/avatars/hf-matrixy.svg",
+      "organization": false
+    },
+    "metazero": {
+      "name": "metazero",
+      "image": "assets/avatars/hf-metazero.webp",
+      "organization": false
+    },
+    "mlx-community": {
+      "name": "MLX Community",
+      "image": "assets/avatars/hf-mlx-community.webp",
+      "organization": true
+    },
+    "mradermacher": {
+      "name": "team mradermacher",
+      "image": "assets/avatars/hf-mradermacher.svg",
+      "organization": false
+    },
+    "muni501": {
+      "name": "Mike An",
+      "image": "assets/avatars/hf-muni501.webp",
+      "organization": false
+    },
+    "netprojects": {
+      "name": "NetProjects",
+      "image": "assets/avatars/hf-netprojects.webp",
+      "organization": true
+    },
+    "niradler": {
+      "name": "Nir Adler",
+      "image": "assets/avatars/hf-niradler.webp",
+      "organization": false
+    },
+    "openai": {
+      "name": "OpenAI",
+      "image": "assets/avatars/hf-openai.webp",
+      "organization": true
+    },
+    "paralaif": {
+      "name": "paralaif",
+      "image": "assets/avatars/hf-paralaif.webp",
+      "organization": false
+    },
+    "personaxis": {
+      "name": "Personaxis",
+      "image": "assets/avatars/hf-personaxis.webp",
+      "organization": true
+    },
+    "ponytang3": {
+      "name": "tang",
+      "image": "assets/avatars/hf-ponytang3.svg",
+      "organization": false
+    },
+    "ponzles": {
+      "name": "ponzi",
+      "image": "assets/avatars/hf-ponzles.webp",
+      "organization": false
+    },
+    "prithivMLmods": {
+      "name": "Prithiv Sakthi",
+      "image": "assets/avatars/hf-prithivMLmods.webp",
+      "organization": false
+    },
+    "rdsm": {
+      "name": "RDSM",
+      "image": "assets/avatars/hf-rdsm.webp",
+      "organization": false
+    },
+    "rlaope": {
+      "name": "HOPE",
+      "image": "assets/avatars/hf-rlaope.webp",
+      "organization": false
+    },
+    "saidutta69": {
+      "name": "RACER IS OP",
+      "image": "assets/avatars/hf-saidutta69.webp",
+      "organization": false
+    },
+    "sinhala-nlp": {
+      "name": "Sinhala NLP",
+      "image": "assets/avatars/hf-sinhala-nlp.png",
+      "organization": true
+    },
+    "spheron": {
+      "name": "Spheron",
+      "image": "assets/avatars/hf-spheron.webp",
+      "organization": true
+    },
+    "thammegowda": {
+      "name": "Thamme Gowda",
+      "image": "assets/avatars/hf-thammegowda.svg",
+      "organization": false
+    },
+    "thinkingmachines": {
+      "name": "Thinking Machines Lab",
+      "image": "assets/avatars/hf-thinkingmachines.webp",
+      "organization": true
+    },
+    "wolfiesch": {
+      "name": "Wolfie S",
+      "image": "assets/avatars/hf-wolfiesch.svg",
+      "organization": false
+    },
+    "xdannys9": {
+      "name": "Dan Suman",
+      "image": "assets/avatars/hf-xdannys9.svg",
+      "organization": false
+    },
+    "ykarout": {
+      "name": "yehya",
+      "image": "assets/avatars/hf-ykarout.webp",
+      "organization": false
+    },
+    "yunsooJ": {
+      "name": "Yunsoo",
+      "image": "assets/avatars/hf-yunsooJ.svg",
+      "organization": false
+    },
+    "zer0like": {
+      "name": "Maxim Kuznetsov",
+      "image": "assets/avatars/hf-zer0like.svg",
+      "organization": false
+    },
+    "zonca": {
+      "name": "Andrea Zonca",
+      "image": "assets/avatars/hf-zonca.webp",
+      "organization": false
+    }
+  },
+  "harnesses": {
+    "pi": {
+      "label": "Pi",
+      "producer": "earendil-works",
+      "image": "assets/avatars/official-pi.svg",
+      "website": "https://pi.dev/",
+      "logo_source": "https://pi.dev/logo-auto.svg"
+    },
+    "opencode": {
+      "label": "OpenCode",
+      "producer": "anomalyco",
+      "image": "assets/avatars/official-opencode.png",
+      "website": "https://opencode.ai/",
+      "logo_source": "https://opencode.ai/favicon-96x96-v3.png"
+    },
+    "omp": {
+      "label": "Oh My Pi",
+      "producer": "can1357",
+      "image": "assets/avatars/official-omp.svg",
+      "website": "https://omp.sh/",
+      "logo_source": "https://omp.sh/favicon.svg"
+    },
+    "codex": {
+      "label": "Codex",
+      "producer": "openai",
+      "image": "assets/avatars/hf-openai.webp"
+    },
+    "hermes": {
+      "label": "Hermes",
+      "producer": "NousResearch",
+      "image": "assets/avatars/official-hermes.png",
+      "website": "https://hermesagent.com/",
+      "logo_source": "https://web-assets.nousresearch.com/marketing/aa21eebb271560a1691483daa2f36156746f614e/assets/hermes-agent/icon.png"
+    },
+    "dsh": {
+      "label": "DeepSeek Harness",
+      "producer": "deepseek-ai",
+      "image": "assets/avatars/hf-deepseek-ai.webp"
+    },
+    "claude-code": {
+      "label": "Claude Code",
+      "producer": "Anthropic",
+      "image": "assets/avatars/hf-Anthropic.webp"
+    },
+    "openhands": {
+      "label": "OpenHands",
+      "producer": "OpenHands",
+      "image": "assets/avatars/gh-OpenHands.png"
+    },
+    "openclaw": {
+      "label": "OpenClaw",
+      "producer": "openclaw",
+      "image": "assets/avatars/gh-openclaw.jpg"
+    },
+    "hermes-agent": {
+      "label": "Hermes",
+      "producer": "NousResearch",
+      "image": "assets/avatars/official-hermes.png",
+      "website": "https://hermesagent.com/",
+      "logo_source": "https://web-assets.nousresearch.com/marketing/aa21eebb271560a1691483daa2f36156746f614e/assets/hermes-agent/icon.png"
+    }
+  }
+}

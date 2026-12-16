@@ -1,0 +1,1070 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "prompt_sha256": "df9fa7239899567fd9ee02139a4235a8f86f7c750549f1a76b3694e40b0403e8",
+  "proposals": {
+    "harness-hub/Inkling-2-Mini-pi-adapted": {
+      "revision": "4e7750385d9ca0354f6dcdfb0cd58e1ffb30e68c",
+      "fields": {
+        "steps": [
+          407,
+          "100"
+        ],
+        "learning_rate": [
+          408,
+          "2e-5"
+        ],
+        "rollouts": [
+          410,
+          "8"
+        ],
+        "temperature": [
+          410,
+          "1.0"
+        ],
+        "grad_accum": [
+          411,
+          "16"
+        ],
+        "max_staleness": [
+          411,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Inkling-2-Mini-codex-adapted": {
+      "revision": "a82c463b5c7715d35baed9a9d58b155756c84ef5",
+      "fields": {
+        "steps": [
+          273,
+          "200"
+        ],
+        "learning_rate": [
+          274,
+          "2e-5"
+        ],
+        "rollouts": [
+          276,
+          "8"
+        ],
+        "temperature": [
+          276,
+          "1.0"
+        ],
+        "grad_accum": [
+          277,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Inkling-2-Mini-hermes-adapted": {
+      "revision": "df327d81a82f124e6f8abf2ae303c04922ee5130",
+      "fields": {
+        "learning_rate": [
+          266,
+          "2e-5"
+        ],
+        "rollouts": [
+          268,
+          "8"
+        ],
+        "temperature": [
+          268,
+          "1.0"
+        ],
+        "grad_accum": [
+          269,
+          "16"
+        ]
+      },
+      "rejected": [
+        "steps"
+      ]
+    },
+    "harness-hub/Inkling-2-Mini-opencode-adapted": {
+      "revision": "4e3d1b47c9de6dca6c61583ab0d44fe9a92cce92",
+      "fields": {
+        "rollouts": [
+          275,
+          "8"
+        ],
+        "temperature": [
+          275,
+          "1.0"
+        ]
+      },
+      "rejected": [
+        "grad_accum"
+      ]
+    },
+    "harness-hub/Inkling-2-Mini-omp-adapted": {
+      "revision": "606036379e8be58216e37fa27d6558baa010aa7c",
+      "fields": {
+        "steps": [
+          281,
+          "180"
+        ],
+        "learning_rate": [
+          282,
+          "2e-5"
+        ],
+        "rollouts": [
+          284,
+          "8"
+        ],
+        "temperature": [
+          284,
+          "1.0"
+        ],
+        "grad_accum": [
+          285,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Inkling-2-Mini-dsh-adapted": {
+      "revision": "39d955ff8a0ee650db04fc9724849dae25859720",
+      "fields": {
+        "steps": [
+          284,
+          "140"
+        ],
+        "learning_rate": [
+          285,
+          "2e-5"
+        ],
+        "rollouts": [
+          287,
+          "8"
+        ],
+        "temperature": [
+          287,
+          "1.0"
+        ],
+        "grad_accum": [
+          288,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen3.8-27B-pi-adapted": {
+      "revision": "e2cfb6e6300c344aa9d5dca5201fd0a90ec114d7",
+      "fields": {
+        "steps": [
+          386,
+          "160"
+        ],
+        "learning_rate": [
+          387,
+          "2e-5"
+        ],
+        "rollouts": [
+          389,
+          "8"
+        ],
+        "temperature": [
+          389,
+          "0.8"
+        ],
+        "microbatches": [
+          390,
+          "16"
+        ],
+        "max_staleness": [
+          390,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen3.8-27B-think-pi-adapted": {
+      "revision": "1bf7759c39831f13b21a0801d72bbd4b10cdb43b",
+      "fields": {
+        "steps": [
+          248,
+          "90"
+        ],
+        "learning_rate": [
+          249,
+          "2e-5"
+        ],
+        "rollouts": [
+          251,
+          "8"
+        ],
+        "temperature": [
+          251,
+          "0.8"
+        ],
+        "microbatches": [
+          252,
+          "16"
+        ],
+        "max_staleness": [
+          252,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen3.8-27B-opencode-adapted": {
+      "revision": "81b37e96be2c3a49a86ee54ec127a98a3949ccd3",
+      "fields": {
+        "steps": [
+          320,
+          "150"
+        ],
+        "learning_rate": [
+          321,
+          "2e-5"
+        ],
+        "rollouts": [
+          323,
+          "8"
+        ],
+        "temperature": [
+          323,
+          "0.8"
+        ],
+        "microbatches": [
+          324,
+          "16"
+        ],
+        "max_staleness": [
+          324,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen3.8-27B-hermes-adapted": {
+      "revision": "bcf89b300f81f89715fe357e4e2f7bafee32a043",
+      "fields": {
+        "steps": [
+          341,
+          "160"
+        ],
+        "learning_rate": [
+          342,
+          "2e-5"
+        ],
+        "rollouts": [
+          344,
+          "8"
+        ],
+        "temperature": [
+          344,
+          "0.8"
+        ],
+        "microbatches": [
+          345,
+          "16"
+        ],
+        "max_staleness": [
+          345,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM3-1.7B-pi": {
+      "revision": "38c0d399de8f787aac77316586b3b2a1370e899a",
+      "fields": {
+        "steps": [
+          122,
+          "400"
+        ],
+        "learning_rate": [
+          123,
+          "1e-5"
+        ],
+        "rollouts": [
+          125,
+          "8"
+        ],
+        "temperature": [
+          125,
+          "0.8"
+        ],
+        "microbatches": [
+          126,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM3-1.7B-hermes": {
+      "revision": "8d5c16bb28ef7aa630ac1f2981e4f72bb9399d43",
+      "fields": {
+        "steps": [
+          112,
+          "400"
+        ],
+        "learning_rate": [
+          113,
+          "1e-5"
+        ],
+        "rollouts": [
+          115,
+          "8"
+        ],
+        "temperature": [
+          115,
+          "0.8"
+        ],
+        "microbatches": [
+          116,
+          "4"
+        ],
+        "max_staleness": [
+          116,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM3-1.7B-opencode": {
+      "revision": "a10630d0bff34b1a77f258174392a16662256993",
+      "fields": {
+        "steps": [
+          116,
+          "400"
+        ],
+        "learning_rate": [
+          117,
+          "1e-5"
+        ],
+        "rollouts": [
+          119,
+          "8"
+        ],
+        "temperature": [
+          119,
+          "0.8"
+        ],
+        "microbatches": [
+          120,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview": {
+      "revision": "a7ec338e815d2d4d4f4e4d7d5b8cfd897ed8c505",
+      "fields": {
+        "steps": [
+          205,
+          "200"
+        ],
+        "learning_rate": [
+          206,
+          "2e-5"
+        ],
+        "grad_accum": [
+          208,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview": {
+      "revision": "eec5d84dd91dd32648fc66e2ba278bee8dfd7f78",
+      "fields": {
+        "steps": [
+          176,
+          "160"
+        ],
+        "learning_rate": [
+          177,
+          "2e-5"
+        ],
+        "grad_accum": [
+          179,
+          "28"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen4-35B-A3B-codex-adapted-xhigh-preview": {
+      "revision": "96ceefb1453a3d56deb6c6063eb26d6347dd2d8b",
+      "fields": {
+        "steps": [
+          184,
+          "200"
+        ],
+        "learning_rate": [
+          185,
+          "2e-5"
+        ],
+        "grad_accum": [
+          187,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen4-35B-A3B-dsh-adapted-xhigh-preview": {
+      "revision": "b9620df2d09738fbf84b5a641cfa7086c59bf2d1",
+      "fields": {
+        "steps": [
+          197,
+          "130"
+        ],
+        "learning_rate": [
+          198,
+          "2e-5"
+        ],
+        "grad_accum": [
+          200,
+          "22"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Qwen4-35B-A3B-omp-adapted-xhigh-preview": {
+      "revision": "ecaef21bad89d58f2bd0f063fbf004355f2c9336",
+      "fields": {
+        "steps": [
+          191,
+          "160"
+        ],
+        "learning_rate": [
+          192,
+          "2e-5"
+        ]
+      },
+      "rejected": [
+        "grad_accum"
+      ]
+    },
+    "harness-hub/Qwen4-35B-A3B-opencode-adapted-xhigh-preview": {
+      "revision": "7c61c85ca7f382dc8dc905d42cb3d973fc144d13",
+      "fields": {
+        "steps": [
+          190,
+          "100"
+        ],
+        "learning_rate": [
+          191,
+          "2e-5"
+        ],
+        "grad_accum": [
+          193,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM2.5-24B-A2B-claude-code": {
+      "revision": "7a27da02c07512f114d3b3b1f49c679ca9f7de65",
+      "fields": {
+        "steps": [
+          133,
+          "100"
+        ],
+        "learning_rate": [
+          134,
+          "1e-5"
+        ],
+        "rollouts": [
+          136,
+          "8"
+        ],
+        "temperature": [
+          136,
+          "0.8"
+        ],
+        "microbatches": [
+          137,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM2.5-24B-A2B-hermes": {
+      "revision": "ef80e1284789692823e8c24b22fbb187eba9d052",
+      "fields": {
+        "steps": [
+          135,
+          "80"
+        ],
+        "learning_rate": [
+          136,
+          "1e-5"
+        ],
+        "rollouts": [
+          138,
+          "8"
+        ],
+        "temperature": [
+          138,
+          "0.8"
+        ],
+        "microbatches": [
+          139,
+          "4"
+        ],
+        "max_staleness": [
+          139,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM2.5-24B-A2B-hermes-v2": {
+      "revision": "a2845973a3d53887a4a5728dbd17eeb99bf9943f",
+      "fields": {
+        "steps": [
+          110,
+          "50"
+        ],
+        "learning_rate": [
+          111,
+          "1e-5"
+        ],
+        "rollouts": [
+          113,
+          "8"
+        ],
+        "temperature": [
+          113,
+          "0.8"
+        ],
+        "microbatches": [
+          114,
+          "4"
+        ],
+        "max_staleness": [
+          114,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM2.5-24B-A2B-opencode": {
+      "revision": "d69df619fa12a0bb78b4e125dbca10456d0e5fce",
+      "fields": {
+        "steps": [
+          114,
+          "160"
+        ],
+        "learning_rate": [
+          115,
+          "1e-5"
+        ],
+        "rollouts": [
+          117,
+          "8"
+        ],
+        "temperature": [
+          117,
+          "0.8"
+        ],
+        "microbatches": [
+          118,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM2.5-24B-A2B-pi": {
+      "revision": "6c9a77ec9f40beb40ebc9f08d2f657adc45d4aad",
+      "fields": {
+        "steps": [
+          133,
+          "100"
+        ],
+        "learning_rate": [
+          134,
+          "1e-5"
+        ],
+        "rollouts": [
+          136,
+          "8"
+        ],
+        "temperature": [
+          136,
+          "0.8"
+        ],
+        "microbatches": [
+          137,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/LFM2.5-24B-A2B-pi-v2": {
+      "revision": "cb8729861dab1d9b84349b50c915e030a9d377d0",
+      "fields": {
+        "steps": [
+          120,
+          "170"
+        ],
+        "learning_rate": [
+          121,
+          "1e-5"
+        ],
+        "rollouts": [
+          123,
+          "8"
+        ],
+        "temperature": [
+          123,
+          "0.8"
+        ],
+        "microbatches": [
+          124,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/TwIL-8B-hermes": {
+      "revision": "a78f0534effa44c01677b161cfdb0195c053baa2",
+      "fields": {
+        "steps": [
+          113,
+          "60"
+        ],
+        "learning_rate": [
+          114,
+          "1e-5"
+        ],
+        "rollouts": [
+          116,
+          "8"
+        ],
+        "temperature": [
+          116,
+          "0.8"
+        ],
+        "microbatches": [
+          117,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/TwIL-8B-opencode": {
+      "revision": "0e4647b2f46ab76d99c3435e4ebe9e249fdf9d81",
+      "fields": {
+        "steps": [
+          116,
+          "100"
+        ],
+        "learning_rate": [
+          117,
+          "1e-5"
+        ],
+        "rollouts": [
+          119,
+          "8"
+        ],
+        "temperature": [
+          119,
+          "0.8"
+        ],
+        "microbatches": [
+          120,
+          "4"
+        ],
+        "max_staleness": [
+          120,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/TwIL-8B-pi": {
+      "revision": "b2c92426c553da9b49d5fd190fcab212200b82fe",
+      "fields": {
+        "steps": [
+          122,
+          "90"
+        ],
+        "learning_rate": [
+          123,
+          "1e-5"
+        ],
+        "rollouts": [
+          125,
+          "8"
+        ],
+        "temperature": [
+          125,
+          "0.8"
+        ],
+        "microbatches": [
+          126,
+          "4"
+        ],
+        "max_staleness": [
+          126,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "harness-hub/Inkling-2-Mini-pi-adapted-preview": {
+      "revision": "7788a5325f3223440e2812a02ecc7759f77f344a",
+      "fields": {},
+      "rejected": [
+        "learning_rate",
+        "rollouts",
+        "steps"
+      ]
+    },
+    "nakranivaibhav/Inkling-2-Mini-opencode-rl": {
+      "revision": "b228f7dd5d5891615e9f4c1a0da86db6b08839c2",
+      "fields": {
+        "steps": [
+          107,
+          "100"
+        ],
+        "rollouts": [
+          106,
+          "16"
+        ]
+      },
+      "rejected": [
+        "grad_accum",
+        "learning_rate"
+      ]
+    },
+    "pculafic/LFM3-1.7B-pi-coder": {
+      "revision": "3a2b7c74239d79c61d24d28f28c9118263e1ae32",
+      "fields": {
+        "rollouts": [
+          41,
+          "4"
+        ],
+        "temperature": [
+          41,
+          "0.8"
+        ],
+        "microbatches": [
+          42,
+          "4"
+        ],
+        "learning_rate": [
+          42,
+          "1e-5"
+        ],
+        "steps": [
+          42,
+          "100"
+        ]
+      },
+      "rejected": []
+    },
+    "rlaope/Qwen3.5-9B-hermes-grpo-lora": {
+      "revision": "01a5f8e0653ada945bd593f8cf44dde2922d1d62",
+      "fields": {
+        "learning_rate": [
+          75,
+          "1e-5"
+        ],
+        "rollouts": [
+          75,
+          "8"
+        ],
+        "temperature": [
+          75,
+          "1.0"
+        ],
+        "steps": [
+          75,
+          "200"
+        ]
+      },
+      "rejected": []
+    },
+    "rlaope/Qwen3.5-9B-opencode-grpo-lora": {
+      "revision": "c386d81f61f9d3e84da3720d2907465e89b55780",
+      "fields": {
+        "rollouts": [
+          75,
+          "8"
+        ],
+        "temperature": [
+          75,
+          "1.0"
+        ],
+        "steps": [
+          75,
+          "200"
+        ]
+      },
+      "rejected": []
+    },
+    "rilixai/Qwen3.5-9B-harness-adapter-AppWorld-Beaker-step125": {
+      "revision": "abc68686dfeb5a4348d1399cb2d4d8a1010ec2cf",
+      "fields": {
+        "learning_rate": [
+          52,
+          "2e-5"
+        ],
+        "rollouts": [
+          52,
+          "8"
+        ],
+        "steps": [
+          55,
+          "125"
+        ]
+      },
+      "rejected": [
+        "max_staleness",
+        "microbatches"
+      ]
+    },
+    "rilixai/Qwen3.5-9B-harness-adapter-AppWorld-seed-step125": {
+      "revision": "5793186551bbcad7fdd4b283decff2f39785c16f",
+      "fields": {
+        "learning_rate": [
+          52,
+          "2e-5"
+        ],
+        "rollouts": [
+          52,
+          "8"
+        ],
+        "steps": [
+          55,
+          "125"
+        ]
+      },
+      "rejected": [
+        "max_staleness",
+        "microbatches"
+      ]
+    },
+    "rilixai/Qwen3.5-9B-harness-adapter-AutomationBench-Beaker-step300": {
+      "revision": "6a3368a7ad5e7856bf4334abc1c82753ad520604",
+      "fields": {
+        "learning_rate": [
+          52,
+          "2e-5"
+        ],
+        "rollouts": [
+          52,
+          "8"
+        ],
+        "max_staleness": [
+          52,
+          "3"
+        ],
+        "steps": [
+          54,
+          "300"
+        ]
+      },
+      "rejected": [
+        "grad_accum"
+      ]
+    },
+    "rilixai/Qwen3.5-9B-harness-adapter-AutomationBench-seed-step300": {
+      "revision": "e796c8d93ebe7922747bcbf85c5e93bf8c8c8ce3",
+      "fields": {
+        "learning_rate": [
+          52,
+          "2e-5"
+        ],
+        "rollouts": [
+          52,
+          "8"
+        ],
+        "max_staleness": [
+          52,
+          "3"
+        ],
+        "steps": [
+          54,
+          "300"
+        ]
+      },
+      "rejected": [
+        "grad_accum"
+      ]
+    },
+    "niradler/Qwen3.8-27B-pi-porc": {
+      "revision": "d2d1f3a6655c4e5888d45423d3766856d4cc579b",
+      "fields": {
+        "temperature": [
+          189,
+          "0.8"
+        ]
+      },
+      "rejected": [
+        "learning_rate",
+        "rollouts"
+      ]
+    },
+    "ThakiCloud/Thaki-Paxis-Super-27B-GSPO-v0.1": {
+      "revision": "c4279f5441163e7555eebf8ee87e7c6d6329c3e7",
+      "fields": {
+        "rollouts": [
+          50,
+          "8"
+        ],
+        "learning_rate": [
+          50,
+          "2e-5"
+        ]
+      },
+      "rejected": []
+    },
+    "JamieBradfield/LFM3-1.7B-Cooperation-Reflex-LoRA": {
+      "revision": "fc8fdd595948190336c90e27d29f9643129d4b75",
+      "fields": {
+        "rollouts": [
+          72,
+          "4"
+        ]
+      },
+      "rejected": [
+        "grad_accum",
+        "learning_rate"
+      ]
+    },
+    "idoru/Inkling-2-Mini-pi-native-pilot": {
+      "revision": "9708c683cb0ae0ef3ebea83bf001fa04b96dfd9c",
+      "fields": {
+        "temperature": [
+          17,
+          "0.8"
+        ],
+        "learning_rate": [
+          17,
+          "0.00002"
+        ]
+      },
+      "rejected": [
+        "rollouts",
+        "steps"
+      ]
+    },
+    "idoru/Inkling-2-Mini-pi-token-budget-harness-adapter": {
+      "revision": "e3035f064e218305b815ec18c3e1e9b672920534",
+      "fields": {
+        "rollouts": [
+          17,
+          "16"
+        ],
+        "temperature": [
+          17,
+          "0.8"
+        ],
+        "learning_rate": [
+          17,
+          "0.00002"
+        ],
+        "max_staleness": [
+          17,
+          "16"
+        ],
+        "microbatches": [
+          17,
+          "16"
+        ]
+      },
+      "rejected": []
+    },
+    "bsulivn/medgemma-2-E4B-pi-harness-adapter": {
+      "revision": "8db21ef21a7197bee1cd7350921dd4fad6c37a92",
+      "fields": {
+        "grad_accum": [
+          76,
+          "4"
+        ],
+        "learning_rate": [
+          76,
+          "1.5e-5"
+        ],
+        "steps": [
+          76,
+          "180"
+        ]
+      },
+      "rejected": [
+        "max_staleness"
+      ]
+    },
+    "wolfiesch/Qwen4-35B-A3B-omp-v3-lora": {
+      "revision": "06c6afa80e7f9954ed7d77d15aad0127a3293833",
+      "fields": {},
+      "rejected": []
+    },
+    "harness-hub/Nanbeige4.3-3B-pi-adapted": {
+      "revision": "ee3d3cc9659ed26e708e96b30b5b5d0e4a314722",
+      "fields": {
+        "rollouts": [
+          276,
+          "8"
+        ],
+        "temperature": [
+          276,
+          "1.0"
+        ],
+        "grad_accum": [
+          277,
+          "24"
+        ],
+        "max_staleness": [
+          277,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "Sawata97/Gemma-4-12B-it-hermes-adapted": {
+      "revision": "0aec8184812c0546356728070f15f0b2ddd4bb27",
+      "fields": {},
+      "rejected": []
+    },
+    "Shahin43/gemma4-26b-a4b-pi-warehouse-rl-v3": {
+      "revision": "70f8b1b38def2655cd9fffac5294ee5f89d67d23",
+      "fields": {},
+      "rejected": []
+    },
+    "xdannys9/Qwen3.5-9B-pi-codemode-adapted": {
+      "revision": "b2c4c928e3bdf040068d85f7edcd94613ad635ed",
+      "fields": {
+        "learning_rate": [
+          161,
+          "2e-5"
+        ],
+        "grad_accum": [
+          161,
+          "2"
+        ],
+        "temperature": [
+          161,
+          "0.85"
+        ],
+        "steps": [
+          161,
+          "12"
+        ],
+        "rollouts": [
+          162,
+          "6"
+        ],
+        "max_staleness": [
+          162,
+          "4"
+        ]
+      },
+      "rejected": []
+    },
+    "xdannys9/Qwen3.8-27B-pi-codemode-adapted": {
+      "revision": "8f5a6acfd8fd171ae3b36ce86d1a0c09372171b2",
+      "fields": {},
+      "rejected": []
+    }
+  }
+}

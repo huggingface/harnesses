@@ -1,0 +1,13 @@
+{
+  "LiquidAI/LFM2.5-24B-A2B": "3dc4cd09c9a2a99e1e819693e79d3aba5e9bb4f2",
+  "LiquidAI/LFM3-1.7B": "f382538cba9c99c6706a608e91c567c7b530b751",
+  "Nanbeige/Nanbeige4.3-3B": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+  "Qwen/Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "Qwen/Qwen3.8-27B": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "Qwen/Qwen4-35B-A3B": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "google/gemma-4-12B-it": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "google/gemma-4-26B-A4B-it": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "google/medgemma-2-E4B-it": "394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+  "thinkingmachines/Inkling-2-Mini": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "webAI-Official/TwIL-8B": "9563ba7dfb70eeca4a26654b195011cbf818e7d9"
+}
