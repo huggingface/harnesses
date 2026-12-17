@@ -1,0 +1,19 @@
+condition,config,runs,requests,http_429,provider_tool_calls,complete,incomplete,unrecognized,undecodable,runs_with_unrecognized,project_actions,rejected_edits,changed,passed
+Original settings,opencode-glm,7,142,1,269,211,58,0,0,0,269,58,5,3
+Original settings,opencode-inkling,5,44,0,121,121,0,0,0,0,121,1,1,1
+Original settings,opencode-qwen,11,93,0,252,251,0,1,0,1,251,0,4,4
+Original settings,pi-glm,4,65,1,129,126,3,0,0,0,129,3,3,3
+Original settings,pi-inkling,9,81,0,208,208,0,0,0,0,208,0,1,1
+Original settings,pi-qwen,11,149,0,344,340,0,4,0,2,340,1,8,7
+Conditional schema,opencode-glm,7,92,0,204,204,0,0,0,0,204,1,5,4
+Conditional schema,opencode-inkling,5,240,0,240,16,224,0,0,0,240,11,0,0
+Conditional schema,opencode-qwen,11,133,0,296,295,0,0,1,0,295,0,7,7
+Conditional schema,pi-glm,4,56,0,119,119,0,0,0,0,119,0,3,1
+Conditional schema,pi-inkling,9,432,0,432,31,401,0,0,0,432,18,0,0
+Conditional schema,pi-qwen,11,189,0,363,355,0,8,0,4,355,2,8,6
+Flat schema,opencode-glm,7,68,4,170,170,0,0,0,0,170,0,4,3
+Flat schema,opencode-inkling,5,63,0,139,138,0,1,0,1,138,0,3,2
+Flat schema,opencode-qwen,11,300,0,499,259,1,234,5,10,260,0,4,2
+Flat schema,pi-glm,4,88,0,160,160,0,0,0,0,160,0,4,4
+Flat schema,pi-inkling,9,116,0,254,252,0,2,0,1,252,2,4,3
+Flat schema,pi-qwen,11,193,0,423,370,0,48,5,8,370,2,9,8

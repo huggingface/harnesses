@@ -1,0 +1,2379 @@
+{
+  "arms": {
+    "control": {
+      "n": 47,
+      "pass_count": 19,
+      "pass_rate": 40.4,
+      "changed": 22,
+      "written": 22,
+      "nochange": 25,
+      "failed_after_edit": 3,
+      "rejected_edits": 63,
+      "missing_read_paths": 0,
+      "incomplete_edit_calls": 61,
+      "edited_and_failed_public": 1,
+      "by_outcome": {
+        "pass": 19,
+        "empty stop": 3,
+        "empty length": 22,
+        "edited failure": 3
+      },
+      "by_failure": {
+        "none": 19,
+        "empty stop": 3,
+        "empty length": 22,
+        "submitted, public passed, protected failed": 1,
+        "edited at action or request limit": 2
+      },
+      "empty": 25,
+      "empty_reasoning_reported": 25,
+      "reasoning_median": 1.0,
+      "extra_tested": 19,
+      "extra_pass_count": 19,
+      "extra_failed_ids": [],
+      "resumed": 0,
+      "resumed_changes": 0,
+      "resumed_passes": 0,
+      "resume_breakdown": {
+        "length": {
+          "n": 0,
+          "changed": 0,
+          "passed": 0
+        },
+        "read_only_stop": {
+          "n": 0,
+          "changed": 0,
+          "passed": 0
+        }
+      },
+      "client_actions": 1318,
+      "dispatched": 1318,
+      "streamed": 1323,
+      "parsed": 1323,
+      "unknown": 5,
+      "unparsed": 0,
+      "complete": 1257,
+      "missing": 61,
+      "malformed_frames": 0,
+      "requests": 574,
+      "provider_429": 2,
+      "seconds_median": 193.07,
+      "provider_usd": 1.018776189
+    },
+    "repair": {
+      "n": 47,
+      "pass_count": 18,
+      "pass_rate": 38.3,
+      "changed": 23,
+      "written": 23,
+      "nochange": 24,
+      "failed_after_edit": 5,
+      "rejected_edits": 32,
+      "missing_read_paths": 596,
+      "incomplete_edit_calls": 29,
+      "edited_and_failed_public": 1,
+      "by_outcome": {
+        "pass": 18,
+        "incomplete calls at turn limit": 14,
+        "edited failure": 5,
+        "empty stop": 3,
+        "empty length": 7
+      },
+      "by_failure": {
+        "none": 18,
+        "incomplete calls at turn limit": 14,
+        "submitted, public passed, protected failed": 3,
+        "edited at action or request limit": 2,
+        "empty stop": 3,
+        "empty length": 7
+      },
+      "empty": 10,
+      "empty_reasoning_reported": 10,
+      "reasoning_median": 1.0,
+      "extra_tested": 18,
+      "extra_pass_count": 18,
+      "extra_failed_ids": [],
+      "resumed": 22,
+      "resumed_changes": 12,
+      "resumed_passes": 8,
+      "resume_breakdown": {
+        "length": {
+          "n": 15,
+          "changed": 8,
+          "passed": 6
+        },
+        "read_only_stop": {
+          "n": 7,
+          "changed": 4,
+          "passed": 2
+        }
+      },
+      "client_actions": 1645,
+      "dispatched": 1645,
+      "streamed": 1654,
+      "parsed": 1653,
+      "unknown": 8,
+      "unparsed": 1,
+      "complete": 1020,
+      "missing": 625,
+      "malformed_frames": 0,
+      "requests": 1142,
+      "provider_429": 0,
+      "seconds_median": 252.5,
+      "provider_usd": 1.177106376
+    },
+    "flat": {
+      "n": 47,
+      "pass_count": 22,
+      "pass_rate": 46.8,
+      "changed": 28,
+      "written": 28,
+      "nochange": 19,
+      "failed_after_edit": 6,
+      "rejected_edits": 4,
+      "missing_read_paths": 1,
+      "incomplete_edit_calls": 0,
+      "edited_and_failed_public": 4,
+      "by_outcome": {
+        "pass": 22,
+        "edited failure": 6,
+        "unrecognized calls at turn limit": 3,
+        "empty length": 15,
+        "empty stop": 1
+      },
+      "by_failure": {
+        "none": 22,
+        "edited at action or request limit": 1,
+        "unrecognized calls at turn limit": 3,
+        "empty length": 15,
+        "stage 1 untouched at length limit": 4,
+        "submitted, public passed, protected failed": 1,
+        "empty stop": 1
+      },
+      "empty": 16,
+      "empty_reasoning_reported": 16,
+      "reasoning_median": 1.0,
+      "extra_tested": 22,
+      "extra_pass_count": 22,
+      "extra_failed_ids": [],
+      "resumed": 31,
+      "resumed_changes": 14,
+      "resumed_passes": 8,
+      "resume_breakdown": {
+        "length": {
+          "n": 24,
+          "changed": 10,
+          "passed": 5
+        },
+        "read_only_stop": {
+          "n": 7,
+          "changed": 4,
+          "passed": 3
+        }
+      },
+      "client_actions": 1350,
+      "dispatched": 1350,
+      "streamed": 1645,
+      "parsed": 1635,
+      "unknown": 285,
+      "unparsed": 10,
+      "complete": 1349,
+      "missing": 1,
+      "malformed_frames": 0,
+      "requests": 828,
+      "provider_429": 4,
+      "seconds_median": 301.71,
+      "provider_usd": 1.445543705
+    }
+  },
+  "by_config": {
+    "opencode-glm": {
+      "control": {
+        "n": 7,
+        "pass_count": 3,
+        "pass_rate": 42.9,
+        "changed": 5,
+        "written": 5,
+        "nochange": 2,
+        "failed_after_edit": 2,
+        "rejected_edits": 58,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 58,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 3,
+          "empty length": 2,
+          "edited failure": 2
+        },
+        "by_failure": {
+          "none": 3,
+          "empty length": 2,
+          "edited at action or request limit": 2
+        },
+        "empty": 2,
+        "empty_reasoning_reported": 2,
+        "reasoning_median": 1.0,
+        "extra_tested": 3,
+        "extra_pass_count": 3,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 269,
+        "dispatched": 269,
+        "streamed": 269,
+        "parsed": 269,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 211,
+        "missing": 58,
+        "malformed_frames": 0,
+        "requests": 142,
+        "provider_429": 1,
+        "seconds_median": 300.19,
+        "provider_usd": 0.32792381
+      },
+      "repair": {
+        "n": 7,
+        "pass_count": 4,
+        "pass_rate": 57.1,
+        "changed": 5,
+        "written": 5,
+        "nochange": 2,
+        "failed_after_edit": 1,
+        "rejected_edits": 1,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 4,
+          "empty length": 2,
+          "edited failure": 1
+        },
+        "by_failure": {
+          "none": 4,
+          "empty length": 2,
+          "edited at action or request limit": 1
+        },
+        "empty": 2,
+        "empty_reasoning_reported": 2,
+        "reasoning_median": 1.0,
+        "extra_tested": 4,
+        "extra_pass_count": 4,
+        "extra_failed_ids": [],
+        "resumed": 3,
+        "resumed_changes": 1,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 3,
+            "changed": 1,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 204,
+        "dispatched": 204,
+        "streamed": 204,
+        "parsed": 204,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 204,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 92,
+        "provider_429": 0,
+        "seconds_median": 264.23,
+        "provider_usd": 0.26024752
+      },
+      "flat": {
+        "n": 7,
+        "pass_count": 3,
+        "pass_rate": 42.9,
+        "changed": 4,
+        "written": 4,
+        "nochange": 3,
+        "failed_after_edit": 1,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 3,
+          "edited failure": 1,
+          "empty length": 3
+        },
+        "by_failure": {
+          "none": 3,
+          "submitted, public passed, protected failed": 1,
+          "empty length": 3
+        },
+        "empty": 3,
+        "empty_reasoning_reported": 3,
+        "reasoning_median": 1.0,
+        "extra_tested": 3,
+        "extra_pass_count": 3,
+        "extra_failed_ids": [],
+        "resumed": 5,
+        "resumed_changes": 2,
+        "resumed_passes": 1,
+        "resume_breakdown": {
+          "length": {
+            "n": 5,
+            "changed": 2,
+            "passed": 1
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 170,
+        "dispatched": 170,
+        "streamed": 170,
+        "parsed": 170,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 170,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 68,
+        "provider_429": 4,
+        "seconds_median": 518.26,
+        "provider_usd": 0.20601028
+      }
+    },
+    "opencode-inkling": {
+      "control": {
+        "n": 5,
+        "pass_count": 1,
+        "pass_rate": 20.0,
+        "changed": 1,
+        "written": 1,
+        "nochange": 4,
+        "failed_after_edit": 0,
+        "rejected_edits": 1,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "empty length": 4,
+          "pass": 1
+        },
+        "by_failure": {
+          "empty length": 4,
+          "none": 1
+        },
+        "empty": 4,
+        "empty_reasoning_reported": 4,
+        "reasoning_median": 0.99993896484375,
+        "extra_tested": 1,
+        "extra_pass_count": 1,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 121,
+        "dispatched": 121,
+        "streamed": 121,
+        "parsed": 121,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 121,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 44,
+        "provider_429": 0,
+        "seconds_median": 138.72,
+        "provider_usd": 0.07656045
+      },
+      "repair": {
+        "n": 5,
+        "pass_count": 0,
+        "pass_rate": 0.0,
+        "changed": 0,
+        "written": 0,
+        "nochange": 5,
+        "failed_after_edit": 0,
+        "rejected_edits": 11,
+        "missing_read_paths": 213,
+        "incomplete_edit_calls": 11,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "incomplete calls at turn limit": 5
+        },
+        "by_failure": {
+          "incomplete calls at turn limit": 5
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 0,
+        "extra_pass_count": 0,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 240,
+        "dispatched": 240,
+        "streamed": 240,
+        "parsed": 240,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 16,
+        "missing": 224,
+        "malformed_frames": 0,
+        "requests": 240,
+        "provider_429": 0,
+        "seconds_median": 85.21,
+        "provider_usd": 0.049400985
+      },
+      "flat": {
+        "n": 5,
+        "pass_count": 2,
+        "pass_rate": 40.0,
+        "changed": 3,
+        "written": 3,
+        "nochange": 2,
+        "failed_after_edit": 1,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 2,
+          "empty length": 2,
+          "edited failure": 1
+        },
+        "by_failure": {
+          "none": 2,
+          "empty length": 2,
+          "stage 1 untouched at length limit": 1
+        },
+        "empty": 2,
+        "empty_reasoning_reported": 2,
+        "reasoning_median": 0.99993896484375,
+        "extra_tested": 2,
+        "extra_pass_count": 2,
+        "extra_failed_ids": [],
+        "resumed": 4,
+        "resumed_changes": 2,
+        "resumed_passes": 1,
+        "resume_breakdown": {
+          "length": {
+            "n": 4,
+            "changed": 2,
+            "passed": 1
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 138,
+        "dispatched": 138,
+        "streamed": 139,
+        "parsed": 139,
+        "unknown": 1,
+        "unparsed": 0,
+        "complete": 138,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 63,
+        "provider_429": 0,
+        "seconds_median": 282.44,
+        "provider_usd": 0.125037585
+      }
+    },
+    "opencode-qwen": {
+      "control": {
+        "n": 11,
+        "pass_count": 4,
+        "pass_rate": 36.4,
+        "changed": 4,
+        "written": 4,
+        "nochange": 7,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 4,
+          "empty length": 7
+        },
+        "by_failure": {
+          "none": 4,
+          "empty length": 7
+        },
+        "empty": 7,
+        "empty_reasoning_reported": 7,
+        "reasoning_median": 1.0,
+        "extra_tested": 4,
+        "extra_pass_count": 4,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 251,
+        "dispatched": 251,
+        "streamed": 252,
+        "parsed": 252,
+        "unknown": 1,
+        "unparsed": 0,
+        "complete": 251,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 93,
+        "provider_429": 0,
+        "seconds_median": 190.97,
+        "provider_usd": 0.155027688
+      },
+      "repair": {
+        "n": 11,
+        "pass_count": 7,
+        "pass_rate": 63.6,
+        "changed": 7,
+        "written": 7,
+        "nochange": 4,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 7,
+          "empty length": 4
+        },
+        "by_failure": {
+          "none": 7,
+          "empty length": 4
+        },
+        "empty": 4,
+        "empty_reasoning_reported": 4,
+        "reasoning_median": 1.0,
+        "extra_tested": 7,
+        "extra_pass_count": 7,
+        "extra_failed_ids": [],
+        "resumed": 8,
+        "resumed_changes": 4,
+        "resumed_passes": 4,
+        "resume_breakdown": {
+          "length": {
+            "n": 8,
+            "changed": 4,
+            "passed": 4
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 295,
+        "dispatched": 295,
+        "streamed": 296,
+        "parsed": 295,
+        "unknown": 0,
+        "unparsed": 1,
+        "complete": 295,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 133,
+        "provider_429": 0,
+        "seconds_median": 390.15,
+        "provider_usd": 0.327228036
+      },
+      "flat": {
+        "n": 11,
+        "pass_count": 2,
+        "pass_rate": 18.2,
+        "changed": 4,
+        "written": 4,
+        "nochange": 7,
+        "failed_after_edit": 2,
+        "rejected_edits": 0,
+        "missing_read_paths": 1,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 2,
+          "edited failure": 2,
+          "unrecognized calls at turn limit": 3,
+          "empty length": 4
+        },
+        "by_failure": {
+          "none": 2,
+          "edited at action or request limit": 1,
+          "unrecognized calls at turn limit": 3,
+          "empty length": 4,
+          "stage 1 untouched at length limit": 1
+        },
+        "empty": 4,
+        "empty_reasoning_reported": 4,
+        "reasoning_median": 1.0,
+        "extra_tested": 2,
+        "extra_pass_count": 2,
+        "extra_failed_ids": [],
+        "resumed": 7,
+        "resumed_changes": 2,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 6,
+            "changed": 2,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 1,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 260,
+        "dispatched": 260,
+        "streamed": 499,
+        "parsed": 494,
+        "unknown": 234,
+        "unparsed": 5,
+        "complete": 259,
+        "missing": 1,
+        "malformed_frames": 0,
+        "requests": 300,
+        "provider_429": 0,
+        "seconds_median": 304.33,
+        "provider_usd": 0.325612692
+      }
+    },
+    "pi-glm": {
+      "control": {
+        "n": 4,
+        "pass_count": 3,
+        "pass_rate": 75.0,
+        "changed": 3,
+        "written": 3,
+        "nochange": 1,
+        "failed_after_edit": 0,
+        "rejected_edits": 3,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 3,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 3,
+          "empty length": 1
+        },
+        "by_failure": {
+          "none": 3,
+          "empty length": 1
+        },
+        "empty": 1,
+        "empty_reasoning_reported": 1,
+        "reasoning_median": 1.0,
+        "extra_tested": 3,
+        "extra_pass_count": 3,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 129,
+        "dispatched": 129,
+        "streamed": 129,
+        "parsed": 129,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 126,
+        "missing": 3,
+        "malformed_frames": 0,
+        "requests": 65,
+        "provider_429": 1,
+        "seconds_median": 262.3,
+        "provider_usd": 0.11158141
+      },
+      "repair": {
+        "n": 4,
+        "pass_count": 1,
+        "pass_rate": 25.0,
+        "changed": 3,
+        "written": 3,
+        "nochange": 1,
+        "failed_after_edit": 2,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "edited failure": 2,
+          "empty length": 1,
+          "pass": 1
+        },
+        "by_failure": {
+          "submitted, public passed, protected failed": 2,
+          "empty length": 1,
+          "none": 1
+        },
+        "empty": 1,
+        "empty_reasoning_reported": 1,
+        "reasoning_median": 1.0,
+        "extra_tested": 1,
+        "extra_pass_count": 1,
+        "extra_failed_ids": [],
+        "resumed": 3,
+        "resumed_changes": 2,
+        "resumed_passes": 1,
+        "resume_breakdown": {
+          "length": {
+            "n": 3,
+            "changed": 2,
+            "passed": 1
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 119,
+        "dispatched": 119,
+        "streamed": 119,
+        "parsed": 119,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 119,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 56,
+        "provider_429": 0,
+        "seconds_median": 459.31,
+        "provider_usd": 0.14136791
+      },
+      "flat": {
+        "n": 4,
+        "pass_count": 4,
+        "pass_rate": 100.0,
+        "changed": 4,
+        "written": 4,
+        "nochange": 0,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 4
+        },
+        "by_failure": {
+          "none": 4
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 4,
+        "extra_pass_count": 4,
+        "extra_failed_ids": [],
+        "resumed": 1,
+        "resumed_changes": 1,
+        "resumed_passes": 1,
+        "resume_breakdown": {
+          "length": {
+            "n": 1,
+            "changed": 1,
+            "passed": 1
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 160,
+        "dispatched": 160,
+        "streamed": 160,
+        "parsed": 160,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 160,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 88,
+        "provider_429": 0,
+        "seconds_median": 305.31,
+        "provider_usd": 0.19091509
+      }
+    },
+    "pi-inkling": {
+      "control": {
+        "n": 9,
+        "pass_count": 1,
+        "pass_rate": 11.1,
+        "changed": 1,
+        "written": 1,
+        "nochange": 8,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 1,
+          "empty length": 8
+        },
+        "by_failure": {
+          "none": 1,
+          "empty length": 8
+        },
+        "empty": 8,
+        "empty_reasoning_reported": 8,
+        "reasoning_median": 0.99993896484375,
+        "extra_tested": 1,
+        "extra_pass_count": 1,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 208,
+        "dispatched": 208,
+        "streamed": 208,
+        "parsed": 208,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 208,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 81,
+        "provider_429": 0,
+        "seconds_median": 152.15,
+        "provider_usd": 0.119276175
+      },
+      "repair": {
+        "n": 9,
+        "pass_count": 0,
+        "pass_rate": 0.0,
+        "changed": 0,
+        "written": 0,
+        "nochange": 9,
+        "failed_after_edit": 0,
+        "rejected_edits": 18,
+        "missing_read_paths": 383,
+        "incomplete_edit_calls": 18,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "incomplete calls at turn limit": 9
+        },
+        "by_failure": {
+          "incomplete calls at turn limit": 9
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 0,
+        "extra_pass_count": 0,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 432,
+        "dispatched": 432,
+        "streamed": 432,
+        "parsed": 432,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 31,
+        "missing": 401,
+        "malformed_frames": 0,
+        "requests": 432,
+        "provider_429": 0,
+        "seconds_median": 87.93,
+        "provider_usd": 0.073758885
+      },
+      "flat": {
+        "n": 9,
+        "pass_count": 3,
+        "pass_rate": 33.3,
+        "changed": 4,
+        "written": 4,
+        "nochange": 5,
+        "failed_after_edit": 1,
+        "rejected_edits": 2,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 3,
+          "empty length": 5,
+          "edited failure": 1
+        },
+        "by_failure": {
+          "none": 3,
+          "empty length": 5,
+          "stage 1 untouched at length limit": 1
+        },
+        "empty": 5,
+        "empty_reasoning_reported": 5,
+        "reasoning_median": 0.99993896484375,
+        "extra_tested": 3,
+        "extra_pass_count": 3,
+        "extra_failed_ids": [],
+        "resumed": 8,
+        "resumed_changes": 3,
+        "resumed_passes": 2,
+        "resume_breakdown": {
+          "length": {
+            "n": 8,
+            "changed": 3,
+            "passed": 2
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 252,
+        "dispatched": 252,
+        "streamed": 254,
+        "parsed": 254,
+        "unknown": 2,
+        "unparsed": 0,
+        "complete": 252,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 116,
+        "provider_429": 0,
+        "seconds_median": 301.71,
+        "provider_usd": 0.23352753
+      }
+    },
+    "pi-qwen": {
+      "control": {
+        "n": 11,
+        "pass_count": 7,
+        "pass_rate": 63.6,
+        "changed": 8,
+        "written": 8,
+        "nochange": 3,
+        "failed_after_edit": 1,
+        "rejected_edits": 1,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 7,
+          "empty stop": 3,
+          "edited failure": 1
+        },
+        "by_failure": {
+          "none": 7,
+          "empty stop": 3,
+          "submitted, public passed, protected failed": 1
+        },
+        "empty": 3,
+        "empty_reasoning_reported": 3,
+        "reasoning_median": 1.0,
+        "extra_tested": 7,
+        "extra_pass_count": 7,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 340,
+        "dispatched": 340,
+        "streamed": 344,
+        "parsed": 344,
+        "unknown": 4,
+        "unparsed": 0,
+        "complete": 340,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 149,
+        "provider_429": 0,
+        "seconds_median": 223.49,
+        "provider_usd": 0.228406656
+      },
+      "repair": {
+        "n": 11,
+        "pass_count": 6,
+        "pass_rate": 54.5,
+        "changed": 8,
+        "written": 8,
+        "nochange": 3,
+        "failed_after_edit": 2,
+        "rejected_edits": 2,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 6,
+          "edited failure": 2,
+          "empty stop": 3
+        },
+        "by_failure": {
+          "none": 6,
+          "submitted, public passed, protected failed": 1,
+          "edited at action or request limit": 1,
+          "empty stop": 3
+        },
+        "empty": 3,
+        "empty_reasoning_reported": 3,
+        "reasoning_median": 1.0,
+        "extra_tested": 6,
+        "extra_pass_count": 6,
+        "extra_failed_ids": [],
+        "resumed": 8,
+        "resumed_changes": 5,
+        "resumed_passes": 3,
+        "resume_breakdown": {
+          "length": {
+            "n": 1,
+            "changed": 1,
+            "passed": 1
+          },
+          "read_only_stop": {
+            "n": 7,
+            "changed": 4,
+            "passed": 2
+          }
+        },
+        "client_actions": 355,
+        "dispatched": 355,
+        "streamed": 363,
+        "parsed": 363,
+        "unknown": 8,
+        "unparsed": 0,
+        "complete": 355,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 189,
+        "provider_429": 0,
+        "seconds_median": 307.04,
+        "provider_usd": 0.32510304
+      },
+      "flat": {
+        "n": 11,
+        "pass_count": 8,
+        "pass_rate": 72.7,
+        "changed": 9,
+        "written": 9,
+        "nochange": 2,
+        "failed_after_edit": 1,
+        "rejected_edits": 2,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 8,
+          "empty length": 1,
+          "edited failure": 1,
+          "empty stop": 1
+        },
+        "by_failure": {
+          "none": 8,
+          "empty length": 1,
+          "stage 1 untouched at length limit": 1,
+          "empty stop": 1
+        },
+        "empty": 2,
+        "empty_reasoning_reported": 2,
+        "reasoning_median": 1.0,
+        "extra_tested": 8,
+        "extra_pass_count": 8,
+        "extra_failed_ids": [],
+        "resumed": 6,
+        "resumed_changes": 4,
+        "resumed_passes": 3,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 6,
+            "changed": 4,
+            "passed": 3
+          }
+        },
+        "client_actions": 370,
+        "dispatched": 370,
+        "streamed": 423,
+        "parsed": 418,
+        "unknown": 48,
+        "unparsed": 5,
+        "complete": 370,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 193,
+        "provider_429": 0,
+        "seconds_median": 257.61,
+        "provider_usd": 0.364440528
+      }
+    }
+  },
+  "by_history": {
+    "every_edit_rejected": {
+      "control": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 100.0,
+        "changed": 2,
+        "written": 2,
+        "nochange": 0,
+        "failed_after_edit": 0,
+        "rejected_edits": 14,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 14,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 2
+        },
+        "by_failure": {
+          "none": 2
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 2,
+        "extra_pass_count": 2,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 58,
+        "dispatched": 58,
+        "streamed": 58,
+        "parsed": 58,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 44,
+        "missing": 14,
+        "malformed_frames": 0,
+        "requests": 28,
+        "provider_429": 1,
+        "seconds_median": 199.73,
+        "provider_usd": 0.04723793
+      },
+      "repair": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 100.0,
+        "changed": 2,
+        "written": 2,
+        "nochange": 0,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 2
+        },
+        "by_failure": {
+          "none": 2
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 2,
+        "extra_pass_count": 2,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 39,
+        "dispatched": 39,
+        "streamed": 39,
+        "parsed": 39,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 39,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 11,
+        "provider_429": 0,
+        "seconds_median": 134.12,
+        "provider_usd": 0.02220723
+      },
+      "flat": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 100.0,
+        "changed": 2,
+        "written": 2,
+        "nochange": 0,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 2
+        },
+        "by_failure": {
+          "none": 2
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 2,
+        "extra_pass_count": 2,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 42,
+        "dispatched": 42,
+        "streamed": 42,
+        "parsed": 42,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 42,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 21,
+        "provider_429": 2,
+        "seconds_median": 116.53,
+        "provider_usd": 0.02143391
+      }
+    },
+    "read_only_at_cap": {
+      "control": {
+        "n": 38,
+        "pass_count": 14,
+        "pass_rate": 36.8,
+        "changed": 16,
+        "written": 16,
+        "nochange": 22,
+        "failed_after_edit": 2,
+        "rejected_edits": 48,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 47,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 14,
+          "empty length": 22,
+          "edited failure": 2
+        },
+        "by_failure": {
+          "none": 14,
+          "empty length": 22,
+          "edited at action or request limit": 2
+        },
+        "empty": 22,
+        "empty_reasoning_reported": 22,
+        "reasoning_median": 0.99993896484375,
+        "extra_tested": 14,
+        "extra_pass_count": 14,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 1037,
+        "dispatched": 1037,
+        "streamed": 1038,
+        "parsed": 1038,
+        "unknown": 1,
+        "unparsed": 0,
+        "complete": 990,
+        "missing": 47,
+        "malformed_frames": 0,
+        "requests": 443,
+        "provider_429": 1,
+        "seconds_median": 186.94,
+        "provider_usd": 0.816238807
+      },
+      "repair": {
+        "n": 38,
+        "pass_count": 14,
+        "pass_rate": 36.8,
+        "changed": 17,
+        "written": 17,
+        "nochange": 21,
+        "failed_after_edit": 3,
+        "rejected_edits": 30,
+        "missing_read_paths": 596,
+        "incomplete_edit_calls": 29,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 14,
+          "incomplete calls at turn limit": 14,
+          "edited failure": 3,
+          "empty length": 7
+        },
+        "by_failure": {
+          "none": 14,
+          "incomplete calls at turn limit": 14,
+          "submitted, public passed, protected failed": 2,
+          "empty length": 7,
+          "edited at action or request limit": 1
+        },
+        "empty": 7,
+        "empty_reasoning_reported": 7,
+        "reasoning_median": 1.0,
+        "extra_tested": 14,
+        "extra_pass_count": 14,
+        "extra_failed_ids": [],
+        "resumed": 15,
+        "resumed_changes": 8,
+        "resumed_passes": 6,
+        "resume_breakdown": {
+          "length": {
+            "n": 15,
+            "changed": 8,
+            "passed": 6
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 1377,
+        "dispatched": 1377,
+        "streamed": 1381,
+        "parsed": 1380,
+        "unknown": 3,
+        "unparsed": 1,
+        "complete": 752,
+        "missing": 625,
+        "malformed_frames": 0,
+        "requests": 1002,
+        "provider_429": 0,
+        "seconds_median": 220.3,
+        "provider_usd": 0.917311302
+      },
+      "flat": {
+        "n": 38,
+        "pass_count": 16,
+        "pass_rate": 42.1,
+        "changed": 21,
+        "written": 21,
+        "nochange": 17,
+        "failed_after_edit": 5,
+        "rejected_edits": 3,
+        "missing_read_paths": 1,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 3,
+        "by_outcome": {
+          "pass": 16,
+          "edited failure": 5,
+          "unrecognized calls at turn limit": 3,
+          "empty length": 14
+        },
+        "by_failure": {
+          "none": 16,
+          "edited at action or request limit": 1,
+          "unrecognized calls at turn limit": 3,
+          "empty length": 14,
+          "submitted, public passed, protected failed": 1,
+          "stage 1 untouched at length limit": 3
+        },
+        "empty": 14,
+        "empty_reasoning_reported": 14,
+        "reasoning_median": 0.999969482421875,
+        "extra_tested": 16,
+        "extra_pass_count": 16,
+        "extra_failed_ids": [],
+        "resumed": 25,
+        "resumed_changes": 10,
+        "resumed_passes": 5,
+        "resume_breakdown": {
+          "length": {
+            "n": 24,
+            "changed": 10,
+            "passed": 5
+          },
+          "read_only_stop": {
+            "n": 1,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 1076,
+        "dispatched": 1076,
+        "streamed": 1321,
+        "parsed": 1315,
+        "unknown": 239,
+        "unparsed": 6,
+        "complete": 1075,
+        "missing": 1,
+        "malformed_frames": 0,
+        "requests": 682,
+        "provider_429": 2,
+        "seconds_median": 303.17,
+        "provider_usd": 1.146592947
+      }
+    },
+    "read_only_below_cap": {
+      "control": {
+        "n": 7,
+        "pass_count": 3,
+        "pass_rate": 42.9,
+        "changed": 4,
+        "written": 4,
+        "nochange": 3,
+        "failed_after_edit": 1,
+        "rejected_edits": 1,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "empty stop": 3,
+          "pass": 3,
+          "edited failure": 1
+        },
+        "by_failure": {
+          "empty stop": 3,
+          "none": 3,
+          "submitted, public passed, protected failed": 1
+        },
+        "empty": 3,
+        "empty_reasoning_reported": 3,
+        "reasoning_median": 1.0,
+        "extra_tested": 3,
+        "extra_pass_count": 3,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 223,
+        "dispatched": 223,
+        "streamed": 227,
+        "parsed": 227,
+        "unknown": 4,
+        "unparsed": 0,
+        "complete": 223,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 103,
+        "provider_429": 0,
+        "seconds_median": 262.4,
+        "provider_usd": 0.155299452
+      },
+      "repair": {
+        "n": 7,
+        "pass_count": 2,
+        "pass_rate": 28.6,
+        "changed": 4,
+        "written": 4,
+        "nochange": 3,
+        "failed_after_edit": 2,
+        "rejected_edits": 2,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 2,
+          "edited failure": 2,
+          "empty stop": 3
+        },
+        "by_failure": {
+          "none": 2,
+          "submitted, public passed, protected failed": 1,
+          "edited at action or request limit": 1,
+          "empty stop": 3
+        },
+        "empty": 3,
+        "empty_reasoning_reported": 3,
+        "reasoning_median": 1.0,
+        "extra_tested": 2,
+        "extra_pass_count": 2,
+        "extra_failed_ids": [],
+        "resumed": 7,
+        "resumed_changes": 4,
+        "resumed_passes": 2,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 7,
+            "changed": 4,
+            "passed": 2
+          }
+        },
+        "client_actions": 229,
+        "dispatched": 229,
+        "streamed": 234,
+        "parsed": 234,
+        "unknown": 5,
+        "unparsed": 0,
+        "complete": 229,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 129,
+        "provider_429": 0,
+        "seconds_median": 334.54,
+        "provider_usd": 0.237587844
+      },
+      "flat": {
+        "n": 7,
+        "pass_count": 4,
+        "pass_rate": 57.1,
+        "changed": 5,
+        "written": 5,
+        "nochange": 2,
+        "failed_after_edit": 1,
+        "rejected_edits": 1,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 4,
+          "empty length": 1,
+          "edited failure": 1,
+          "empty stop": 1
+        },
+        "by_failure": {
+          "none": 4,
+          "empty length": 1,
+          "stage 1 untouched at length limit": 1,
+          "empty stop": 1
+        },
+        "empty": 2,
+        "empty_reasoning_reported": 2,
+        "reasoning_median": 1.0,
+        "extra_tested": 4,
+        "extra_pass_count": 4,
+        "extra_failed_ids": [],
+        "resumed": 6,
+        "resumed_changes": 4,
+        "resumed_passes": 3,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 6,
+            "changed": 4,
+            "passed": 3
+          }
+        },
+        "client_actions": 232,
+        "dispatched": 232,
+        "streamed": 282,
+        "parsed": 278,
+        "unknown": 46,
+        "unparsed": 4,
+        "complete": 232,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 125,
+        "provider_429": 0,
+        "seconds_median": 289.03,
+        "provider_usd": 0.277516848
+      }
+    }
+  },
+  "by_family": {
+    "catalog": {
+      "control": {
+        "n": 7,
+        "pass_count": 6,
+        "pass_rate": 85.7,
+        "changed": 6,
+        "written": 6,
+        "nochange": 1,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 6,
+          "empty stop": 1
+        },
+        "by_failure": {
+          "none": 6,
+          "empty stop": 1
+        },
+        "empty": 1,
+        "empty_reasoning_reported": 1,
+        "reasoning_median": 1.0,
+        "extra_tested": 6,
+        "extra_pass_count": 6,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 217,
+        "dispatched": 217,
+        "streamed": 217,
+        "parsed": 217,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 217,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 90,
+        "provider_429": 0,
+        "seconds_median": 167.74,
+        "provider_usd": 0.11969708
+      },
+      "repair": {
+        "n": 7,
+        "pass_count": 6,
+        "pass_rate": 85.7,
+        "changed": 6,
+        "written": 6,
+        "nochange": 1,
+        "failed_after_edit": 0,
+        "rejected_edits": 2,
+        "missing_read_paths": 43,
+        "incomplete_edit_calls": 2,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 6,
+          "incomplete calls at turn limit": 1
+        },
+        "by_failure": {
+          "none": 6,
+          "incomplete calls at turn limit": 1
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 6,
+        "extra_pass_count": 6,
+        "extra_failed_ids": [],
+        "resumed": 2,
+        "resumed_changes": 2,
+        "resumed_passes": 2,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 2,
+            "changed": 2,
+            "passed": 2
+          }
+        },
+        "client_actions": 223,
+        "dispatched": 223,
+        "streamed": 224,
+        "parsed": 224,
+        "unknown": 1,
+        "unparsed": 0,
+        "complete": 178,
+        "missing": 45,
+        "malformed_frames": 0,
+        "requests": 119,
+        "provider_429": 0,
+        "seconds_median": 190.69,
+        "provider_usd": 0.12795473
+      },
+      "flat": {
+        "n": 7,
+        "pass_count": 6,
+        "pass_rate": 85.7,
+        "changed": 7,
+        "written": 7,
+        "nochange": 0,
+        "failed_after_edit": 1,
+        "rejected_edits": 1,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 6,
+          "edited failure": 1
+        },
+        "by_failure": {
+          "none": 6,
+          "edited at action or request limit": 1
+        },
+        "empty": 0,
+        "empty_reasoning_reported": 0,
+        "reasoning_median": null,
+        "extra_tested": 6,
+        "extra_pass_count": 6,
+        "extra_failed_ids": [],
+        "resumed": 3,
+        "resumed_changes": 3,
+        "resumed_passes": 2,
+        "resume_breakdown": {
+          "length": {
+            "n": 2,
+            "changed": 2,
+            "passed": 1
+          },
+          "read_only_stop": {
+            "n": 1,
+            "changed": 1,
+            "passed": 1
+          }
+        },
+        "client_actions": 267,
+        "dispatched": 267,
+        "streamed": 335,
+        "parsed": 333,
+        "unknown": 66,
+        "unparsed": 2,
+        "complete": 267,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 156,
+        "provider_429": 0,
+        "seconds_median": 255.02,
+        "provider_usd": 0.230842
+      }
+    },
+    "queue": {
+      "control": {
+        "n": 30,
+        "pass_count": 8,
+        "pass_rate": 26.7,
+        "changed": 10,
+        "written": 10,
+        "nochange": 20,
+        "failed_after_edit": 2,
+        "rejected_edits": 54,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 52,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 8,
+          "empty length": 18,
+          "empty stop": 2,
+          "edited failure": 2
+        },
+        "by_failure": {
+          "none": 8,
+          "empty length": 18,
+          "empty stop": 2,
+          "submitted, public passed, protected failed": 1,
+          "edited at action or request limit": 1
+        },
+        "empty": 20,
+        "empty_reasoning_reported": 20,
+        "reasoning_median": 0.999969482421875,
+        "extra_tested": 8,
+        "extra_pass_count": 8,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 794,
+        "dispatched": 794,
+        "streamed": 799,
+        "parsed": 799,
+        "unknown": 5,
+        "unparsed": 0,
+        "complete": 742,
+        "missing": 52,
+        "malformed_frames": 0,
+        "requests": 342,
+        "provider_429": 2,
+        "seconds_median": 193.93,
+        "provider_usd": 0.635752071
+      },
+      "repair": {
+        "n": 30,
+        "pass_count": 6,
+        "pass_rate": 20.0,
+        "changed": 10,
+        "written": 10,
+        "nochange": 20,
+        "failed_after_edit": 4,
+        "rejected_edits": 27,
+        "missing_read_paths": 467,
+        "incomplete_edit_calls": 24,
+        "edited_and_failed_public": 1,
+        "by_outcome": {
+          "pass": 6,
+          "incomplete calls at turn limit": 11,
+          "edited failure": 4,
+          "empty stop": 3,
+          "empty length": 6
+        },
+        "by_failure": {
+          "none": 6,
+          "incomplete calls at turn limit": 11,
+          "submitted, public passed, protected failed": 2,
+          "edited at action or request limit": 2,
+          "empty stop": 3,
+          "empty length": 6
+        },
+        "empty": 9,
+        "empty_reasoning_reported": 9,
+        "reasoning_median": 1.0,
+        "extra_tested": 6,
+        "extra_pass_count": 6,
+        "extra_failed_ids": [],
+        "resumed": 16,
+        "resumed_changes": 7,
+        "resumed_passes": 3,
+        "resume_breakdown": {
+          "length": {
+            "n": 11,
+            "changed": 5,
+            "passed": 3
+          },
+          "read_only_stop": {
+            "n": 5,
+            "changed": 2,
+            "passed": 0
+          }
+        },
+        "client_actions": 1082,
+        "dispatched": 1082,
+        "streamed": 1086,
+        "parsed": 1086,
+        "unknown": 4,
+        "unparsed": 0,
+        "complete": 591,
+        "missing": 491,
+        "malformed_frames": 0,
+        "requests": 818,
+        "provider_429": 0,
+        "seconds_median": 297.13,
+        "provider_usd": 0.812560633
+      },
+      "flat": {
+        "n": 30,
+        "pass_count": 11,
+        "pass_rate": 36.7,
+        "changed": 16,
+        "written": 16,
+        "nochange": 14,
+        "failed_after_edit": 5,
+        "rejected_edits": 3,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 4,
+        "by_outcome": {
+          "pass": 11,
+          "unrecognized calls at turn limit": 2,
+          "empty length": 11,
+          "edited failure": 5,
+          "empty stop": 1
+        },
+        "by_failure": {
+          "none": 11,
+          "unrecognized calls at turn limit": 2,
+          "empty length": 11,
+          "stage 1 untouched at length limit": 4,
+          "submitted, public passed, protected failed": 1,
+          "empty stop": 1
+        },
+        "empty": 12,
+        "empty_reasoning_reported": 12,
+        "reasoning_median": 1.0,
+        "extra_tested": 11,
+        "extra_pass_count": 11,
+        "extra_failed_ids": [],
+        "resumed": 23,
+        "resumed_changes": 10,
+        "resumed_passes": 5,
+        "resume_breakdown": {
+          "length": {
+            "n": 17,
+            "changed": 7,
+            "passed": 3
+          },
+          "read_only_stop": {
+            "n": 6,
+            "changed": 3,
+            "passed": 2
+          }
+        },
+        "client_actions": 809,
+        "dispatched": 809,
+        "streamed": 981,
+        "parsed": 978,
+        "unknown": 169,
+        "unparsed": 3,
+        "complete": 809,
+        "missing": 0,
+        "malformed_frames": 0,
+        "requests": 506,
+        "provider_429": 4,
+        "seconds_median": 297.95,
+        "provider_usd": 0.947161609
+      }
+    },
+    "telemetry": {
+      "control": {
+        "n": 10,
+        "pass_count": 5,
+        "pass_rate": 50.0,
+        "changed": 6,
+        "written": 6,
+        "nochange": 4,
+        "failed_after_edit": 1,
+        "rejected_edits": 9,
+        "missing_read_paths": 0,
+        "incomplete_edit_calls": 9,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 5,
+          "empty length": 4,
+          "edited failure": 1
+        },
+        "by_failure": {
+          "none": 5,
+          "empty length": 4,
+          "edited at action or request limit": 1
+        },
+        "empty": 4,
+        "empty_reasoning_reported": 4,
+        "reasoning_median": 0.999969482421875,
+        "extra_tested": 5,
+        "extra_pass_count": 5,
+        "extra_failed_ids": [],
+        "resumed": 0,
+        "resumed_changes": 0,
+        "resumed_passes": 0,
+        "resume_breakdown": {
+          "length": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 307,
+        "dispatched": 307,
+        "streamed": 307,
+        "parsed": 307,
+        "unknown": 0,
+        "unparsed": 0,
+        "complete": 298,
+        "missing": 9,
+        "malformed_frames": 0,
+        "requests": 142,
+        "provider_429": 0,
+        "seconds_median": 208.75,
+        "provider_usd": 0.263327038
+      },
+      "repair": {
+        "n": 10,
+        "pass_count": 6,
+        "pass_rate": 60.0,
+        "changed": 7,
+        "written": 7,
+        "nochange": 3,
+        "failed_after_edit": 1,
+        "rejected_edits": 3,
+        "missing_read_paths": 86,
+        "incomplete_edit_calls": 3,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 6,
+          "empty length": 1,
+          "edited failure": 1,
+          "incomplete calls at turn limit": 2
+        },
+        "by_failure": {
+          "none": 6,
+          "empty length": 1,
+          "submitted, public passed, protected failed": 1,
+          "incomplete calls at turn limit": 2
+        },
+        "empty": 1,
+        "empty_reasoning_reported": 1,
+        "reasoning_median": 1.0,
+        "extra_tested": 6,
+        "extra_pass_count": 6,
+        "extra_failed_ids": [],
+        "resumed": 4,
+        "resumed_changes": 3,
+        "resumed_passes": 3,
+        "resume_breakdown": {
+          "length": {
+            "n": 4,
+            "changed": 3,
+            "passed": 3
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 340,
+        "dispatched": 340,
+        "streamed": 344,
+        "parsed": 343,
+        "unknown": 3,
+        "unparsed": 1,
+        "complete": 251,
+        "missing": 89,
+        "malformed_frames": 0,
+        "requests": 205,
+        "provider_429": 0,
+        "seconds_median": 244.28,
+        "provider_usd": 0.236591013
+      },
+      "flat": {
+        "n": 10,
+        "pass_count": 5,
+        "pass_rate": 50.0,
+        "changed": 5,
+        "written": 5,
+        "nochange": 5,
+        "failed_after_edit": 0,
+        "rejected_edits": 0,
+        "missing_read_paths": 1,
+        "incomplete_edit_calls": 0,
+        "edited_and_failed_public": 0,
+        "by_outcome": {
+          "pass": 5,
+          "empty length": 4,
+          "unrecognized calls at turn limit": 1
+        },
+        "by_failure": {
+          "none": 5,
+          "empty length": 4,
+          "unrecognized calls at turn limit": 1
+        },
+        "empty": 4,
+        "empty_reasoning_reported": 4,
+        "reasoning_median": 0.999969482421875,
+        "extra_tested": 5,
+        "extra_pass_count": 5,
+        "extra_failed_ids": [],
+        "resumed": 5,
+        "resumed_changes": 1,
+        "resumed_passes": 1,
+        "resume_breakdown": {
+          "length": {
+            "n": 5,
+            "changed": 1,
+            "passed": 1
+          },
+          "read_only_stop": {
+            "n": 0,
+            "changed": 0,
+            "passed": 0
+          }
+        },
+        "client_actions": 274,
+        "dispatched": 274,
+        "streamed": 329,
+        "parsed": 324,
+        "unknown": 50,
+        "unparsed": 5,
+        "complete": 273,
+        "missing": 1,
+        "malformed_frames": 0,
+        "requests": 166,
+        "provider_429": 0,
+        "seconds_median": 307.9,
+        "provider_usd": 0.267540096
+      }
+    }
+  },
+  "probe": {
+    "control": 6,
+    "repair": 6,
+    "flat": 9
+  },
+  "total": 141,
+  "peak": 36,
+  "peak_glm": 4,
+  "full": true,
+  "status": {
+    "200": 2538,
+    "429": 6
+  },
+  "unique_pairs": 47,
+  "ungraded": 4,
+  "any_change": 37,
+  "any_pass": 33,
+  "comparisons": {
+    "repair": {
+      "score": {
+        "neither": 22,
+        "improved": 6,
+        "regressed": 7,
+        "both": 12
+      },
+      "changed": {
+        "neither": 20,
+        "improved": 5,
+        "regressed": 4,
+        "both": 18
+      }
+    },
+    "flat": {
+      "score": {
+        "neither": 18,
+        "improved": 10,
+        "regressed": 7,
+        "both": 12
+      },
+      "changed": {
+        "neither": 13,
+        "improved": 12,
+        "regressed": 6,
+        "both": 16
+      }
+    }
+  },
+  "started": "2026-12-16T19:29:20.995795Z",
+  "ended": "2026-12-16T20:25:42.808335Z",
+  "hours": 0.9393923722222222,
+  "graded_per_hour": 150.09702459734802,
+  "total_assigned": 141,
+  "billing": {
+    "diagnostic_provider": 3.6436043950000014,
+    "diagnostic_holds": 0.0,
+    "diagnostic_jobs_estimate": 5.80338889,
+    "diagnostic_cost": 9.446993285000001,
+    "all_jobs_estimate": 28.514933,
+    "all_provider": 10.432695453,
+    "all_cost": 38.947628453,
+    "holds": 33.10939264,
+    "all_including_holds": 72.057021093,
+    "limits": {
+      "total": 500,
+      "jobs": 50
+    },
+    "source_totals": {
+      "pairs03": {
+        "cached_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "requests": 4,
+        "reserved_usd": 0.0,
+        "spent_usd": 0.0
+      },
+      "pairs04": {
+        "cached_tokens": 21537408,
+        "completion_tokens": 3587261,
+        "prompt_tokens": 27736791,
+        "requests": 1716,
+        "reserved_usd": 0.0,
+        "spent_usd": 2.195882565000002
+      },
+      "pairs05": {
+        "cached_tokens": 12321280,
+        "completion_tokens": 2745310,
+        "prompt_tokens": 16604253,
+        "requests": 828,
+        "reserved_usd": 0.0,
+        "spent_usd": 1.4455437049999995
+      },
+      "schema01": {
+        "cached_tokens": 2944,
+        "completion_tokens": 3632,
+        "prompt_tokens": 12297,
+        "requests": 27,
+        "reserved_usd": 0.0,
+        "spent_usd": 0.002178125
+      }
+    }
+  },
+  "n_variants": 19,
+  "extra_tests": 76,
+  "historical": {
+    "release": "009b245fdcd8d3034a78674da310891eca7b24ae",
+    "checkpoint": "338ecb555c6a61db3edd02658905f494b2c73a468d6f888b1032bec87fc23d1d",
+    "original_runner": "ed94b27bc9b290cdf15562e076397157c9412ecf",
+    "grades": 216,
+    "passes": 149,
+    "unchanged": 47,
+    "outcomes": {
+      "every_edit_rejected": 2,
+      "read_only_at_cap": 38,
+      "read_only_below_cap": 7
+    }
+  },
+  "dispatch_plan": "bfe2b76f65579ab648ca8a3d1d36fc057bf44bad71ff1698a0274d60c470d9de"
+}

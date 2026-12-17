@@ -1,0 +1,129 @@
+{
+  "snapshot_utc": "2026-12-15T12:35:12.341053+00:00",
+  "hub_command": "hf models ls --warm --sort trending_score --limit 180 --expand trendingScore,safetensors,sha,pipeline_tag,createdAt --json",
+  "router": "https://router.huggingface.co/v1/models",
+  "window_start": "2026-06-15",
+  "window_end": "2026-12-15",
+  "max_tokens": 8192,
+  "models": [
+    {
+      "key": "lfm3",
+      "model": "LiquidAI/LFM3-1.7B",
+      "provider": "liquid",
+      "hub_sha": "f382538cba9c99c6706a608e91c567c7b530b751",
+      "hub_created_at": "2026-10-23T21:35:42+00:00",
+      "warm_rank": 22,
+      "trending_score": 39,
+      "hub_safetensors_total": 1728801536,
+      "pricing_per_million": {
+        "input": 0.08,
+        "output": 0.2,
+        "input_cache_read": 0.02
+      },
+      "max_completion_tokens": 8192,
+      "low_effort_supported": false,
+      "release_date": "2026-10-27",
+      "release_url": "https://www.liquid.ai/blog/lfm3"
+    },
+    {
+      "key": "inkling",
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "provider": "deepinfra",
+      "hub_sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "hub_created_at": "2026-11-17T00:26:57+00:00",
+      "warm_rank": 5,
+      "trending_score": 205,
+      "hub_safetensors_total": 26388646440,
+      "pricing_per_million": {
+        "input": 0.075,
+        "output": 0.3,
+        "input_cache_read": 0.015
+      },
+      "max_completion_tokens": 943718,
+      "low_effort_supported": true,
+      "release_date": "2026-11-20",
+      "release_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+    },
+    {
+      "key": "qwen4",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "provider": "deepinfra",
+      "hub_sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "hub_created_at": "2026-12-03T02:45:46+00:00",
+      "warm_rank": 2,
+      "trending_score": 1852,
+      "hub_safetensors_total": 56823261843,
+      "pricing_per_million": {
+        "input": 0.06,
+        "output": 0.36,
+        "input_cache_read": 0.003
+      },
+      "max_completion_tokens": 943718,
+      "low_effort_supported": true,
+      "release_date": "2026-12-04",
+      "release_url": "https://huggingface.co/blog/qwen4"
+    },
+    {
+      "key": "glm",
+      "model": "zai-org/GLM-5.3-Flash",
+      "provider": "deepinfra",
+      "hub_sha": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+      "hub_created_at": "2026-08-25T06:43:14+00:00",
+      "warm_rank": 16,
+      "trending_score": 45,
+      "hub_safetensors_total": 321323031390,
+      "pricing_per_million": {
+        "input": 0.15,
+        "output": 0.5,
+        "input_cache_read": 0.03
+      },
+      "max_completion_tokens": 943718,
+      "low_effort_supported": true,
+      "release_date": "2026-08-26",
+      "release_url": "https://docs.z.ai/release-notes/new-released"
+    },
+    {
+      "key": "deepseek",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "provider": "deepinfra",
+      "hub_sha": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+      "hub_created_at": "2026-12-12T15:40:56+00:00",
+      "warm_rank": 1,
+      "trending_score": 2264,
+      "hub_safetensors_total": 763205315794,
+      "pricing_per_million": {
+        "input": 0.098,
+        "output": 0.294,
+        "input_cache_read": 0.00294
+      },
+      "max_completion_tokens": 393216,
+      "low_effort_supported": true,
+      "release_date": "2026-12-14",
+      "release_url": "https://api-docs.deepseek.com/updates/"
+    }
+  ],
+  "top_warm": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "Qwen/Qwen4-35B-A3B",
+    "Cloudflare/clef-2",
+    "Amazon-FMR/Ergo",
+    "thinkingmachines/Inkling-2-Mini",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "moonshotai/Kimi-K3.1-Pro",
+    "MiniMaxAI/MiniMax-H3",
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.8-Flash-Next",
+    "black-forest-labs/flux-3-image-klein",
+    "zai-org/GLM-5.3",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "black-forest-labs/FLUX.1-schnell",
+    "zai-org/GLM-5.3-Flash",
+    "thinkingmachines/Inkling-2-Small",
+    "krea/Krea-2-Turbo",
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "hexgrad/Kokoro-82M",
+    "Qwen/Qwen3.5-9B",
+    "LiquidAI/LFM3-1.7B"
+  ]
+}

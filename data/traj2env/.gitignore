@@ -1,0 +1,10 @@
+.local/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+jobs/
+
+# Original local exports contain internal thread links and machine paths.
+/examples/uc6-template-atlas.json
+/examples/ultracyber-test-repair.json

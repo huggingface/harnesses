@@ -1,0 +1,15 @@
+[
+ {
+  "trajectory": "trajectories/uc6-template-atlas.json",
+  "gate": "clean",
+  "task_id": "uc6-template-atlas-cfde8c1a",
+  "family": "repair",
+  "source_trace": "trajectories/uc6-template-atlas.json",
+  "kept": true,
+  "reason": "ok",
+  "check_command": "python -m pytest -v --no-header --tb=no -rN -p no:cacheprovider test_app.py",
+  "changed_files": [
+   "app.py"
+  ]
+ }
+]

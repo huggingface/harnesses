@@ -1,0 +1,7 @@
+Apache Airflow
+Copyright 2016-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+Contains an excerpt of shared/secrets_masker/src/airflow_shared/secrets_masker/secrets_masker.py at b45750aa18d8c785cb03de9a9649395985d4a79d in an independently authored in-memory adapter.

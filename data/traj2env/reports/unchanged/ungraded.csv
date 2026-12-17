@@ -1,0 +1,5 @@
+source,id,arm,reason
+pairs03,catalog--ts-aababa--by--pi-qwen,control,provider_http_403
+pairs03,telemetry--ts-aaaabb--by--pi-glm,control,provider_http_403
+pairs03,catalog--ts-aababa--by--pi-qwen,repair,provider_http_403
+pairs03,telemetry--ts-aaaabb--by--pi-glm,repair,provider_http_403

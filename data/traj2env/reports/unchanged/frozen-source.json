@@ -1,0 +1,35 @@
+{
+  "release": "009b245fdcd8d3034a78674da310891eca7b24ae",
+  "snapshot_sha256": "d63d6f1bae36215d201587038fd3afdd4b9975ddd43106dee71b335862983d65",
+  "checkpoint": {
+    "slot": 0,
+    "revision": "7d3f7b421d9d06b9c5a625661b1dbb13c29fdf59",
+    "sha256": "338ecb555c6a61db3edd02658905f494b2c73a468d6f888b1032bec87fc23d1d",
+    "at": "2026-12-16T17:06:18.141610Z"
+  },
+  "original_runner": "ed94b27bc9b290cdf15562e076397157c9412ecf",
+  "benchmark_grades": 216,
+  "benchmark_passes": 149,
+  "unchanged_ids_and_hashes_matched": 47,
+  "original_counts": {
+    "catalog--ts-a": 4,
+    "queue--ts-aa": 2,
+    "queue--ts-aab": 5,
+    "catalog--ts-aab": 5,
+    "telemetry--ts-aaa": 5,
+    "telemetry--ts-aab": 5,
+    "queue--ts-aaba": 1,
+    "queue--ts-aabb": 1,
+    "catalog--ts-aaba": 3,
+    "queue--ts-aabba": 2,
+    "queue--ts-aabbb": 0,
+    "catalog--ts-aabaa": 5,
+    "telemetry--ts-aaaab": 3,
+    "queue--ts-aabbba": 0,
+    "queue--ts-aabbbb": 1,
+    "catalog--ts-aababa": 5,
+    "catalog--ts-aababb": 2,
+    "telemetry--ts-aaaaba": 1,
+    "telemetry--ts-aaaabb": 4
+  }
+}

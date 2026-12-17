@@ -1,0 +1,128 @@
+{
+  "snapshot_utc": "2026-12-15T12:41:07.111526+00:00",
+  "hub_command": "hf models ls --warm --sort trending_score --limit 180 --expand trendingScore,safetensors,sha,pipeline_tag,createdAt --json",
+  "router": "https://router.huggingface.co/v1/models",
+  "window_start": "2026-06-15",
+  "window_end": "2026-12-15",
+  "max_tokens": 65536,
+  "models": [
+    {
+      "key": "inkling",
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "provider": "deepinfra",
+      "hub_sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "hub_created_at": "2026-11-17T00:26:57+00:00",
+      "warm_rank": 4,
+      "trending_score": 205,
+      "hub_safetensors_total": 26388646440,
+      "pricing_per_million": {
+        "input": 0.075,
+        "output": 0.3,
+        "input_cache_read": 0.015
+      },
+      "max_completion_tokens": 943718,
+      "low_effort_supported": true,
+      "release_date": "2026-11-20",
+      "release_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "context_length": 1048576
+    },
+    {
+      "key": "qwen4",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "provider": "deepinfra",
+      "hub_sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "hub_created_at": "2026-12-03T02:45:46+00:00",
+      "warm_rank": 2,
+      "trending_score": 1848,
+      "hub_safetensors_total": 56823261843,
+      "pricing_per_million": {
+        "input": 0.06,
+        "output": 0.36,
+        "input_cache_read": 0.003
+      },
+      "max_completion_tokens": 943718,
+      "low_effort_supported": true,
+      "release_date": "2026-12-04",
+      "release_url": "https://huggingface.co/blog/qwen4",
+      "context_length": 1048576
+    },
+    {
+      "key": "glm",
+      "model": "zai-org/GLM-5.3-Flash",
+      "provider": "deepinfra",
+      "hub_sha": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+      "hub_created_at": "2026-08-25T06:43:14+00:00",
+      "warm_rank": 16,
+      "trending_score": 45,
+      "hub_safetensors_total": 321323031390,
+      "pricing_per_million": {
+        "input": 0.15,
+        "output": 0.5,
+        "input_cache_read": 0.03
+      },
+      "max_completion_tokens": 943718,
+      "low_effort_supported": true,
+      "release_date": "2026-08-26",
+      "release_url": "https://docs.z.ai/release-notes/new-released",
+      "context_length": 1048576
+    },
+    {
+      "key": "deepseek",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "provider": "deepinfra",
+      "hub_sha": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+      "hub_created_at": "2026-12-12T15:40:56+00:00",
+      "warm_rank": 1,
+      "trending_score": 2268,
+      "hub_safetensors_total": 763205315794,
+      "pricing_per_million": {
+        "input": 0.098,
+        "output": 0.294,
+        "input_cache_read": 0.00294
+      },
+      "max_completion_tokens": 393216,
+      "low_effort_supported": true,
+      "release_date": "2026-12-14",
+      "release_url": "https://api-docs.deepseek.com/updates/",
+      "context_length": 1048576
+    },
+    {
+      "key": "kimi",
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "provider": "deepinfra",
+      "release_date": "2026-10-23",
+      "release_url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "warm_rank": 7,
+      "hub_sha": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "hub_created_at": "2026-11-02T04:13:51+00:00",
+      "trending_score": 111,
+      "hub_safetensors_total": 2780110363392,
+      "pricing_per_million": {
+        "input": 1.9,
+        "output": 9.5,
+        "input_cache_read": 0.19
+      },
+      "max_completion_tokens": 943718,
+      "context_length": 1048576,
+      "low_effort_supported": true
+    }
+  ],
+  "top_warm": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "Qwen/Qwen4-35B-A3B",
+    "Cloudflare/clef-2",
+    "thinkingmachines/Inkling-2-Mini",
+    "Amazon-FMR/Ergo",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "moonshotai/Kimi-K3.1-Pro",
+    "MiniMaxAI/MiniMax-H3",
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.8-Flash-Next",
+    "black-forest-labs/flux-3-image-klein",
+    "zai-org/GLM-5.3",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "black-forest-labs/FLUX.1-schnell",
+    "zai-org/GLM-5.3-Flash"
+  ]
+}

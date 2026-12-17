@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas · 36 Python repair tasks</title>
+<style>
+html{color-scheme:light dark;--background:light-dark(#fff,#151618);--foreground:light-dark(#192221,#eef3f6);--ring:#519e99;--font-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--chart-1:light-dark(#1965ae,#64b5f6);--chart-2:light-dark(#137b6f,#41c8b1);--chart-4:light-dark(#9a54c7,#cb94fc);background:var(--background)}main{max-width:885px;margin:32px auto;padding:0 12px}.intro{font-size:14px;max-width:74ch;margin:5px 0 23px}h1{font-size:24px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground);font:13px/1.42 var(--font-sans);font-variant-numeric:tabular-nums}
+main{--quiet:color-mix(in srgb,var(--foreground) 70%,transparent);--line:color-mix(in srgb,var(--foreground) 18%,transparent);--p:var(--chart-2);--e:var(--chart-4);--n:color-mix(in srgb,var(--foreground) 29%,transparent);--soft:color-mix(in srgb,var(--foreground) 6%,transparent)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;text-align:left;border:0;padding:0}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+button:hover{background:var(--soft)}
+nav,.tabs,.legend,.legend span,.filter{display:flex;align-items:center}
+nav{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tabs{gap:4px;padding:3px;border:1px solid var(--line);border-radius:8px}
+.tabs button,select{line-height:1.55;border-radius:5px;padding:4px 11px;font-weight:500;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--foreground) 11%,transparent);font-weight:620}
+select{border:1px solid var(--line);max-width:100%;padding-right:7px;min-height:32px}
+option{background:var(--background);color:var(--foreground)}
+.legend{margin:17px 0 11px;gap:6px 21px;flex-wrap:wrap;font-size:12px}
+.legend span{gap:6px}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.p{background:var(--p)}.e{background:var(--e)}.n{background:var(--n)}
+.plot{display:grid;grid-template-columns:145px 1fr 195px;align-items:center;gap:13px;min-height:36px}
+.plot .val{display:grid;grid-template-columns:0.69fr 1.24fr 1.05fr .92fr;gap:4px;text-align:right;font-size:13px;font-weight:500}
+.plot .val b{font-weight:650}
+.plot .name{display:flex;align-items:center;gap:7px;font-size:13px}
+.plot .name small{font-size:12px;color:var(--quiet)}
+.plot .rail{height:20px;display:flex;gap:1px;border-radius:4px;overflow:hidden}
+.rail span{min-width:0}
+.hdr{min-height:24px;color:var(--quiet)}
+.hdr .val,.hdr .name{font-size:11px;font-weight:450}
+.jump{display:flex;width:100%;align-items:center;justify-content:space-between;gap:3px;padding:4px 6px 4px 0;border-radius:4px}
+.jump b{font-weight:450;color:var(--quiet)}
+.callout{font-size:13px;border-top:1px solid var(--line);margin-top:13px;padding:12px 0 1px;line-height:1.5}
+small,.hint{color:var(--quiet);font-size:12px}
+.hint{margin:6px 0 0}.callout b,.name strong{font-weight:610}
+.mat{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(80px,.49fr));width:100%;align-items:center;column-gap:5px}
+.task{border-radius:5px;min-height:43px;padding:4px 0}
+.task[aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 var(--chart-1)}
+.task .nm{padding-left:9px;font-size:12.5px;line-height:1.3}
+.task .nm small{display:block;font-size:10.7px;margin-bottom:1px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;text-align:center;align-items:center}
+.mark{height:26px;line-height:26px;border-radius:4px;font-size:13px;font-weight:680;white-space:nowrap}
+.mark.p{background:color-mix(in srgb,var(--p) 26%,transparent)}
+.mark.e{background:color-mix(in srgb,var(--e) 26%,transparent)}
+.mark.n{background:color-mix(in srgb,var(--foreground) 9%,transparent);color:var(--quiet)}
+.cap{font-size:12px;text-align:center;font-weight:560}
+.cap .pair{margin:2px 0;font-size:10.4px;color:var(--quiet);font-weight:400}
+.cap>small{text-align:left;padding-left:9px;font-size:11px}
+.foot{font-size:12px;color:var(--quiet);margin-top:7px}
+.detail{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;line-height:1.48}
+.detail b{font-weight:620}.detail p{margin:5px 0}
+@media(max-width:610px){
+ .plot{grid-template-columns:minmax(0,1fr) 171px;gap:3px 7px;min-height:39px;margin:6px 0 8px}
+ .plot .val,.plot .name{font-size:12px}.hdr .val,.hdr .name{font-size:10.7px}.hdr>span:nth-child(2){display:none}
+ .plot .rail{grid-row:2;grid-column:1/-1;height:14px}.hdr{min-height:15px;margin-bottom:2px}
+ .name small{font-size:11px}.jump{padding:0 6px 0 0}.legend{gap:5px 13px;font-size:11px;margin:12px 0}
+ .mat{grid-template-columns:minmax(0,1fr) repeat(3,clamp(54px,17vw,80px));column-gap:4px}
+ .cap{font-size:11px}.cap .pair{font-size:10px}.task .nm{font-size:11.5px;overflow-wrap:anywhere;padding-left:7px}
+ .task .nm small{font-size:10px}.task{min-height:49px}.pair{gap:2px}.mark{font-size:12px}
+ .tabs{gap:1px}.tabs button,select{font-size:12px;padding:4px 7px}.callout,.detail{font-size:12px}
+}
+@media(max-width:355px){.tabs button,select{font-size:11px;padding:4px 5px}.legend{gap:4px 9px}.plot{grid-template-columns:1fr 153px}.plot .name small{display:none}.cap>small{font-size:10px}.mat{grid-template-columns:minmax(0,1fr) repeat(3,52px)}}
+.about{border-top:1px solid var(--line);margin:24px 0 42px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}.about h2{font-size:17px;margin:20px 0 0}.about p{margin:8px 0 12px}.about .hint{margin-top:20px}</style></head>
+<body><main><h1>Atlas · 36 Python repair tasks</h1><p class="intro">Each round tested two versions of a queue, catalog and telemetry task. Three models each ran once through Pi and once through OpenCode. The 216 grades are frozen. The later diagnostics are excluded.</p><nav aria-label="Explore the frozen benchmark"><div class="tabs"><button data-mode="rounds">Rounds</button><button data-mode="models">Models</button><button data-mode="tasks">Tasks</button></div><div class="filter"><select id="family" aria-label="Task family"><option value="All">All families</option><option>Queue</option><option>Catalog</option><option>Telemetry</option></select><select id="round" aria-label="Round"></select></div></nav>
+<div class="legend"><span><i class="p"></i>Passed</span><span><i class="e"></i>Edited and failed</span><span><i class="n"></i>No edit</span></div>
+<div id="out" aria-live="polite"></div><section class="about"><h2>What did the agents have to do?</h2>
+<p>Each run started from an unfinished Python project. The agent could read files, edit the source, run public examples and submit. A separate grader ran hidden tests on the final files. A pass required every check to succeed.</p>
+<p><b>Queue</b> started with message expiry. Later versions combined fair scheduling, retries, delivery receipts, credit allocation and a shared dispatch budget.</p>
+<p><b>Catalog</b> started by deciding whether a table update landed after a perceived failure. Later versions combined evidence from multiple reads, resolved dependencies and scheduled repairs without spending the same credit twice.</p>
+<p><b>Telemetry</b> started with removing sensitive data from a log record without changing its original contents. Later versions routed redacted events, packed them into byte-limited messages and reconciled late or conflicting delivery receipts.</p>
+<h2>How were the tasks selected?</h2>
+<p>Seven original repairs produced 49 environments with nine distinct starting states. We ranked those states using 294 baseline grades and selected the three with the lowest observed pass rates. The baseline repeats stay separate from the 216 grades shown here.</p>
+<p>Every round created two variants in each family. Both added a stage and kept earlier tests. The variant with fewer passes supplied the next starter. Ties used the lower share of tests passed, then task ID. All 36 grades had to be available before selection. Solvers inherited the unfinished project, including all earlier requirements.</p>
+<h2>What can the results tell us?</h2>
+<p>All 36 variants passed blind review and five execution controls each. Independent replay reproduced all 216 grades. Each trial used one of three models, Inkling-2-Mini, Qwen4-35B-A3B or GLM-5.3-Flash, in Pi 1.10.0 or OpenCode 1.19.6. Each session allowed 15 minutes, 60 actions and 48 model requests with up to 32,768 generated tokens per response.</p>
+<p>Between the first and last three rounds, passes fell from 95 to 54 out of 108. Failures with no accepted edit rose from 7 to 40. Failures after an edit rose from 6 to 14. Of the 20 edited failures, eight passed all earlier checks and failed only the newest stage.</p>
+<p>The three models split on 29 of 72 task and client combinations. On 17 of those, one model passed and another edited the project but failed. On the other 12, every failure involved no accepted edit. One attempt per combination limits conclusions about consistency. Each family also shares code across rounds.</p>
+<p><b>Four tasks showed the same split by model in both clients.</b> All four involved the catalog. In rounds 1 and 4, Inkling and Qwen passed while GLM failed. In round 5, both Inkling submissions carried spent credits into the next window. Qwen and GLM passed. In round 6, only Inkling passed the task requiring two workers to agree. On the other 18 mixed tasks, at least one model’s outcome differed between clients.</p>
+<p>Separate fresh runs on the 47 unchanged submissions found 19 passes under the original settings. Each of the two tasks with no original pass had a successful solver in follow-up testing. The 141 diagnostic runs do not affect these scores. An audit found gaps in the hidden tests. Extra tests caught all 42 deliberately chosen faults, including 33 that passed the frozen tests. All 54 original passes on the 19 affected variants passed the extra checks too.</p>
+<p class="hint">Frozen Atlas release · 009b245fdcd8d3034a78674da310891eca7b24ae<br>Trial data are embedded. This report works offline.</p></section></main>
+<script>
+const data=[{"r":1,"f":"Queue","n":"Resolve resends before dispatch","t":"Keep the latest send for each queue and message key. Remove expired and future messages, then sort the ready ones by expiry time.","a":"A","w":1,"y":["pass","pass","pass","pass","pass","pass"],"p":[18,18,18,18,18,18],"c":18},{"r":1,"f":"Queue","n":"Quarantine conflicting sends","t":"If copies of the same key have different send times, quarantine the conflict instead of choosing the newest copy.","a":"B","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[18,18,18,18,18,18],"c":18},{"r":1,"f":"Catalog","n":"Retry failed catalog refreshes","t":"After a failed commit, retry catalog reads until one succeeds. Check only snapshot IDs the attempt tried to add. If no read succeeds, the outcome stays unknown.","a":"A","w":1,"y":["pass","pass","pass","pass","original","rejected"],"p":[20,20,20,20,2,1],"c":20},{"r":1,"f":"Catalog","n":"Confirm consecutive catalog reads","t":"Require two consecutive successful catalog reads with the same conclusion. A failed read breaks the sequence.","a":"B","w":0,"y":["pass","pass","pass","pass","pass","original"],"p":[20,20,20,20,20,2],"c":20},{"r":1,"f":"Telemetry","n":"Redelivery reconciliation","t":"Redact each log record before resolving duplicates. Keep the first valid copy of each event ID, even if later copies have different content.","a":"A","w":1,"y":["pass","pass","pass","pass","pass","pass"],"p":[16,16,16,16,16,16],"c":16},{"r":1,"f":"Telemetry","n":"Conflicting redelivery quarantine","t":"Compare copies after redaction. Merge identical copies, but reject all valid copies of an event if their redacted content disagrees.","a":"B","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[17,17,17,17,17,17],"c":17},{"r":2,"f":"Queue","n":"Fair dispatch rounds","t":"Consider one ready message per queue per round, respecting both the queue’s limit and the total number of open slots.","a":"AA","w":1,"y":["pass","newest_only","pass","limit","original","rejected"],"p":[25,23,25,1,6,1],"c":25},{"r":2,"f":"Queue","n":"Atomic queue dispatch","t":"Send a queue’s entire ready batch or skip it. With two free slots and messages A1, A2, B1, this sends A1 and A2 together.","a":"AB","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[26,26,26,26,26,26],"c":26},{"r":2,"f":"Catalog","n":"Merge commit evidence by ticket","t":"Combine the evidence from every attempt at the same commit, including the number of reads. A single confirmed success closes the ticket.","a":"AA","w":1,"y":["pass","pass","pass","pass","pass","pass"],"p":[28,28,28,28,28,28],"c":28},{"r":2,"f":"Catalog","n":"Escalate conflicting commit evidence","t":"Require review when one attempt landed but another was missing, even if an earlier read would have closed the ticket.","a":"AB","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[28,28,28,28,28,28],"c":28},{"r":2,"f":"Telemetry","n":"Ordered routing failover","t":"Read the redacted routing attributes. Use the first known destination in the event’s list of aliases, then validate its priority.","a":"AA","w":1,"y":["pass","newest_only","pass","pass","pass","pass"],"p":[23,22,23,23,23,23],"c":23},{"r":2,"f":"Telemetry","n":"Single-destination routing","t":"Block an event when its aliases point to multiple distinct destinations. Different aliases for the same destination can still work.","a":"AB","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[23,23,23,23,23,23],"c":23},{"r":3,"f":"Queue","n":"Reconcile receipt corrections","t":"Allow later receipts to correct earlier ones. For a sent message, retry, acknowledge, retry means retry.","a":"AAA","w":0,"y":["pass","pass","pass","pass","pass","inherited"],"p":[32,32,32,32,32,31],"c":32},{"r":3,"f":"Queue","n":"Lock final receipts","t":"Stop updating a message at its first acknowledgment or drop. For retry, acknowledge, retry, report an acknowledgment and one ignored receipt.","a":"AAB","w":1,"y":["pass","pass","limit","pass","pass","pass"],"p":[32,32,1,32,32,32],"c":32},{"r":3,"f":"Catalog","n":"Price outstanding catalog repairs","t":"Estimate repair costs, but hold a ticket if its direct prerequisites have not closed. A closed prerequisite satisfies the check.","a":"AAA","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[37,37,37,37,37,37],"c":37},{"r":3,"f":"Catalog","n":"Validate snapshot dependency chains","t":"Follow the full chain of prerequisites. A closed ticket can still block another repair if a deeper dependency is missing.","a":"AAB","w":1,"y":["pass","pass","pass","limit","pass","pass"],"p":[37,37,37,1,37,37],"c":37},{"r":3,"f":"Telemetry","n":"Per-destination byte budgets","t":"Charge the UTF-8 bytes of the redacted body plus a newline. If a large event waits, a smaller one can use the space.","a":"AAA","w":1,"y":["pass","pass","limit","pass","pass","pass"],"p":[29,29,1,29,29,29],"c":29},{"r":3,"f":"Telemetry","n":"Priority reservations","t":"If an event waits for space, defer lower-priority events headed to that destination. Events at the same priority can still fit.","a":"AAB","w":0,"y":["pass","pass","pass","limit","pass","pass"],"p":[29,29,29,1,29,29],"c":29},{"r":4,"f":"Queue","n":"Retry and dead-letter replay","t":"Track each delivery attempt over successive time steps. A retry can go out on the next step unless the message expired or reached its attempt limit.","a":"AABA","w":0,"y":["limit","pass","short","limit","newest_only","newest_only"],"p":[1,40,1,1,32,32],"c":40},{"r":4,"f":"Queue","n":"Retry cooldown","t":"Make retries skip one full dispatch step, even if the clock has not advanced. Messages can still expire during that step.","a":"AABB","w":1,"y":["limit","limit","short","limit","limit","pass"],"p":[1,1,1,1,1,40],"c":40},{"r":4,"f":"Catalog","n":"Backfill spare recovery capacity","t":"Prioritize tickets for review, then retries. On the first pass, send at most one ticket per processing lane. On the second pass, spend leftover credits on any eligible tickets.","a":"AABA","w":1,"y":["pass","pass","limit","pass","original","inherited"],"p":[46,46,1,46,2,11],"c":46},{"r":4,"f":"Catalog","n":"Limit each repair lane to one dispatch","t":"Allow only one ticket per processing lane for the entire dispatch, even if another ticket would fit the remaining budget.","a":"AABB","w":0,"y":["pass","pass","pass","pass","newest_only","original"],"p":[46,46,46,46,44,2],"c":46},{"r":4,"f":"Telemetry","n":"Destination packet assembly","t":"Put each event into the earliest packet for its destination that still has room. Count the newline when checking the size.","a":"AAAA","w":1,"y":["pass","pass","pass","pass","pass","pass"],"p":[36,36,36,36,36,36],"c":36},{"r":4,"f":"Telemetry","n":"Priority-isolated packets","t":"Keep different priorities in separate packets even when the events share a destination and there is room for both.","a":"AAAB","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[36,36,36,36,36,36],"c":36},{"r":5,"f":"Queue","n":"Proportional dispatch credits","t":"Bill initial sends and retries at separate rates. Split a fixed credit pool in proportion to charges and distribute remaining cents by fractional remainder.","a":"AABBA","w":0,"y":["limit","limit","short","pass","pass","limit"],"p":[1,1,1,48,48,1],"c":48},{"r":5,"f":"Queue","n":"Delivery-qualified retry rebates","t":"Only give credit for retries of messages that ultimately received an acknowledgment. Exclude first sends and failed deliveries.","a":"AABBB","w":1,"y":["limit","limit","short","limit","invalid","limit"],"p":[1,1,1,1,0,1],"c":48},{"r":5,"f":"Catalog","n":"Plan multiple recovery windows","t":"Use each window’s grant and all unspent credit from the previous window. Remove dispatched tickets so no ticket can be sent twice.","a":"AABAA","w":0,"y":["limit","pass","pass","pass","pass","pass"],"p":[1,54,54,54,54,54],"c":54},{"r":5,"f":"Catalog","n":"Expire excess carry between repair windows","t":"Carry only unspent credits, capped at the next grant. If a window spends both of its two credits and the next grant is three, the new budget is three.","a":"AABAB","w":1,"y":["newest_only","newest_only","pass","pass","pass","pass"],"p":[50,50,56,56,56,56],"c":56},{"r":5,"f":"Telemetry","n":"Delivery receipt reconciliation","t":"Use the highest valid receipt version for each packet. If two receipts share that version, the last one decides. Retry packets that lack an acknowledgment.","a":"AAAAA","w":0,"y":["pass","pass","pass","pass","pass","pass"],"p":[43,43,43,43,43,43],"c":43},{"r":5,"f":"Telemetry","n":"Disputed delivery receipts","t":"Quarantine a packet if two receipts at the highest valid version disagree, even if a lower version was unambiguous.","a":"AAAAB","w":1,"y":["pass","pass","pass","limit","inherited","newest_only"],"p":[43,43,43,1,36,42],"c":43},{"r":6,"f":"Queue","n":"Optimize the dispatch budget","t":"Choose one plan per batch under a shared spending limit. Maximize acknowledgments, then minimize lost messages and cost. A plan may be reused.","a":"AABBBA","w":1,"y":["limit","limit","short","limit","limit","limit"],"p":[1,1,1,1,1,1],"c":59},{"r":6,"f":"Queue","n":"Reserve dedicated workers","t":"Each plan represents one worker and can be assigned only once. Find the best combination within budget or report that none fits.","a":"AABBBB","w":0,"y":["limit","limit","inherited","limit","pass","limit"],"p":[1,1,34,1,59,1],"c":59},{"r":6,"f":"Catalog","n":"Settle repair receipts and refunds","t":"Use the first valid worker vote to settle a dispatched repair. Track spent, reserved, expired and refunded credits separately.","a":"AABABA","w":0,"y":["pass","pass","short","pass","pass","pass"],"p":[65,65,1,65,65,65],"c":65},{"r":6,"f":"Catalog","n":"Require independent catalog receipts","t":"Require two distinct workers to agree before closing or cancelling a repair. Until then, keep the ticket open and reserve its cost.","a":"AABABB","w":1,"y":["pass","pass","short","limit","inherited","inherited"],"p":[66,66,1,1,65,60],"c":66},{"r":6,"f":"Telemetry","n":"Rolling admission windows","t":"Carry retries into the next window ahead of waiting events. A fresh copy of a pending event can update its redacted body in place.","a":"AAAABA","w":1,"y":["limit","pass","limit","limit","limit","limit"],"p":[1,51,1,1,1,1],"c":51},{"r":6,"f":"Telemetry","n":"Frozen retry envelopes","t":"Keep a pending event’s earlier redacted body. Suppress incoming copies that conflict with it, even if they would fit the next window.","a":"AAAABB","w":0,"y":["limit","pass","pass","pass","limit","pass"],"p":[1,51,51,51,1,51],"c":51}];
+const names=['Inkling','Qwen','GLM'], agents=['Pi','OpenCode'], titles=['Inkling-2-Mini','Qwen4-35B-A3B','GLM-5.3-Flash'];
+const explanations={
+  pass:'Passed every test',limit:'No edit, final response at token limit',short:'No edit, below token limit',rejected:'All attempted edits rejected',
+  newest_only:'Failed only the new stage',inherited:'Failed an earlier stage',original:'Failed the original repair',invalid:'Invalid submission after editing'};
+const tone=x=>x==='pass'?'p':['limit','short','rejected'].includes(x)?'n':'e';
+const byId=id=>document.getElementById(id);
+const view=byId('out'), family=byId('family'), round=byId('round'), modes=Array.from(document.querySelectorAll('[data-mode]'));
+let mode='rounds', focus=-1;
+const seq=Array.from({length:6},(_,i)=>i);
+round.innerHTML=seq.map(i=>'<option value="'+(i+1)+'">Round '+(i+1)+'</option>').join('');
+round.value='5'; family.value='All';
+function count(xs){return ['p','e','n'].map(c=>xs.filter(x=>tone(x)===c).length)}
+function bar(label,xs,i){
+ const n=count(xs),pct=Math.round(n[0]/xs.length*100);
+ const t=n.map((x,k)=>x?'<span class="'+['p','e','n'][k]+'" style="flex:'+x+'"></span>':'').join('');
+ const a=n[0]+' passed, '+n[1]+' edited and failed, '+n[2]+' made no edit';
+ const tag=mode==='rounds'?'<button type="button" class="jump" data-go="'+(i+1)+'" aria-label="View all six tasks in '+label+'">'+label+'<b aria-hidden="true">›</b></button>':label;
+ return '<div class="plot"><div class="name">'+tag+'</div><div class="rail" role="img" aria-label="'+a+'" title="'+a+'">'+t+'</div><div class="val">'+n.map(x=>'<span>'+x+'</span>').join('')+'<b>'+pct+'%</b></div></div>'
+}
+function bands(){
+ const rows=data.filter(x=>family.value==='All'||x.f===family.value), isRound=mode==='rounds';
+ const series=seq.map(i=>isRound?rows.filter(x=>x.r===i+1).flatMap(x=>x.y):rows.map(x=>x.y[i]));
+ const labels=seq.map(i=>isRound?'Round '+(i+1):'<strong title="'+titles[i>>1]+'">'+names[i>>1]+'</strong><small>'+agents[i%2]+'</small>');
+ const html='<div class="plot hdr"><span class="name">'+series[0].length+' trials per row</span><span></span><div class="val"><span>Pass</span><span>Edit + fail</span><span>No edit</span><span>Rate</span></div></div>'+labels.map((x,i)=>bar(x,series[i],i)).join('');
+ const pool=rows.flatMap(x=>x.y), [p,e,n]=count(pool);
+ const diff=rows.filter(x=>x.y.includes('pass')&&!x.y.every(y=>y==='pass')).length;
+ const disagree=rows.reduce((s,x)=>s+names.filter((m,j)=>(x.y[2*j]==='pass')!==(x.y[2*j+1]==='pass')).length,0);
+ const sameSplit=rows.filter(x=>x.y.includes('pass')&&!x.y.every(y=>y==='pass')&&names.every((m,j)=>(x.y[2*j]==='pass')===(x.y[2*j+1]==='pass'))).length;
+ const hint=isRound?'Choose a round to inspect all six tasks.':('Both clients produced the same set of passing models on '+sameSplit+' of '+diff+' tasks with mixed outcomes.');
+ const compare=isRound?'<b>'+diff+' of '+rows.length+' tasks</b> had both passes and failures.':'Pi and OpenCode gave different outcomes on <b>'+disagree+' of '+(rows.length*3)+'</b> matched task and model pairs.';
+ view.innerHTML=html+'<div class="callout">'+compare+' '+p+' of '+pool.length+' trials passed. '+n+' of '+(n+e)+' failures had no accepted edit.</div><div class="hint">'+hint+'</div>';
+ view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{round.value=b.dataset.go;focus=-1;mode='tasks';draw();round.focus()})
+}
+function matrix(){
+ const six=data.filter(x=>x.r===+round.value);
+ if(focus<0)focus=round.value==='5'?3:Math.max(0,six.findIndex(x=>x.y.some(y=>y!=='pass')));
+ const cap='<div class="mat cap"><small>Six variants</small>'+names.map((n,j)=>'<div title="'+titles[j]+'">'+n+'<div class="pair"><span>Pi</span><span title="OpenCode">OC</span></div></div>').join('')+'</div>';
+ const html=six.map((x,k)=>{
+ let out='<button class="mat task" data-i="'+k+'" aria-pressed="'+(k===focus)+'"><span class="nm"><small>'+x.f+' · '+x.a.slice(-1)+'</small>'+x.n+'</span>';
+ for(let j=0;j<3;j++){
+ out+='<span class="pair">';
+ for(let q=0;q<2;q++){
+ const i=j*2+q,c=tone(x.y[i]),label=titles[j]+' · '+agents[q]+' · '+explanations[x.y[i]]+(x.y[i]==='invalid'?'':' · '+x.p[i]+' of '+x.c+' checks passed');
+ out+='<span class="mark '+c+'" title="'+label+'" aria-label="'+label+'">'+({p:'✓',e:'×',n:'–'})[c]+'</span>'
+ }out+='</span>'
+ }return out+'</button>'
+ }).join('');
+ view.innerHTML=cap+html+'<div class="foot">OC = OpenCode. A extends the workflow. B adds a stricter condition. Select a task for details.</div><div id="detail" class="detail"></div>';
+ view.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{focus=+b.dataset.i;show()});
+ function show(){
+ const x=six[focus], [p,e,n]=count(x.y);
+ view.querySelectorAll('[data-i]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.i===focus)));
+ const info=x.f==='Catalog'&&x.a==='AABAB'?'Both Inkling runs reused spent credits and allowed five. Each passed 50 of 56 checks and failed the same six new checks.':x.f==='Queue'&&x.a==='AABBBA'?'All six runs left the project unchanged. A later diagnostic solved this variant.':x.f==='Queue'&&x.a==='AABBB'?'Five runs left the project unchanged. One produced an invalid submission. A later diagnostic solved this variant.':x.f==='Catalog'&&x.a==='AABABB'?'Only Inkling passed with both clients. Neither Qwen run edited a file. Both GLM runs missed an earlier requirement.':x.f==='Queue'&&x.a==='AA'?'With two slots for messages A1, A2 and B1, fair dispatch takes A1 and B1. The other branch sends A1 and A2 together.':x.f==='Catalog'&&x.a==='A'?'Both GLM runs failed. One made no accepted edit, and the other reached its action limit.':'';
+ byId('detail').innerHTML='<b>'+p+'/6 passed</b> · '+x.c+' checks · '+(x.w?(x.r===6?'Retained at the end':'Selected for round '+(x.r+1)):'Other sibling')+'<p>'+x.t+' '+info+'</p><div class="hint">'+e+' edited and failed. '+n+' made no accepted edit. Each run included the base repair and any earlier stages.</div>'
+ }show()
+}
+function draw(){
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+ family.hidden=mode==='tasks';round.hidden=mode!=='tasks';
+ if(mode==='tasks')matrix();else bands();
+}
+modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw()});
+family.onchange=draw;round.onchange=()=>{focus=-1;draw()};draw();
+</script></body></html>

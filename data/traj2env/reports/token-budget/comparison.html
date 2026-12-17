@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often did agents solve each version?</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --ink:var(--foreground,CanvasText); --dim:color-mix(in srgb,var(--ink) 70%,transparent);
+ --line:var(--border,color-mix(in srgb,var(--ink) 19%,transparent));
+ --a:var(--chart-2,#4985ca); --b:var(--chart-4,#bd7f2b);
+ --soft:color-mix(in srgb,var(--ink) 6%,transparent);
+ --track:color-mix(in srgb,var(--ink) 8%,transparent)
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.35 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{width:100%;margin:auto;max-width:780px}
+nav,.legend,.dot{display:flex;align-items:center}
+nav{flex-wrap:wrap;gap:4px;padding-block:2px 12px}
+button{color:inherit;background:transparent;border:1px solid transparent;cursor:pointer;font:inherit;font-size:13px;border-radius:var(--radius,7px);padding:5px 10px}
+button:hover{background:var(--soft)}
+button:focus-visible{outline:2px solid var(--ring,var(--ink));outline-offset:1px}
+button[aria-pressed=true]{border-color:var(--line);background:var(--soft);font-weight:600}
+.legend{gap:16px;flex-wrap:wrap;font-size:12px;padding-bottom:13px}
+.dot{gap:6px;white-space:nowrap}
+.dot:before{content:"";width:12px;height:9px;display:inline-block;background:var(--color);border-radius:2px}
+.low{--color:var(--a)}.high{--color:var(--b)}
+#size{margin-left:auto;color:var(--dim);font-size:12px}
+.row{display:grid;grid-template-columns:145px minmax(0,1fr) 58px 56px 86px;column-gap:10px;align-items:center;text-align:right}
+.row>div:first-child,.row>div:nth-child(2){text-align:left}
+.head{font-size:11px;color:var(--dim);line-height:1.2;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.item{height:62px;border-bottom:1px solid var(--line)}
+.name{font-size:13px;font-weight:520}
+.name span{display:block;color:var(--dim);font-size:11px;font-weight:400}
+.group{display:grid;grid-template-rows:20px 20px;gap:2px;align-items:center}
+.track{background:var(--track);height:12px;position:relative;border-radius:3px}
+.bar{background:var(--color);width:var(--w);height:12px;border-radius:3px}
+.marker{position:absolute;height:16px;top:-2px;border-left:1.5px dashed var(--ink);opacity:.65}
+.count{font-size:12px;color:var(--dim)}
+.rate{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+.gap{font-size:12px}
+.note{font-size:12px;color:var(--dim);line-height:1.5;margin:10px 0 0;min-height:36px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-bottom:12px;flex-wrap:wrap}
+.top nav{padding-bottom:0}
+select{font:inherit;font-size:12px;padding:5px 7px;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:var(--radius,7px);cursor:pointer}
+select option{background:var(--background,Canvas);color:var(--ink)}
+.split{display:flex;align-items:center;overflow:hidden}
+.split .bar{border-radius:0}
+.striped{background:repeating-linear-gradient(120deg,transparent 0 2px,var(--color) 2px 4px);opacity:.85}
+#frame .head{height:30px}
+.head .count{font-size:inherit}
+#frame{min-width:0}
+@media(max-width:550px){
+ button{font-size:12px;padding:4px 5px}
+ select{font-size:11px;padding:4px 2px}
+ .top{padding-bottom:9px}
+ nav{gap:2px;padding-bottom:9px}
+ .legend{gap:10px;padding-bottom:9px;font-size:11px}
+ #size{font-size:11px}
+ .row{grid-template-columns:minmax(83px,1.3fr) minmax(44px,1fr) 39px 43px 48px;column-gap:5px}
+ .head{font-size:10px}
+ .item{height:61px}
+ .name,.rate{font-size:12px}.count,.gap{font-size:11px}
+ .note{font-size:11px;min-height:50px}
+ .name span{font-size:10px}
+}
+@media(max-width:337px){
+ .row{grid-template-columns:minmax(72px,1fr) minmax(34px,.9fr) 41px 48px}
+ .count{display:none}
+}
+</style></head>
+<body><main>
+<div class="top"><nav aria-label="Task family"></nav>
+<select id="measure" aria-label="Chart measure"><option value="rate">Pass rate</option><option value="errors">Failures</option></select></div>
+<div class="legend"><span class="dot low">32,768 tokens</span><span class="dot high">65,536 tokens</span><span id="size"></span></div>
+<div id="frame" aria-live="polite"></div>
+<p class="note">Each bar shows the share of trials that passed. The dashed marks show the original pass rate at each token limit. Gaps are in percentage points.</p>
+</main>
+<script>
+const data={"All tasks":{"n":54,"passes":[[44,50],[37,48],[44,46],[40,44],[34,43]],"noEdits":[[5,2],[13,1],[7,3],[10,2],[8,5]]},"Queue":{"n":18,"passes":[[14,17],[13,17],[14,17],[11,17],[13,13]],"noEdits":[[1,1],[4,0],[3,0],[5,0],[2,1]]},"Catalog":{"n":18,"passes":[[16,18],[16,17],[15,15],[16,15],[13,15]],"noEdits":[[1,0],[0,0],[1,0],[0,0],[1,1]]},"Telemetry":{"n":18,"passes":[[14,15],[8,14],[15,14],[13,12],[8,15]],"noEdits":[[3,1],[9,1],[3,3],[5,2],[5,3]]}};
+const names=['Original','Dependent steps','Stricter constraints','Web sources and packages','All three'];
+const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a};
+const nav=document.querySelector("nav"), panel=document.getElementById("frame");
+const measure=document.getElementById('measure'),note=document.querySelector('.note'),message=note.textContent;
+let current='All tasks';
+const signed=x=>(x===0?'0.0':(x>0?'+':'−')+Math.abs(x).toFixed(1));
+function show(key){
+  current=key;
+  nav.querySelectorAll('button').forEach(b=>b.setAttribute("aria-pressed",b.textContent===key?'true':'false'));
+  const {n,passes,noEdits}=data[key],failure=measure.value==='errors';
+  const limit=Math.max(1,...passes.flat().map(p=>n-p));
+  document.getElementById("size").textContent=n+' trials per bar';
+  note.textContent=failure?'Solid bars count failures before any edit. Stripes count failures after an edit. The scale runs from 0 to '+limit+' failures.':message;
+  const header=el('div','row head');
+  const headers=failure?['Version','Failures','Total','No edits','Edited']:['Version','Pass rate','Passed','Rate','Gap vs. original'];
+  headers.forEach((t,i)=>header.append(el('div',i===2?'count':'',t)));
+  panel.replaceChildren(header);
+  passes.forEach((v,i)=>{
+    const row=el('div','row item');
+    const label=el('div','name',names[i]);
+    const cols=['strips','count','rate','gap'].map(c=>el('div','group '+c));
+    row.append(label,...cols);
+    const desc=[];
+    v.forEach((p,j)=>{
+      const gap=(p-passes[0][j])*100/n;
+      const rate=(p*100/n).toFixed(1)+'%';
+      const track=el('div','track '+(j?'high':'low'));
+      if(failure){
+        const missed=n-p,unwritten=noEdits[i][j],edited=missed-unwritten;
+        const b=el('div','bar'),c=el('div','bar striped');
+        track.classList.add('split');
+        b.style.setProperty('--w',unwritten*100/limit+'%');
+        c.style.setProperty('--w',edited*100/limit+'%');
+        track.append(b,c);
+        desc.push((j?'65,536':'32,768')+' tokens, '+missed+' failures, '+unwritten+' without edits and '+edited+' after edits');
+        track.title=desc[j];
+        cols[0].append(track);cols[1].append(el('div','',missed));cols[2].append(el('div','',unwritten));cols[3].append(el('div','',edited));
+        return;
+      }
+      const bar=el('div','bar');bar.style.setProperty('--w',p*100/n+'%');track.append(bar);
+      if(i){
+        const marker=el('div','marker');marker.style.left='min(calc(100% - 1px), '+passes[0][j]*100/n+'%)';track.append(marker);
+      }
+      desc.push((j?'65,536':'32,768')+' tokens, '+p+' of '+n+' passed, '+rate+(i?', gap '+signed(gap)+' points':''));
+      track.title=desc[j];
+      cols[0].append(track);cols[1].append(el('div','',p+'/'+n));cols[2].append(el('div','',rate));
+      cols[3].append(el('div','',i?signed(gap):'ref.'));
+    });
+    row.setAttribute('role','img');row.setAttribute('aria-label',names[i]+'. '+desc.join('. '));
+    panel.append(row);
+  });
+}
+Object.keys(data).forEach(key=>{const b=el('button','',key);b.type="button";b.onclick=()=>show(key);nav.append(b)});
+measure.addEventListener("change",()=>show(current));
+show("All tasks");
+</script></body></html>

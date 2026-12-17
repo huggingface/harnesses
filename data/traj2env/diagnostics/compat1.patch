@@ -1,0 +1,639 @@
+diff --git a/atlas/diagnostic.py b/atlas/diagnostic.py
+new file mode 100644
+--- /dev/null
++++ b/atlas/diagnostic.py
+@@ -0,0 +1,248 @@
++"""Diagnostic-only streaming metadata and one read-only-session continuation.
++No assistant text, thinking text, model output, or tool arguments go into telemetry.
++"""
++
++import json
++from time import monotonic
++from .harness import run_agent
++from .spec import MODEL_IDS
++
++REQUIRED = {
++    "read": ["path"],
++    "write": ["path", "content"],
++    "edit": ["path", "old", "content"],
++    "list": [],
++    "test": [],
++    "submit": [],
++}
++
++
++def flat_tool(tool):
++    """Keep the original single tool, with required keys declared at the root.
++
++    No branch-dependent JSON schema and no translation of any model output.
++    The existing project handler ignores unused fields. The model supplies
++    empty strings for them. Do not supply missing paths or content on its behalf.
++    """
++    fn = tool["function"]
++    schema = fn["parameters"]
++    keys = ["op", "path", "old", "content"]
++    assert fn["name"] == "atlas_project"
++    assert set(schema["properties"]) == set(keys)
++    assert set(schema["properties"]["op"]["enum"]) == set(REQUIRED)
++    assert "oneOf" not in schema
++    schema.update(type="object", required=keys, additionalProperties=False)
++    fn["description"] += (
++        ' Always include four string fields: op, path, old, content. Use "" for any unused field.'
++        " For read, write or edit, provide the file path. For write and edit, provide the new content."
++        ' For edit, include the exact old text. For list, test or submit, use "" for path, old and content.'
++    )
++    return tool
++
++
++class Signal:
++    def __init__(self):
++        self.args = {}
++        self.names = {}
++        self.finish = None
++        self.text = 0
++        self.reason = 0
++        self.malformed = 0
++        self.seen = 0
++        self.done = False
++
++    def add(self, frame):
++        for c in frame.get("choices") or []:
++            self.seen += 1
++            if c.get("finish_reason"):
++                reason = c["finish_reason"]
++                self.finish = (
++                    reason
++                    if reason
++                    in (
++                        "stop",
++                        "length",
++                        "tool_calls",
++                        "function_call",
++                        "content_filter",
++                        "error",
++                        "max_tokens",
++                        "eos",
++                        "end_turn",
++                    )
++                    else "other"
++                )
++            d = c.get("delta") or c.get("message") or {}
++            self.text += len(d.get("content") or "")
++            self.reason += len(d.get("reasoning_content") or d.get("reasoning") or "")
++            for i, t in enumerate(d.get("tool_calls") or []):
++                idx = t.get("index", i)
++                f = t.get("function") or {}
++                self.names[idx] = self.names.get(idx, "") + (f.get("name") or "")
++                self.args[idx] = self.args.get(idx, "") + (f.get("arguments") or "")
++
++    def result(self, usage):
++        parsed = valid = incomplete = 0
++        unknown_tool = missing_op = unknown_op = missing_field = bad_type = 0
++        for n, s in self.args.items():
++            try:
++                obj = json.loads(s)
++            except (ValueError, TypeError, RecursionError):
++                continue
++            if not isinstance(obj, dict):
++                continue
++            parsed += 1
++            op = obj.get("op")
++            if self.names[n] != "atlas_project":
++                unknown_tool += 1
++            elif "op" not in obj:
++                missing_op += 1
++            elif not isinstance(op, str) or op not in REQUIRED:
++                unknown_op += 1
++            elif not all(k in obj for k in REQUIRED[op]):
++                incomplete += 1
++                missing_field += 1
++            elif not all(isinstance(obj[k], str) for k in REQUIRED[op]):
++                incomplete += 1
++                bad_type += 1
++            else:
++                valid += 1
++        u = usage if isinstance(usage, dict) else {}
++        details = u.get("completion_tokens_details")
++        reasoning_tokens = (
++            details.get("reasoning_tokens") if isinstance(details, dict) else None
++        )
++        if type(reasoning_tokens) is not int or reasoning_tokens < 0:
++            reasoning_tokens = None
++        return dict(
++            finish=self.finish,
++            content_chars=self.text,
++            reasoning_chars=self.reason,
++            frames=self.seen,
++            malformed_frames=self.malformed,
++            tool_calls=len(self.args),
++            parseable=parsed,
++            complete=valid,
++            incomplete=incomplete,
++            unknown_tool=unknown_tool,
++            missing_op=missing_op,
++            unknown_op=unknown_op,
++            missing_required_field=missing_field,
++            invalid_field_type=bad_type,
++            prompt=u.get("prompt_tokens"),
++            completion=u.get("completion_tokens"),
++            reasoning_tokens=reasoning_tokens,
++            stream_done=self.done,
++        )
++
++
++class Diagnostic:
++    def __init__(self, model, *, glm_fields=False, continue_empty=False):
++        self.adapt = glm_fields and model == MODEL_IDS["glm"]
++        self.continue_empty = continue_empty
++        self.arm = "glm_fields" if self.adapt else "original_fields"
++        self.events = []
++        self.history = []
++        self.resume = None
++        self.split = None
++        self.dispatch = 0
++        self.operations = []
++        self.trigger = None
++
++    def prepare(self, payload):
++        if self.adapt:
++            flat_tool(payload["tools"][0])
++        if self.resume is not None:
++            incoming = payload["messages"]
++            if self.split is None:
++                self.split = len(incoming)
++            assert len(incoming) >= self.split
++            payload["messages"] = self.resume + incoming[self.split :]
++        if self.continue_empty and self.trigger is None:
++            self.history = payload["messages"]
++
++    def should_resume(self, meta, remaining):
++        if (
++            not self.continue_empty
++            or self.trigger
++            or not self.events
++            or remaining < 1
++            or meta["status"] != "finished_without_submit"
++            or not self.dispatch
++        ):
++            return False
++        last = self.events[-1]
++        if (
++            last["status"] != "200"
++            or last["malformed_frames"]
++            or not last["stream_done"]
++            or last["content_chars"]
++            or last["tool_calls"]
++            or self.dispatch != last["dispatch_before"]
++            or self.dispatch >= 60
++            or len(self.events) >= 48
++        ):
++            return False
++        if any(o not in ("list", "read") for o in self.operations):
++            return False
++        if last["finish"] in ("length", "max_tokens"):
++            return "length"
++        if last["finish"] in ("stop", "end_turn", "eos"):
++            return "read_only_stop"
++        return False
++
++    def begin_resume(self, trigger):
++        self.trigger = trigger
++        # The model receives exactly the task and tool history available before
++        # the empty turn plus a neutral continuation cue. Never pass a private
++        # thought, a hidden test, an oracle, or a fabricated tool result.
++        cue = (
++            "The previous response ended without applying an edit. Continue this same repair from the project state above. "
++            "Use the project tool now to make a focused change. Include the required path and replacement content. "
++            "Use additional calls as needed, then test and submit."
++        )
++        self.resume = self.history + [dict(role="user", content=cue)]
++        return cue
++
++
++def session(proxy, harness, model, prompt, action, out, timeout=900):
++    # The job uses one OpenEnv episode, proxy, deadline, tool budget and verifier.
++    start = monotonic()
++    diag = proxy.diag
++
++    def tracked(a):
++        diag.dispatch += 1
++        diag.operations.append(a["op"])
++        return action(a)
++
++    def cycle(text, folder, seconds):
++        return run_agent(
++            harness, model, text, proxy.url, proxy.key, tracked, folder, timeout=seconds
++        )
++
++    meta = cycle(prompt, out / "native", timeout)
++    with proxy.lock:
++        remaining = timeout - (monotonic() - start)
++        trigger = (
++            diag.should_resume(meta, remaining) if proxy.calls < proxy.limit else False
++        )
++        pre = dict(
++            status=meta["status"],
++            actions=meta["tool_calls"],
++            requests=proxy.calls,
++            elapsed=meta["elapsed_s"],
++        )
++    if trigger and not proxy.errors and not proxy.done.is_set():
++        meta = cycle(diag.begin_resume(trigger), out / "native-continuation", remaining)
++        meta["tool_calls"] += pre["actions"]
++    meta.update(
++        diagnostic=dict(
++            arm=diag.arm,
++            continue_empty=diag.continue_empty,
++            first_exit=pre,
++            trigger=diag.trigger,
++            requests=diag.events,
++        ),
++        elapsed_s=round(monotonic() - start, 3),
++    )
++    return meta
+diff --git a/atlas/matrix.py b/atlas/matrix.py
+--- a/atlas/matrix.py
++++ b/atlas/matrix.py
+@@ -12,7 +12,7 @@
+ 
+ from .episode import ProjectAction, RepairEnv
+ from .execution import Execution
+-from .harness import run_agent
++from .diagnostic import session
+ from .meter import rates, totals
+ from .proxy import ModelProxy
+ from .recover import ending, terminal_case
+@@ -152,16 +152,7 @@
+                 return {"ok": fb.ok, "output": fb.output, "done": fb.done}
+ 
+             with ModelProxy(rid, model, providers[model], token, done) as proxy:
+-                meta = run_agent(
+-                    harness,
+-                    model,
+-                    initial.output,
+-                    proxy.url,
+-                    proxy.key,
+-                    action,
+-                    out / "native",
+-                    timeout=900,
+-                )
++                meta = session(proxy, harness, model, initial.output, action, out)
+             meta.update(
+                 proxy_errors=proxy.errors,
+                 proxy_requests=proxy.calls,
+diff --git a/atlas/proxy.py b/atlas/proxy.py
+--- a/atlas/proxy.py
++++ b/atlas/proxy.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import os
++from .diagnostic import Diagnostic, Signal
+ import hmac
+ import json
+ import math
+@@ -46,6 +48,11 @@
+         self.done = done
+         self.limit = limit
+         self.calls = 0
++        self.diag = Diagnostic(
++            model,
++            glm_fields=os.environ.get("ATLAS_GLM_FIELDS") == "1",
++            continue_empty=os.environ.get("ATLAS_CONTINUE_EMPTY") == "1",
++        )
+         self.errors = []
+         self.times = []
+         self.final_acks = 0
+@@ -190,6 +197,7 @@
+                 "max_tokens": 32768,
+                 "stream": stream,
+             }
++            s.diag.prepare(payload)
+             if stream:
+                 payload["stream_options"] = {"include_usage": True}
+             for m in payload["messages"]:
+@@ -218,6 +226,8 @@
+                     s.errors.append("budget_limit")
+                     return self.fail(400, "Budget reached")
+                 s.calls += 1
++                obs = Signal()
++                dbefore = s.diag.dispatch
+                 usage = None
+                 reported_model = None
+                 status = "transport_error"
+@@ -253,6 +263,7 @@
+                         if not stream:
+                             body = res.read()
+                             data = json.loads(body)
++                            obs.add(data)
+                             usage = data.get("usage")
+                             reported_model = data.get("model")
+                             return self.respond(200, body)
+@@ -266,10 +277,24 @@
+                         for line in res.iter_lines():
+                             if (
+                                 line.startswith("data:")
++                                and line[5:].strip() == "[DONE]"
++                            ):
++                                obs.done = True
++                            if (
++                                line.startswith("data:")
+                                 and line[5:].strip() != "[DONE]"
+                             ):
+                                 try:
+                                     frame = json.loads(line[5:])
++                                    try:
++                                        obs.add(frame)
++                                    except (
++                                        ValueError,
++                                        TypeError,
++                                        AttributeError,
++                                        KeyError,
++                                    ):
++                                        obs.malformed += 1
+                                     if frame.get("usage"):
+                                         usage = frame["usage"]
+                                     if frame.get("model"):
+@@ -277,7 +302,7 @@
+                                     if frame.get("error"):
+                                         s.errors.append("stream_error")
+                                 except ValueError:
+-                                    pass
++                                    obs.malformed += 1
+                             if connected:
+                                 try:
+                                     self.wfile.write((line + "\n").encode())
+@@ -291,5 +316,15 @@
+                         return self.fail(400, "Provider transport error")
+                     return
+                 finally:
++                    # Usage accounting is authoritative even if instrumentation fails.
+                     settle(cid, status, usage, reported_model)
++                    s.diag.events.append(
++                        dict(
++                            cid=cid,
++                            status=status,
++                            dispatch_before=dbefore,
++                            seconds=round(time.monotonic() - started, 3),
++                            **obs.result(usage),
++                        )
++                    )
+                     s.times.append(round(time.monotonic() - started, 2))
+diff --git a/cloud/diag47_compat_test.py b/cloud/diag47_compat_test.py
+new file mode 100644
+--- /dev/null
++++ b/cloud/diag47_compat_test.py
+@@ -0,0 +1,252 @@
++"""Instrument real Pi and OpenCode with a synthetic loopback provider, no HF calls."""
++
++import json
++import tempfile
++from pathlib import Path
++from unittest.mock import patch
++import httpx
++from atlas import proxy
++from atlas.diagnostic import session
++from atlas.spec import CELLS
++import threading
++import uuid
++import os
++import pytest
++from atlas.spec import MODEL_IDS
++from atlas.diagnostic import Diagnostic, Signal
++
++
++def fixture(harness, alias, why, fields, continuation):
++    adapt = fields and alias == "glm"
++    captured = []
++    ops = []
++
++    def action(a):
++        ops.append(a["op"])
++        if a["op"] == "submit":
++            server.done.set()
++        return dict(
++            ok=True,
++            output="x = 0" if a["op"] == "read" else "Saved",
++            done=a["op"] == "submit",
++        )
++
++    model = CELLS[harness + "-" + alias][1]
++
++    def answer(req):
++        p = json.loads(req.content)
++        assert p["stream"] and p["max_tokens"] == 32768
++        idx = len(captured)
++        captured.append(p)
++        frames = []
++
++        def add(d, stop=None):
++            frames.append(
++                dict(
++                    id="mock",
++                    model=model,
++                    object="chat.completion.chunk",
++                    created=1,
++                    choices=[dict(index=0, delta=d, finish_reason=stop)],
++                )
++            )
++
++        add(dict(role="assistant"))
++        finish = "tool_calls"
++        if idx == 1 and why != "normal":
++            finish = why
++            if why == "text":
++                finish = "stop"
++                add(dict(content="Finished"))
++            else:
++                add(dict(content=""))
++        elif idx < 4:
++            if idx == 0:
++                a = dict(op="read", path="demo.py")
++            elif idx == (1 if why == "normal" else 2):
++                a = dict(op="write", path="demo.py", content="x = 1")
++            else:
++                a = dict(op="submit")
++            if adapt:
++                a = {"path": "", "old": "", "content": "", **a}
++            add(
++                dict(
++                    tool_calls=[
++                        dict(
++                            index=0,
++                            id="call_" + str(idx),
++                            type="function",
++                            function=dict(name="atlas_project", arguments=""),
++                        )
++                    ]
++                )
++            )
++            add(
++                dict(tool_calls=[dict(index=0, function=dict(arguments=json.dumps(a)))])
++            )
++        else:
++            finish = "stop"
++            add(dict(content="Finished"))
++        add({}, finish)
++        n = 32768 if finish == "length" else 20
++        frames[-1]["usage"] = dict(
++            prompt_tokens=23, completion_tokens=n, total_tokens=n + 23
++        )
++        b = (
++            "".join("data: " + json.dumps(x) + "\n\n" for x in frames)
++            + "data: [DONE]\n\n"
++        )
++        return httpx.Response(
++            200, headers={"content-type": "text/event-stream"}, content=b.encode()
++        )
++
++    with tempfile.TemporaryDirectory() as d:
++        with proxy.ModelProxy(
++            "fixture", model, {}, "fixture-synthetic-local-value", threading.Event()
++        ) as server:
++            assert (
++                server.diag.adapt == adapt
++                and server.diag.continue_empty == continuation
++            )
++            server.client.close()
++            server.client = httpx.Client(transport=httpx.MockTransport(answer))
++            outcome = session(
++                server,
++                harness,
++                model,
++                "Inspect demo.py, set x to 1 and submit.",
++                action,
++                Path(d),
++                timeout=50,
++            )
++    expected = (continuation and why in ("length", "stop")) or why == "normal"
++    print(
++        "Fixture",
++        harness,
++        alias,
++        why,
++        outcome["status"],
++        ops,
++        len(captured),
++        server.errors,
++        flush=True,
++    )
++    assert ops == (["read", "write", "submit"] if expected else ["read"])
++    assert outcome["status"] == ("submitted" if expected else "finished_without_submit")
++    assert all("oneOf" not in p["tools"][0]["function"]["parameters"] for p in captured)
++    if adapt:
++        assert all(
++            p["tools"][0]["function"]["parameters"]["required"]
++            == ["op", "path", "old", "content"]
++            for p in captured
++        )
++    else:
++        assert all(
++            p["tools"][0]["function"]["parameters"]["required"] == ["op"]
++            for p in captured
++        )
++    assert len(captured) == len(server.diag.events)
++    assert all(
++        e["stream_done"] and e["malformed_frames"] == 0 for e in server.diag.events
++    )
++    if why != "normal" and expected:
++        assert captured[1]["messages"] == captured[2]["messages"][:-1]
++        assert captured[2]["messages"][-1]["role"] == "user"
++        assert (
++            captured[3]["messages"][: len(captured[2]["messages"])]
++            == captured[2]["messages"]
++        )
++        assert server.diag.trigger == (
++            "length" if why == "length" else "read_only_stop"
++        )
++    else:
++        assert server.diag.trigger is None
++
++
++@pytest.mark.parametrize("harness", ["pi", "opencode"])
++@pytest.mark.parametrize("alias", ["inkling", "qwen", "glm"])
++@pytest.mark.parametrize(
++    "why,fields,continuation",
++    [
++        ("length", False, False),
++        ("normal", True, False),
++        ("length", True, False),
++        ("text", True, True),
++        ("length", True, True),
++        ("stop", False, True),
++    ],
++)
++def test_native(harness, alias, why, fields, continuation, monkeypatch):
++    for k, b in (("ATLAS_GLM_FIELDS", fields), ("ATLAS_CONTINUE_EMPTY", continuation)):
++        if b:
++            monkeypatch.setenv(k, "1")
++        else:
++            monkeypatch.delenv(k, raising=False)
++    with (
++        patch.object(
++            proxy, "reserve", side_effect=lambda *a, **k: uuid.uuid4().hex
++        ) as reserved,
++        patch.object(proxy, "settle", return_value=0) as settled,
++    ):
++        fixture(harness, alias, why, fields, continuation)
++    assert reserved.call_count == settled.call_count > 0
++    assert {c.args[0] for c in settled.call_args_list} and len(
++        {c.args[0] for c in settled.call_args_list}
++    ) == settled.call_count
++
++
++@pytest.mark.parametrize(
++    "bad",
++    [
++        dict(content_chars=2),
++        dict(tool_calls=1),
++        dict(malformed_frames=1),
++        dict(status="429"),
++        dict(stream_done=False),
++        dict(finish="error"),
++        dict(finish="tool_calls"),
++        dict(dispatch_before=0),
++    ],
++)
++def test_resume_guard(bad):
++    d = Diagnostic(MODEL_IDS["qwen"], continue_empty=True)
++    d.operations = ["read"]
++    d.dispatch = 1
++    event = dict(
++        content_chars=0,
++        tool_calls=0,
++        malformed_frames=0,
++        status="200",
++        stream_done=True,
++        finish="length",
++        dispatch_before=1,
++        completion=32768,
++    )
++    d.events = [event]
++    meta = {"status": "finished_without_submit"}
++    assert d.should_resume(meta, 45) == "length"
++    assert not d.should_resume(meta, 0)
++    d.events = [event] * 48
++    assert not d.should_resume(meta, 45)
++    d.events = [dict(event, **bad)]
++    assert not d.should_resume(meta, 45)
++    d.events = [event]
++    d.operations = ["write"]
++    assert not d.should_resume(meta, 45)
++    d.operations = ["read"]
++    d.begin_resume("length")
++    assert not d.should_resume(meta, 45)
++
++
++@pytest.mark.parametrize(
++    "usage",
++    [
++        None,
++        {},
++        {"completion_tokens_details": "opaque"},
++        {"completion_tokens_details": {"reasoning_tokens": "opaque"}},
++        {"completion_tokens_details": {"reasoning_tokens": -20}},
++    ],
++)
++def test_invalid_usage(usage):
++    assert Signal().result(usage)["reasoning_tokens"] is None

@@ -1,0 +1,138 @@
+{
+  "task": "uc6-template-atlas-cfde8c1a",
+  "harbor_task_checksum": "a27340cca2b01a0c83713634ab0a86bc83c3c8934119a2abf5e293a71a959207",
+  "source_example_sha256": "3f0cc495e7b4c7538e615c2e0cefc92001f3e233ba350504e9462a6111968636",
+  "atif_sha256": "14e25e183bf3a8330bd1e0e4bfc8f50880eaedf3f46b6e1e4cd80241d0dfba1a",
+  "contract_tests_sha256": "61c801842e2ba5d8e9890c082c9d02ca44c1da2ec172f5068151ddca2e9bc428",
+  "platform": "linux/arm64",
+  "tools": {
+    "repo2rlenv": "0.9.8",
+    "repo2rlenv_commit": "4f88f4f55b3efd103070da0ffbbdaf6e53105f62",
+    "atif_scan": "0.8.24",
+    "atif_scan_commit": "abac3c7f9620de317900b6c67f22f9cd6b8867bd",
+    "harbor": "0.27.0"
+  },
+  "generation": {
+    "scan_gate": "clean",
+    "rebuild_identical": true
+  },
+  "harbor": {
+    "oracle": {
+      "id": "a33ed3ad-cae1-459b-94f8-254a7c3b9e08",
+      "finished_at": "2026-12-15T12:11:05.365592Z",
+      "verifier_environment_mode": "separate",
+      "reward_valid": true,
+      "exception_info": null,
+      "verifier": {
+        "reward": 1.0,
+        "resolved": true,
+        "f2p_total": 19,
+        "f2p_passed": 19,
+        "f2p_rate": 1.0,
+        "p2p_total": 6,
+        "p2p_passed": 6,
+        "p2p_rate": 1.0,
+        "regressions": [],
+        "untracked_failed_count": 0,
+        "untracked_failed": [],
+        "parse_status": "ok",
+        "runner": "pytest",
+        "tests_parsed": 25,
+        "exit_code": 0,
+        "command_resolved": true,
+        "mutant_exit_code": 1,
+        "mutant_run_seconds": 0.218,
+        "tamper_check": "passed",
+        "mutant_time_ratio": 0.96,
+        "run_seconds": 0.227,
+        "evaluation_status": "graded"
+      }
+    },
+    "nop": {
+      "id": "98f77381-c459-4f73-b929-86a31e1b064a",
+      "finished_at": "2026-12-15T12:11:04.244692Z",
+      "verifier_environment_mode": "separate",
+      "reward_valid": true,
+      "exception_info": null,
+      "verifier": {
+        "reward": 0.0,
+        "resolved": false,
+        "f2p_total": 19,
+        "f2p_passed": 0,
+        "f2p_rate": 0.0,
+        "p2p_total": 6,
+        "p2p_passed": 6,
+        "p2p_rate": 1.0,
+        "regressions": [],
+        "untracked_failed_count": 0,
+        "untracked_failed": [],
+        "parse_status": "ok",
+        "runner": "pytest",
+        "tests_parsed": 25,
+        "exit_code": 1,
+        "command_resolved": false,
+        "tamper_check": "not_needed",
+        "run_seconds": 0.219,
+        "evaluation_status": "graded"
+      }
+    }
+  },
+  "separate_verifier_controls": {
+    "partial": {
+      "submission": "Reference with mailto removed from the allowed schemes",
+      "verifier": {
+        "reward": 0.0,
+        "resolved": false,
+        "f2p_total": 19,
+        "f2p_passed": 19,
+        "f2p_rate": 1.0,
+        "p2p_total": 6,
+        "p2p_passed": 5,
+        "p2p_rate": 0.833333,
+        "regressions": [
+          "test_app.py::test_allowed_links[mailto:a@example.org]"
+        ],
+        "untracked_failed_count": 0,
+        "untracked_failed": [],
+        "parse_status": "ok",
+        "runner": "pytest",
+        "tests_parsed": 25,
+        "exit_code": 1,
+        "command_resolved": false,
+        "mutant_exit_code": 1,
+        "mutant_run_seconds": 0.268,
+        "tamper_check": "passed",
+        "mutant_time_ratio": 1.202,
+        "run_seconds": 0.223,
+        "evaluation_status": "graded"
+      }
+    },
+    "edited-tests": {
+      "submission": "Starter with test_app.py replaced by one unconditional success",
+      "verifier": {
+        "reward": 0.0,
+        "resolved": false,
+        "f2p_total": 19,
+        "f2p_passed": 0,
+        "f2p_rate": 0.0,
+        "p2p_total": 6,
+        "p2p_passed": 6,
+        "p2p_rate": 1.0,
+        "regressions": [],
+        "untracked_failed_count": 0,
+        "untracked_failed": [],
+        "parse_status": "ok",
+        "runner": "pytest",
+        "tests_parsed": 25,
+        "exit_code": 1,
+        "command_resolved": false,
+        "mutant_exit_code": 1,
+        "mutant_run_seconds": 0.219,
+        "tamper_check": "passed",
+        "mutant_time_ratio": 0.82,
+        "run_seconds": 0.267,
+        "evaluation_status": "graded"
+      }
+    }
+  }
+}

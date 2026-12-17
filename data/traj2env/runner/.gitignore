@@ -1,0 +1,10 @@
+private/
+.venv/
+*.log
+run*/
+.env*
+*.token
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+vm/tmp/

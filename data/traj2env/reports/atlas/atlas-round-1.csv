@@ -1,0 +1,8 @@
+configuration,selected_baseline_passed,selected_baseline_trials,round_1_passed,round_1_trials
+Pi · Inkling-2-Mini,20,20,6,6
+Pi · Qwen4-35B-A3B,20,20,6,6
+Pi · GLM-5.3-Flash,10,20,5,6
+OpenCode · Inkling-2-Mini,20,20,6,6
+OpenCode · Qwen4-35B-A3B,20,20,6,6
+OpenCode · GLM-5.3-Flash,9,20,4,6
+All six,99,120,33,36

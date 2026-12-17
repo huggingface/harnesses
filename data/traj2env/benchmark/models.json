@@ -1,0 +1,112 @@
+{
+  "snapshot_utc": "2026-12-15T12:15:02.064459+00:00",
+  "hub_command": "hf models ls --warm --sort trending_score --limit 120 --expand trendingScore,safetensors,sha,pipeline_tag --json",
+  "router": "https://router.huggingface.co/v1/models",
+  "max_tokens": 6144,
+  "models": [
+    {
+      "key": "lfm3",
+      "model": "LiquidAI/LFM3-1.7B",
+      "provider": "liquid",
+      "hub_sha": "f382538cba9c99c6706a608e91c567c7b530b751",
+      "warm_rank": 21,
+      "trending_score": 40,
+      "hub_safetensors_total": 1728801536,
+      "pricing_per_million": {
+        "input": 0.08,
+        "output": 0.2,
+        "input_cache_read": 0.02
+      },
+      "low_effort_supported": false
+    },
+    {
+      "key": "llama",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "provider": "deepinfra",
+      "hub_sha": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "warm_rank": 14,
+      "trending_score": 53,
+      "hub_safetensors_total": 8030261248,
+      "pricing_per_million": {
+        "input": 0.02,
+        "output": 0.04
+      },
+      "low_effort_supported": false
+    },
+    {
+      "key": "qwen4",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "provider": "deepinfra",
+      "hub_sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "warm_rank": 2,
+      "trending_score": 1853,
+      "hub_safetensors_total": 56823261843,
+      "pricing_per_million": {
+        "input": 0.06,
+        "output": 0.36,
+        "input_cache_read": 0.003
+      },
+      "low_effort_supported": true
+    },
+    {
+      "key": "gptoss",
+      "model": "openai/gpt-oss-120b",
+      "provider": "deepinfra",
+      "hub_sha": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "warm_rank": 28,
+      "trending_score": 30,
+      "hub_safetensors_total": 116829156672,
+      "pricing_per_million": {
+        "input": 0.037,
+        "output": 0.17,
+        "input_cache_read": 0.0185
+      },
+      "low_effort_supported": true
+    },
+    {
+      "key": "deepseek",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "provider": "deepinfra",
+      "hub_sha": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+      "warm_rank": 1,
+      "trending_score": 2257,
+      "hub_safetensors_total": 763205315794,
+      "pricing_per_million": {
+        "input": 0.098,
+        "output": 0.294,
+        "input_cache_read": 0.00294
+      },
+      "low_effort_supported": true
+    }
+  ],
+  "top_warm": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "Qwen/Qwen4-35B-A3B",
+    "Cloudflare/clef-2",
+    "Amazon-FMR/Ergo",
+    "thinkingmachines/Inkling-2-Mini",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "moonshotai/Kimi-K3.1-Pro",
+    "MiniMaxAI/MiniMax-H3",
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.8-Flash-Next",
+    "black-forest-labs/flux-3-image-klein",
+    "zai-org/GLM-5.3",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "black-forest-labs/FLUX.1-schnell",
+    "zai-org/GLM-5.3-Flash",
+    "thinkingmachines/Inkling-2-Small",
+    "krea/Krea-2-Turbo",
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "hexgrad/Kokoro-82M",
+    "LiquidAI/LFM3-1.7B",
+    "Qwen/Qwen3.5-9B",
+    "google/embeddinggemma-2",
+    "google/gemma-4-26B-A4B-it",
+    "black-forest-labs/FLUX.1-dev",
+    "Wan-AI/Wan2.2-TI2V-5B",
+    "HikariDawn/CodecOPSD-H3-Ref2VA",
+    "openai/gpt-oss-120b"
+  ]
+}

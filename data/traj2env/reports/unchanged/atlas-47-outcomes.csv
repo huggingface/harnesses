@@ -1,0 +1,4 @@
+condition,matched_cases,passed,edited_and_failed,unchanged,continued
+Original settings,47,19,3,25,0
+Conditional schema,47,18,5,24,22
+Flat schema,47,22,6,19,31

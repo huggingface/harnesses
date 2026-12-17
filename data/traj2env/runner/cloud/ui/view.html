@@ -1,0 +1,55 @@
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#143f3b"/><g stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m7 18 11 6 11-6M7 23l11 6 11-6" stroke="#92d9b8"/><path d="m7 13 11 6 11-6-11-6z" stroke="#ecfff8"/></g></svg>Atlas <span>Tasksmith evolution</span></strong>
+    <nav><a href="atlas.html" id="baseline">Baseline</a><a href="@@VIEW@@results.md" target="_blank" rel="noopener noreferrer">Hub table ↗</a><a href="@@GET@@evidence.zip" id="report" class="button">Full report ↓</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero"><div><p class="eyebrow">Repair benchmark &nbsp; / &nbsp; Pi and OpenCode</p><h1>How scores change as tasks grow</h1></div><div class="updated" id="updated"></div></div>
+  <p class="intro">Each round adds one requirement to queue retention, catalog snapshots and telemetry redaction. Six model and harness combinations try both variants. The variant with fewer passes advances in each family. A tie goes to the lower fraction of checks passed, then the first task ID in alphabetical order.</p>
+  <section id="metrics" class="metrics" aria-label="Progress"></section>
+  <section aria-labelledby="trends">
+    <div class="heading"><h2 id="trends">Pass rate by round</h2><label>Harness and model <select id="config"><option value="all">All six</option></select></label></div>
+    <div class="panel">
+      <div class="plot" id="plot" aria-live="polite"></div>
+      <p class="foot" id="trend-note"></p>
+    </div>
+    <div class="panel scrolling" tabindex="0" role="region" aria-label="Model scores by round"><table id="scores"></table></div>
+    <p class="note">The starting scores include repeated copies of three tasks. Each complete round contains six different tasks with one grade per configuration. Differences between rounds can reflect parent selection, the new requirement or tool use.</p>
+  </section>
+  <section aria-labelledby="tasks">
+    <div class="heading"><h2 id="tasks">Task results</h2><div class="filters"><label>Round <select id="round"><option value="all">All rounds</option></select></label><label>Family <select id="family"><option value="all">All families</option><option value="queue">Queue</option><option value="catalog">Catalog</option><option value="telemetry">Telemetry</option></select></label></div></div>
+    <p class="note" style="margin:0 0 14px">Open a row to see its parent, requirement, control checks and six trials. A adds a workflow step. B tightens a condition. A dot means the trial has no verified grade yet.</p>
+    <div class="key"><span class="yes">✓</span> Pass <span class="no">×</span> Miss <span class="tag">Selected</span> Lower pass count, then lower fraction of checks passed, then first task ID.</div>
+    <div id="rows" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="diagnoses">
+    <div class="heading"><h2 id="diagnoses">Where trials fell short</h2></div>
+    <p class="note" style="margin:0 0 12px" id="scope" aria-live="polite"></p>
+    <div class="panel scrolling" tabindex="0" role="region" aria-label="First failing test group by round"><table id="breakdown"></table></div>
+    <p class="note" style="margin-bottom:14px">Each trial appears once per round. Original and earlier stage identify the first failing group of tests. Newest only means every inherited check passed. An invalid submission prevented grading the tests.</p>
+    <div class="panel diagnostics" id="diagnostics"></div>
+    <p class="note" id="path-note"></p>
+  </section>
+  <section aria-labelledby="length-heading">
+    <div class="heading"><h2 id="length-heading">Passes by final response length</h2><a href="@@VIEW@@response-lengths.json" target="_blank" rel="noopener noreferrer">Request counts ↗</a></div>
+    <div class="panel scrolling" tabindex="0" role="region" aria-label="All trials by model and final response length"><table id="lengths"></table></div>
+    <p class="note" id="limit-note"></p>
+    <p class="note">Each row combines both harnesses across all graded tasks. We use the last request started in each trial. The provider reports completion tokens and leaves the stop reason unknown. Reaching the limit alone cannot explain a failure.</p>
+  </section>
+  <section aria-labelledby="speed">
+    <div class="heading"><h2 id="speed">Throughput and reliability</h2><a href="@@VIEW@@performance.json" target="_blank" rel="noopener noreferrer">Performance records ↗</a></div>
+    <div class="panel scrolling" tabindex="0" role="region" aria-label="Round performance"><table id="throughput"></table></div>
+    <p class="note">Rates include every minute from the last grade of the previous round through the last grade of this one. This includes review, recovery and waiting for hardware. The first round has no previous boundary. Only verified times are shown.</p>
+    <p class="note" id="speed-note"></p>
+  </section>
+  <section aria-labelledby="method">
+    <div class="heading"><h2 id="method">Evidence and method</h2></div>
+    <div class="panel about">
+      <div><h3>Selection and grading</h3><p>We ranked nine distinct starting states using all 294 baseline grades. Each child must pass a blind review and five execution controls before evaluation. A grade of one requires every protected test to pass.</p><p id="audit"></p></div>
+      <div><h3>Runtime and cost</h3><p>HF Jobs runs the controller, blind reviewer and isolated grading guests. OpenEnv builds the private starter images. The original grading image and task evidence are preserved separately.</p><p id="cost"></p></div>
+    </div>
+    <div class="downloads" id="downloads"></div>
+  </section>
+  <footer><span>Atlas · Private evaluation</span><button type="button" id="top">Back to top ↑</button></footer>
+</main>

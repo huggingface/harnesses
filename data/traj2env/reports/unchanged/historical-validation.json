@@ -1,0 +1,32 @@
+{
+  "job": "6b22f66a0b2303e8158c9602",
+  "checkpoint": "338ecb555c6a61db3edd02658905f494b2c73a468d6f888b1032bec87fc23d1d",
+  "audit_sha256": "d97f771811617f10ef0e986d8daf08b0a75674ded6a2c31857b3418cb5c926a1",
+  "original_passes": 54,
+  "matched_original": 54,
+  "also_passed_supplement": 54,
+  "additional_failures": {},
+  "new_passes_confirmed": 59,
+  "verified_solver_variants": [
+    "catalog--ts-a",
+    "catalog--ts-aab",
+    "catalog--ts-aaba",
+    "catalog--ts-aabaa",
+    "catalog--ts-aababa",
+    "catalog--ts-aababb",
+    "queue--ts-aa",
+    "queue--ts-aab",
+    "queue--ts-aaba",
+    "queue--ts-aabb",
+    "queue--ts-aabba",
+    "queue--ts-aabbb",
+    "queue--ts-aabbba",
+    "queue--ts-aabbbb",
+    "telemetry--ts-aaa",
+    "telemetry--ts-aaaab",
+    "telemetry--ts-aaaaba",
+    "telemetry--ts-aaaabb",
+    "telemetry--ts-aab"
+  ],
+  "missing_witness": []
+}

@@ -1,0 +1,15 @@
+source:
+  kind: trajectory
+  path: trajectories/uc6-template-atlas.json
+  format: atif
+pipeline:
+  name: trajectory_to_env
+  options:
+    families: [repair]
+    jobs: 1
+    platform: native
+    scan: true
+output:
+  destination: tasks
+  org: local
+  dataset_name: atlas-repair

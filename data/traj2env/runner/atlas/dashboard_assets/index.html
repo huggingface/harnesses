@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Atlas · Repair benchmark</title>
+  <link rel="icon" href="data:,">
+  <style>%%style.css%%</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="trace" viewBox="0 0 24 24"><path d="M7 5h10a3.5 3.5 0 1 1 0 7H7a3.5 3.5 0 1 0 0 7h10"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="grade" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="review" viewBox="0 0 24 24"><path d="M6 6h12M6 12h12M6 18h8"/></symbol>
+</svg>
+<a href="#scores" class="skip">Skip to scores</a>
+<header class="bar">
+ <div class="wrap header-inner">
+  <div class="brand">
+   <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="none">
+    <rect width="36" height="36" rx="10" fill="#143f3b"/>
+    <g stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+     <path d="m7 18 11 6 11-6" stroke="#92d9b8"/><path d="m7 23 11 6 11-6" stroke="#6bafa0"/>
+     <path d="m7 13 11 6 11-6-11-6z" stroke="#ecfff8"/>
+    </g>
+   </svg>
+   Atlas <span class="brand-sub">Trajectory benchmark</span>
+  </div>
+  <nav aria-label="Page navigation">
+   <a href="#scores">Scores</a><a href="#runs">Runs</a>
+   <button type="button" id="method">Method</button>
+   <span id="source-link"></span>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="hero">
+  <div>
+   <div class="title"><h1>Repair matrix</h1><span id="phase"></span></div>
+   <p id="scope"></p>
+  </div>
+  <span class="timestamp"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><time id="updated"></time></span>
+ </div>
+ <section class="summary panel" id="summary" aria-label="Experiment progress"></section>
+ <section id="scores" aria-labelledby="score-title">
+  <div class="section-head">
+   <div class="headline">
+    <h2 id="score-title">Pass rates</h2>
+    <button class="question" type="button" id="weights" title="How scores are calculated" aria-label="How scores are calculated"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></button>
+   </div>
+   <div class="controls">
+    <div id="stages" class="switch" role="group" aria-label="Score stage">
+     <button data-stage="evaluation" aria-pressed="true">Evaluation</button>
+     <button data-stage="generation" aria-pressed="false">Generation</button>
+    </div>
+    <label><span class="sr">Environment origin</span><select id="origin">
+     <option value="all">All environments</option>
+     <option value="original">Original only</option>
+     <option value="derived">All derived</option>
+     <option value="agent_repair">Agent repairs</option>
+     <option value="reference_continuation">Reference continuations</option>
+    </select></label>
+   </div>
+  </div>
+  <div class="panel matrix-panel">
+   <div id="matrix"></div>
+   <div class="matrix-note">
+    <p id="explain" aria-live="polite"></p>
+    <div class="legend" aria-label="Color legend">
+     <span>0%</span><div class="scale"><i></i><i></i><i></i><i></i><i></i></div><span>100%</span>
+     <span class="no-score">—</span><span>Ungraded</span>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="runs" aria-labelledby="run-title">
+  <div class="section-head">
+   <div class="headline"><h2 id="run-title" tabindex="-1">Run explorer</h2><span class="total" id="result-count"></span></div>
+   <button id="export" class="btn"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Export CSV</button>
+  </div>
+  <div class="panel ledger">
+   <div class="tabs" id="tabs" role="group" aria-label="Run type">
+    <button data-tab="generation">Generation</button>
+    <button data-tab="environments">Environments</button>
+    <button data-tab="evaluation">Evaluation</button>
+   </div>
+   <div class="filters">
+    <label class="find"><span class="sr">Search runs</span>
+     <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+     <input type="search" id="query" placeholder="Search task, run ID or issue" autocomplete="off">
+    </label>
+    <label><span class="sr">Task filter</span><select id="task-filter"></select></label>
+    <label><span class="sr">Model and harness filter</span><select id="cell-filter"></select></label>
+    <label><span class="sr">Status filter</span><select id="status-filter"></select></label>
+    <button id="clear" class="text-btn" type="button">Reset</button>
+   </div>
+   <div id="context" hidden></div>
+   <div id="registry"></div>
+   <div class="pager">
+    <span id="range" aria-live="polite"></span>
+    <div class="paging">
+     <button class="btn" id="prev"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>Previous</button>
+     <button class="btn" id="next">Next<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <footer><span class="foot-brand">Atlas · Repair benchmark</span><span id="pilot"></span><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+ <div class="dialog-top">
+  <h2 id="detail-title"></h2>
+  <button id="dismiss" class="btn" type="button" aria-label="Close details" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+ </div>
+ <div id="dialog-content"></div>
+</dialog>
+<noscript>Enable JavaScript to explore this self-contained report.</noscript>
+<script type="application/json" id="snapshot">%%snapshot%%</script>
+<script>%%ui.js%%</script>
+</body>
+</html>

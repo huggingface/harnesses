@@ -1,0 +1,21 @@
+[
+  "test_app.py::test_avoid_general_expression_evaluation",
+  "test_app.py::test_escape_attributes",
+  "test_app.py::test_escape_text_once",
+  "test_app.py::test_only_flat_identifiers[9name]",
+  "test_app.py::test_only_flat_identifiers[__class__]",
+  "test_app.py::test_only_flat_identifiers[items[0]]",
+  "test_app.py::test_only_flat_identifiers[two words]",
+  "test_app.py::test_only_flat_identifiers[user.name]",
+  "test_app.py::test_reject_other_links[//example.org]",
+  "test_app.py::test_reject_other_links[\\x01https://example.org]",
+  "test_app.py::test_reject_other_links[]",
+  "test_app.py::test_reject_other_links[billing]",
+  "test_app.py::test_reject_other_links[data:,hello]",
+  "test_app.py::test_reject_other_links[ftp://example.org]",
+  "test_app.py::test_reject_other_links[java\\tscript:foo]",
+  "test_app.py::test_reject_other_links[javascript:void(0)]",
+  "test_app.py::test_reject_other_links[vbscript:foo]",
+  "test_app.py::test_repeated_and_adjacent_keys",
+  "test_app.py::test_values_are_not_reinterpreted_as_templates"
+]

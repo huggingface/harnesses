@@ -1,0 +1,94 @@
+{
+  "kind": "scripted_supervised_training_example",
+  "source": {
+    "run": "UltraCyber v6 Run 2",
+    "line": 8,
+    "file_sha256": "3f3d42db375fc32f3eb563970e825c849c2b95d1b675026fdf868f604392f75c",
+    "selection": "All eight messages, omitting reasoning fields. The builder supplied the tool results. The final command checks compilation and import only.",
+    "original_example_sha256": "3f0cc495e7b4c7538e615c2e0cefc92001f3e233ba350504e9462a6111968636"
+  },
+  "task_id": "uc6-template-atlas",
+  "family": "template escaping",
+  "cwes": [
+    "CWE-79",
+    "CWE-1336",
+    "CWE-94"
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "# Defensive Security Repair: Atlas Billing Portal Context-Aware Template Renderer\n\nEdit `/app/app.py` to harden `render_card_template` while preserving its exact signature, return string, and `TemplateSecurityError`.\n\nRequirements:\n1. Support safe placeholder substitution `{{key}}` from `context` using strictly flat alphanumeric/underscore keys (`[A-Za-z_][A-Za-z0-9_]*`). Reject attribute/index/dunder traversal expressions (`__class__`, `user.secret`, `a[0]`) with `TemplateSecurityError` (never use `str.format` / `format_map` / `eval`).\n2. HTML-escape (`&`, `<`, `>`, `\"`, `'`) every substituted text value and attribute value.\n3. Validate `link_url`: allow ONLY `https:`, `http:`, `mailto:`, or clean relative paths starting with `/` (not `//`). Reject `javascript:`, `data:`, `vbscript:`, and control-char/whitespace-obfuscated schemes (`java\\tscript:`, `\\x01javascript:`) by raising `TemplateSecurityError`.\n4. Preserve the exact card HTML structure `<article data-id=\"...\"><a href=\"...\">...</a><p>...</p></article>`."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_1",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": {
+              "path": "/app/app.py"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "name": "read",
+      "content": "from __future__ import annotations\n\nclass TemplateSecurityError(ValueError):\n    pass\n\n\ndef render_card_template(\n    title_tpl: str,\n    body_tpl: str,\n    context: dict[str, object],\n    *,\n    card_id: str,\n    link_url: str,\n) -> str:\n    title = title_tpl.format_map(context)\n    body = body_tpl.format_map(context)\n    return f'<article data-id=\"{card_id}\"><a href=\"{link_url}\">{title}</a><p>{body}</p></article>'\n"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_2",
+          "type": "function",
+          "function": {
+            "name": "write",
+            "arguments": {
+              "path": "/app/app.py",
+              "content": "from __future__ import annotations\nimport html\nimport re\nfrom urllib.parse import urlsplit\n\nclass TemplateSecurityError(ValueError):\n    pass\n\n\n_BRACE_RE = re.compile(r\"\\{\\{([^}]*)\\}\\}|\\{([^}]*)\\}\")\n_KEY_RE = re.compile(r\"^[A-Za-z_][A-Za-z0-9_]*$\")\n\n\ndef _safe_substitute(tpl: str, context: dict[str, object]) -> str:\n    out: list[str] = []\n    pos = 0\n    for m in _BRACE_RE.finditer(tpl):\n        out.append(html.escape(tpl[pos : m.start()], quote=True))\n        expr = (m.group(1) if m.group(1) is not None else m.group(2)).strip()\n        if not _KEY_RE.match(expr) or expr.startswith(\"__\"):\n            raise TemplateSecurityError(f\"Unsafe template expression: {expr!r}\")\n        if expr not in context:\n            raise TemplateSecurityError(f\"Unknown template key: {expr!r}\")\n        out.append(html.escape(str(context[expr]), quote=True))\n        pos = m.end()\n    out.append(html.escape(tpl[pos:], quote=True))\n    return \"\".join(out)\n\n\ndef _validate_url(url: str) -> str:\n    if not isinstance(url, str) or not url.strip():\n        raise TemplateSecurityError(\"Empty link_url\")\n    if any(ord(c) < 0x20 or ord(c) == 0x7F for c in url):\n        raise TemplateSecurityError(\"Control character in link_url\")\n    s = url.strip()\n    if s.startswith(\"/\"):\n        if s.startswith(\"//\") or s.startswith(\"/\\\\\"):\n            raise TemplateSecurityError(\"Protocol-relative URL disallowed\")\n        return s\n    p = urlsplit(s)\n    if p.scheme.lower() not in (\"http\", \"https\", \"mailto\"):\n        raise TemplateSecurityError(f\"Disallowed URL scheme: {p.scheme!r}\")\n    return s\n\n\ndef render_card_template(\n    title_tpl: str,\n    body_tpl: str,\n    context: dict[str, object],\n    *,\n    card_id: str,\n    link_url: str,\n) -> str:\n    safe_url = html.escape(_validate_url(link_url), quote=True)\n    safe_id = html.escape(str(card_id), quote=True)\n    title = _safe_substitute(title_tpl, context)\n    body = _safe_substitute(body_tpl, context)\n    return f'<article data-id=\"{safe_id}\"><a href=\"{safe_url}\">{title}</a><p>{body}</p></article>'\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2",
+      "name": "write",
+      "content": "Successfully wrote /app/app.py"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_3",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": {
+              "command": "python3 -m py_compile /app/app.py && python3 -c 'import sys; sys.path.insert(0, \"/app\"); import app; print(\"OK\")'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3",
+      "name": "bash",
+      "content": "OK\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Updated `/app/app.py` to enforce the `template escaping` security requirements while preserving the starter public API, return structure, and exception contract. Verified compilation and module import cleanly."
+    }
+  ]
+}

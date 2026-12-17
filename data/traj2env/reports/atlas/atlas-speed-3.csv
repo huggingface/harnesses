@@ -1,0 +1,5 @@
+scope,round,mode,graded,admitted,wall_s,grades_per_hour,admissions_per_hour,speedup_vs_r2,median_evaluation_s,peak_graded_sessions,peak_reviewers,provider_requests,http_429,recorded_attempts,confirmed_infrastructure,fixtures,gpu_batches,cpu_serial_s,median_gpu_batch_s,calibration_speedup
+round,1,early,36,6,,,,,120.07,6,,548,6,38,1,,,,,
+round,2,cpu,36,6,7604.32276,17.043,2.84,1.0,174.015,6,,494,0,40,4,,,,,
+round,3,parallel,36,6,1423.81381,91.023,15.171,5.341,147.245,24,6,418,0,36,0,,,,,
+reviewer_calibration,,,,,,,,,,,,,,,,6,2,1309.172,124.875,10.484

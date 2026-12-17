@@ -1,0 +1,8 @@
+[
+  "test_app.py::test_allowed_links[/]",
+  "test_app.py::test_allowed_links[http://example.org/]",
+  "test_app.py::test_allowed_links[https://example.org/]",
+  "test_app.py::test_allowed_links[mailto:a@example.org]",
+  "test_app.py::test_plain_card",
+  "test_app.py::test_public_api"
+]

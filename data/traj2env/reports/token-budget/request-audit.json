@@ -1,0 +1,32 @@
+[
+  {
+    "job": "pair01",
+    "ledger_sha256": "47aff3dfc5c06207988a9bf363c8b2537ccea8dcfc3378c31fb2d57d6da29cd1",
+    "issued": 540,
+    "claims": 541,
+    "grades": 538,
+    "events": 15922,
+    "requests": 7961,
+    "costs": 11.023672047,
+    "held": 0.64028672,
+    "statuses": {
+      "200": 7950,
+      "429": 9,
+      "520": 2
+    }
+  },
+  {
+    "job": "pair02",
+    "ledger_sha256": "b7746072f50eecf594bdaa513bd56f897e66f0ec217aa2cd20635a9cca352e88",
+    "issued": 2,
+    "claims": 2,
+    "grades": 2,
+    "events": 54,
+    "requests": 27,
+    "costs": 0.04485853,
+    "held": 0.0,
+    "statuses": {
+      "200": 27
+    }
+  }
+]

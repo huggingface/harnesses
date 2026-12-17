@@ -1,0 +1,8 @@
+configuration,selected_baseline_passed,selected_baseline_trials,round_1_passed,round_1_trials,round_2_passed,round_2_trials,round_3_passed,round_3_trials,round_4_passed,round_4_trials,round_5_passed,round_5_trials
+Pi · Inkling-2-Mini,20,20,6,6,6,6,6,6,4,6,2,6
+Pi · Qwen4-35B-A3B,20,20,6,6,6,6,4,6,3,6,4,6
+Pi · GLM-5.3-Flash,10,20,5,6,5,6,6,6,2,6,4,6
+OpenCode · Inkling-2-Mini,20,20,6,6,4,6,6,6,5,6,3,6
+OpenCode · Qwen4-35B-A3B,20,20,6,6,5,6,4,6,4,6,4,6
+OpenCode · GLM-5.3-Flash,9,20,4,6,5,6,5,6,3,6,3,6
+All six,99,120,33,36,31,36,31,36,21,36,20,36

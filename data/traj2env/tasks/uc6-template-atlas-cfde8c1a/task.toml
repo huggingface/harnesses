@@ -1,0 +1,73 @@
+version = "1.0"
+schema_version = "1.2"
+artifacts = [
+    { source = "/workspace" },
+]
+
+[task]
+name = "trajectory-repair/uc6-template-atlas-cfde8c1a"
+description = "Make `python -m pytest -v --no-header --tb=no -rN -p no:cacheprovider test_app.py` pass"
+authors = []
+keywords = [
+    "trajectory_to_env",
+    "repair",
+]
+
+[metadata]
+family = "repair"
+source_trace = "trajectories/uc6-template-atlas.json"
+source_model = "unknown"
+failing_step_id = 6
+passing_step_id = 8
+check_command = "python -m pytest -v --no-header --tb=no -rN -p no:cacheprovider test_app.py"
+changed_files = [
+    "app.py",
+]
+protected_files = [
+    "test_app.py",
+]
+trace_date = "2026-12-15"
+
+[metadata.repo2env]
+spec_version = "0.2.0"
+pipeline = "trajectory_to_env"
+recipe = "trajectory_replay"
+reward_kinds = [
+    "test_execution",
+]
+family = "repair"
+source_trace = "trajectories/uc6-template-atlas.json"
+
+[metadata.repo2env.reproducibility]
+mode = "inline_dockerfile"
+
+[metadata.repo2env.evaluation]
+schema_version = "1"
+status = "unverified"
+stage = "generation"
+reason_codes = [
+    "validation_not_run",
+]
+detail = "Generated task; validation has not been established."
+provenance = "unattended"
+evidence = []
+
+[environment]
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+network_mode = "no-network"
+mcp_servers = []
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+user = "root"
+
+[agent]
+timeout_sec = 1200.0
+
+[solution.env]

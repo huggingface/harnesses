@@ -1,0 +1,6 @@
+# Retain the original CSV records and unified diff context in the export.
+*.csv -text whitespace=cr-at-eol
+*.patch -text whitespace=-blank-at-eol
+# The archived checksums cover the exact bytes, including final newlines.
+reports/token-budget/** -text
+reports/token-budget/*.md whitespace=-blank-at-eof

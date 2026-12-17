@@ -1,0 +1,652 @@
+diff --git a/atlas/diagnostic.py b/atlas/diagnostic.py
+new file mode 100644
+--- /dev/null
++++ b/atlas/diagnostic.py
+@@ -0,0 +1,242 @@
++"""Diagnostic-only streaming metadata and one read-only-session continuation.
++No assistant text, thinking text, model output, or tool arguments go into telemetry.
++"""
++
++import json
++from time import monotonic
++from .harness import run_agent
++
++REQUIRED = {
++    "read": ["path"],
++    "write": ["path", "content"],
++    "edit": ["path", "old", "content"],
++    "list": [],
++    "test": [],
++    "submit": [],
++}
++
++
++def strict_tool(tool):
++    """Preserve tool name and fields. Bind required keys to their operation."""
++    fn = tool["function"]
++    schema = fn["parameters"]
++    assert fn["name"] == "atlas_project"
++    assert set(REQUIRED) == set(schema["properties"]["op"]["enum"])
++    schema.update(
++        type="object",
++        required=["op"],
++        additionalProperties=False,
++        oneOf=[
++            {"properties": {"op": {"enum": [op]}}, "required": ["op", *keys]}
++            for op, keys in REQUIRED.items()
++        ],
++    )
++    fn["description"] += (
++        " For read, always send path. For write, always send path and content together. For edit, always send path, old and content together. Keep each argument set complete in one call."
++    )
++    return tool
++
++
++def flat_tool(tool):
++    """Keep the original single tool, with required keys declared at the root.
++
++    No branch-dependent JSON schema and no translation of any model output.
++    The existing project handler ignores unused fields. The model supplies
++    empty strings for them. Do not supply missing paths or content on its behalf.
++    """
++    fn = tool["function"]
++    schema = fn["parameters"]
++    keys = ["op", "path", "old", "content"]
++    assert fn["name"] == "atlas_project"
++    assert set(schema["properties"]) == set(keys)
++    assert set(schema["properties"]["op"]["enum"]) == set(REQUIRED)
++    assert "oneOf" not in schema
++    schema.update(type="object", required=keys, additionalProperties=False)
++    fn["description"] += (
++        ' Always include four string fields: op, path, old, content. Use "" for any unused field.'
++        " For read, write or edit, provide the file path. For write and edit, provide the new content."
++        ' For edit, include the exact old text. For list, test or submit, use "" for path, old and content.'
++    )
++    return tool
++
++
++class Signal:
++    def __init__(self):
++        self.args = {}
++        self.names = {}
++        self.finish = None
++        self.text = 0
++        self.reason = 0
++        self.malformed = 0
++        self.seen = 0
++        self.done = False
++
++    def add(self, frame):
++        for c in frame.get("choices") or []:
++            self.seen += 1
++            if c.get("finish_reason"):
++                reason = c["finish_reason"]
++                self.finish = (
++                    reason
++                    if reason
++                    in (
++                        "stop",
++                        "length",
++                        "tool_calls",
++                        "function_call",
++                        "content_filter",
++                        "error",
++                        "max_tokens",
++                        "eos",
++                        "end_turn",
++                    )
++                    else "other"
++                )
++            d = c.get("delta") or c.get("message") or {}
++            self.text += len(d.get("content") or "")
++            self.reason += len(d.get("reasoning_content") or d.get("reasoning") or "")
++            for i, t in enumerate(d.get("tool_calls") or []):
++                idx = t.get("index", i)
++                f = t.get("function") or {}
++                self.names[idx] = self.names.get(idx, "") + (f.get("name") or "")
++                self.args[idx] = self.args.get(idx, "") + (f.get("arguments") or "")
++
++    def result(self, usage):
++        parsed = valid = incomplete = 0
++        for n, s in self.args.items():
++            try:
++                obj = json.loads(s)
++            except (ValueError, TypeError):
++                continue
++            if not isinstance(obj, dict):
++                continue
++            parsed += 1
++            op = obj.get("op")
++            if (
++                isinstance(op, str)
++                and op in REQUIRED
++                and self.names[n] == "atlas_project"
++            ):
++                if all(isinstance(obj.get(k), str) for k in REQUIRED[op]):
++                    valid += 1
++                else:
++                    incomplete += 1
++        u = usage or {}
++        return dict(
++            finish=self.finish,
++            content_chars=self.text,
++            reasoning_chars=self.reason,
++            frames=self.seen,
++            malformed_frames=self.malformed,
++            tool_calls=len(self.args),
++            parseable=parsed,
++            complete=valid,
++            incomplete=incomplete,
++            prompt=u.get("prompt_tokens"),
++            completion=u.get("completion_tokens"),
++            reasoning_tokens=(u.get("completion_tokens_details") or {}).get(
++                "reasoning_tokens"
++            ),
++            stream_done=self.done,
++        )
++
++
++class Diagnostic:
++    def __init__(self, arm):
++        self.arm = arm
++        self.events = []
++        self.history = []
++        self.resume = None
++        self.split = None
++        self.dispatch = 0
++        self.operations = []
++        self.trigger = None
++
++    def prepare(self, payload):
++        if self.arm == "repair":
++            strict_tool(payload["tools"][0])
++        elif self.arm == "flat":
++            flat_tool(payload["tools"][0])
++        if self.resume is not None:
++            incoming = payload["messages"]
++            if self.split is None:
++                self.split = len(incoming)
++            assert len(incoming) >= self.split
++            payload["messages"] = self.resume + incoming[self.split :]
++        self.history = payload["messages"]
++
++    def should_resume(self, meta, remaining):
++        if (
++            self.arm not in ("repair", "flat")
++            or self.trigger
++            or not self.events
++            or remaining < 1
++            or meta["status"] != "finished_without_submit"
++            or not self.dispatch
++        ):
++            return False
++        last = self.events[-1]
++        if (
++            last["status"] != "200"
++            or self.dispatch != last["dispatch_before"]
++            or self.dispatch >= 60
++            or len(self.events) >= 48
++        ):
++            return False
++        if any(o not in ("list", "read") for o in self.operations):
++            return False
++        if last["finish"] in ("length", "max_tokens") or last["completion"] == 32768:
++            return "length"
++        if last["finish"] in ("stop", "end_turn", "eos"):
++            return "read_only_stop"
++        return False
++
++    def begin_resume(self, trigger):
++        self.trigger = trigger
++        # The model receives exactly the task and tool history available before
++        # the empty turn plus a neutral continuation cue. Never pass a private
++        # thought, a hidden test, an oracle, or a fabricated tool result.
++        cue = (
++            "The previous response ended without applying an edit. Continue this same repair from the project state above. "
++            "Use the project tool now to make a focused change. Include the required path and replacement content. "
++            "Use additional calls as needed, then test and submit."
++        )
++        self.resume = self.history + [dict(role="user", content=cue)]
++        return cue
++
++
++def session(proxy, harness, model, prompt, action, out, timeout=900):
++    # The job uses one OpenEnv episode, proxy, deadline, tool budget and verifier.
++    start = monotonic()
++    diag = proxy.diag
++
++    def tracked(a):
++        diag.dispatch += 1
++        diag.operations.append(a["op"])
++        return action(a)
++
++    def cycle(text, folder, seconds):
++        return run_agent(
++            harness, model, text, proxy.url, proxy.key, tracked, folder, timeout=seconds
++        )
++
++    meta = cycle(prompt, out / "native", timeout)
++    with proxy.lock:
++        remaining = timeout - (monotonic() - start)
++        trigger = diag.should_resume(meta, remaining)
++        pre = dict(
++            status=meta["status"],
++            actions=meta["tool_calls"],
++            requests=proxy.calls,
++            elapsed=meta["elapsed_s"],
++        )
++    if trigger and not proxy.errors and not proxy.done.is_set():
++        meta = cycle(diag.begin_resume(trigger), out / "native-continuation", remaining)
++        meta["tool_calls"] += pre["actions"]
++    meta.update(
++        diagnostic=dict(
++            arm=diag.arm, first_exit=pre, trigger=diag.trigger, requests=diag.events
++        ),
++        elapsed_s=round(monotonic() - start, 3),
++    )
++    return meta
+diff --git a/atlas/evolution/journal.py b/atlas/evolution/journal.py
+--- a/atlas/evolution/journal.py
++++ b/atlas/evolution/journal.py
+@@ -59,4 +59,7 @@
+     with tarfile.open(fileobj=buf, mode="w:gz", compresslevel=3) as t:
+         for f in files:
+             t.add(folder / f, arcname=f, recursive=False)
+-    save(DURABLE / "completed" / (folder.name + ".tar.gz"), buf.getvalue())
++    save(
++        DURABLE / os.environ["D47_ARM"] / "completed" / (folder.name + ".tar.gz"),
++        buf.getvalue(),
++    )
+diff --git a/atlas/evolution/plan.py b/atlas/evolution/plan.py
+--- a/atlas/evolution/plan.py
++++ b/atlas/evolution/plan.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++import os
+ import csv
+ import re
+ from collections import defaultdict
+@@ -16,7 +17,7 @@
+ BASE = ROOT / "evolution"
+ BUNDLES = BASE / "tasks"
+ RECORDS = BASE / "receipts"
+-TRIALS = BASE / "runs"
++TRIALS = BASE / "runs" / os.environ.get("D47_ARM", "")
+ BASELINE = ROOT / "publication" / "atlas"
+ SELECTION = BASE / "selection"
+ VM_TAG = "atlas-offline-py:3.12"
+diff --git a/atlas/matrix.py b/atlas/matrix.py
+--- a/atlas/matrix.py
++++ b/atlas/matrix.py
+@@ -12,7 +12,7 @@
+ 
+ from .episode import ProjectAction, RepairEnv
+ from .execution import Execution
+-from .harness import run_agent
++from .diagnostic import session
+ from .meter import rates, totals
+ from .proxy import ModelProxy
+ from .recover import ending, terminal_case
+@@ -152,16 +152,7 @@
+                 return {"ok": fb.ok, "output": fb.output, "done": fb.done}
+ 
+             with ModelProxy(rid, model, providers[model], token, done) as proxy:
+-                meta = run_agent(
+-                    harness,
+-                    model,
+-                    initial.output,
+-                    proxy.url,
+-                    proxy.key,
+-                    action,
+-                    out / "native",
+-                    timeout=900,
+-                )
++                meta = session(proxy, harness, model, initial.output, action, out)
+             meta.update(
+                 proxy_errors=proxy.errors,
+                 proxy_requests=proxy.calls,
+@@ -183,6 +174,11 @@
+                 return finish("failed", ",".join(proxy.errors[-3:]) or meta["error"])
+             if meta["status"] == "timeout" and not env.done and proxy.errors:
+                 return finish("failed", "provider error before timeout")
++            if not env.done and any(
++                x in proxy.errors
++                for x in ("budget_limit", "stream_error", "credential_blocked")
++            ):
++                return finish("failed", ",".join(proxy.errors))
+             if not env.done:
+                 env.finish(
+                     reason="model_turn_limit"
+diff --git a/atlas/meter.py b/atlas/meter.py
+--- a/atlas/meter.py
++++ b/atlas/meter.py
+@@ -9,6 +9,7 @@
+ import contextlib
+ import json
+ import math
++import os
+ import sqlite3
+ import uuid
+ 
+@@ -63,7 +64,16 @@
+         conn.close()
+ 
+ 
++def scope(run):
++    arm = os.environ.get("D47_ARM")
++    if run and arm:
++        assert arm in ("control", "repair", "flat")
++        return run + "--diag47-" + arm
++    return run
++
++
+ def totals(run=None, db=DB):
++    run = scope(run)
+     with transaction(db) as con:
+         where = " WHERE run=?" if run else ""
+         r = con.execute(
+@@ -82,6 +92,7 @@
+ 
+ 
+ def reserve(run, model, provider, max_tokens, db=DB, cap=BUDGET_USD):
++    run = scope(run)
+     p = provider["pricing"]
+     assert model in MODEL_IDS.values() and provider["provider"] == PROVIDER
+     assert 0 < max_tokens <= 32768 and 0 < cap <= BUDGET_USD
+@@ -99,6 +110,8 @@
+ 
+             # Keep USD 50 of the shared USD 500 ceiling available for HF Jobs.
+             # The only paid runner is launched separately with a bounded timeout.
++            if consumed + bound > float(os.getenv("D47_ALLOWANCE", "25")):
++                raise LimitReached("Diagnostic cap")
+             consumed += hold() + 50
+         if consumed + bound > cap:
+             raise LimitReached("Experiment budget exhausted")
+diff --git a/atlas/proxy.py b/atlas/proxy.py
+--- a/atlas/proxy.py
++++ b/atlas/proxy.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import os
++from .diagnostic import Diagnostic, Signal
+ import hmac
+ import json
+ import math
+@@ -46,6 +48,7 @@
+         self.done = done
+         self.limit = limit
+         self.calls = 0
++        self.diag = Diagnostic(os.environ.get("D47_ARM", "control"))
+         self.errors = []
+         self.times = []
+         self.final_acks = 0
+@@ -190,6 +193,7 @@
+                 "max_tokens": 32768,
+                 "stream": stream,
+             }
++            s.diag.prepare(payload)
+             if stream:
+                 payload["stream_options"] = {"include_usage": True}
+             for m in payload["messages"]:
+@@ -218,6 +222,8 @@
+                     s.errors.append("budget_limit")
+                     return self.fail(400, "Budget reached")
+                 s.calls += 1
++                obs = Signal()
++                dbefore = s.diag.dispatch
+                 usage = None
+                 reported_model = None
+                 status = "transport_error"
+@@ -253,6 +259,7 @@
+                         if not stream:
+                             body = res.read()
+                             data = json.loads(body)
++                            obs.add(data)
+                             usage = data.get("usage")
+                             reported_model = data.get("model")
+                             return self.respond(200, body)
+@@ -266,10 +273,24 @@
+                         for line in res.iter_lines():
+                             if (
+                                 line.startswith("data:")
++                                and line[5:].strip() == "[DONE]"
++                            ):
++                                obs.done = True
++                            if (
++                                line.startswith("data:")
+                                 and line[5:].strip() != "[DONE]"
+                             ):
+                                 try:
+                                     frame = json.loads(line[5:])
++                                    try:
++                                        obs.add(frame)
++                                    except (
++                                        ValueError,
++                                        TypeError,
++                                        AttributeError,
++                                        KeyError,
++                                    ):
++                                        obs.malformed += 1
+                                     if frame.get("usage"):
+                                         usage = frame["usage"]
+                                     if frame.get("model"):
+@@ -277,7 +298,7 @@
+                                     if frame.get("error"):
+                                         s.errors.append("stream_error")
+                                 except ValueError:
+-                                    pass
++                                    obs.malformed += 1
+                             if connected:
+                                 try:
+                                     self.wfile.write((line + "\n").encode())
+@@ -291,5 +312,14 @@
+                         return self.fail(400, "Provider transport error")
+                     return
+                 finally:
++                    s.diag.events.append(
++                        dict(
++                            cid=cid,
++                            status=status,
++                            dispatch_before=dbefore,
++                            seconds=round(time.monotonic() - started, 3),
++                            **obs.result(usage),
++                        )
++                    )
+                     settle(cid, status, usage, reported_model)
+                     s.times.append(round(time.monotonic() - started, 2))
+diff --git a/cloud/diag47_test.py b/cloud/diag47_test.py
+new file mode 100644
+--- /dev/null
++++ b/cloud/diag47_test.py
+@@ -0,0 +1,187 @@
++"""Instrument real Pi and OpenCode with a synthetic loopback provider, no HF calls."""
++
++import json
++import tempfile
++from pathlib import Path
++from unittest.mock import patch
++import httpx
++from atlas import proxy
++from atlas.diagnostic import session
++from atlas.spec import CELLS
++import threading
++import uuid
++
++
++def fixture(harness, arm, why):
++    captured = []
++    ops = []
++
++    def action(a):
++        ops.append(a["op"])
++        if a["op"] == "submit":
++            server.done.set()
++        return dict(
++            ok=True,
++            output="x = 0" if a["op"] == "read" else "Saved",
++            done=a["op"] == "submit",
++        )
++
++    model = CELLS[harness + "-qwen"][1]
++
++    def answer(req):
++        p = json.loads(req.content)
++        assert p["stream"] and p["max_tokens"] == 32768
++        idx = len(captured)
++        captured.append(p)
++        frames = []
++
++        def add(d, stop=None):
++            frames.append(
++                dict(
++                    id="mock",
++                    model=model,
++                    object="chat.completion.chunk",
++                    created=1,
++                    choices=[dict(index=0, delta=d, finish_reason=stop)],
++                )
++            )
++
++        add(dict(role="assistant"))
++        finish = "tool_calls"
++        if idx == 1 and why != "normal":
++            finish = why
++            add(dict(content="fixture"))
++        elif idx < 4:
++            if idx == 0:
++                a = dict(op="read", path="demo.py")
++            elif idx == (1 if why == "normal" else 2):
++                a = dict(op="write", path="demo.py", content="x = 1")
++            else:
++                a = dict(op="submit")
++            if arm == "flat":
++                a = {"path": "", "old": "", "content": "", **a}
++            add(
++                dict(
++                    tool_calls=[
++                        dict(
++                            index=0,
++                            id="call_" + str(idx),
++                            type="function",
++                            function=dict(name="atlas_project", arguments=""),
++                        )
++                    ]
++                )
++            )
++            add(
++                dict(tool_calls=[dict(index=0, function=dict(arguments=json.dumps(a)))])
++            )
++        else:
++            finish = "stop"
++            add(dict(content="Finished"))
++        add({}, finish)
++        n = 32768 if finish == "length" else 20
++        frames[-1]["usage"] = dict(
++            prompt_tokens=23, completion_tokens=n, total_tokens=n + 23
++        )
++        b = (
++            "".join("data: " + json.dumps(x) + "\n\n" for x in frames)
++            + "data: [DONE]\n\n"
++        )
++        return httpx.Response(
++            200, headers={"content-type": "text/event-stream"}, content=b.encode()
++        )
++
++    with tempfile.TemporaryDirectory() as d:
++        with proxy.ModelProxy(
++            "fixture", model, {}, "fixture-synthetic-local-value", threading.Event()
++        ) as server:
++            server.diag.arm = arm
++            server.client.close()
++            server.client = httpx.Client(transport=httpx.MockTransport(answer))
++            outcome = session(
++                server,
++                harness,
++                model,
++                "Inspect demo.py, set x to 1 and submit.",
++                action,
++                Path(d),
++                timeout=50,
++            )
++    expected = arm in ("repair", "flat") or why == "normal"
++    print(
++        "Fixture",
++        harness,
++        arm,
++        why,
++        outcome["status"],
++        ops,
++        len(captured),
++        server.errors,
++        flush=True,
++    )
++    assert ops == (["read", "write", "submit"] if expected else ["read"])
++    assert outcome["status"] == ("submitted" if expected else "finished_without_submit")
++    assert all(
++        ("oneOf" in p["tools"][0]["function"]["parameters"]) == (arm == "repair")
++        for p in captured
++    )
++    if arm == "flat":
++        assert all(
++            p["tools"][0]["function"]["parameters"]["required"]
++            == ["op", "path", "old", "content"]
++            for p in captured
++        )
++    assert len(captured) == len(server.diag.events)
++    assert all(
++        e["stream_done"] and e["malformed_frames"] == 0 for e in server.diag.events
++    )
++    if why != "normal" and arm in ("repair", "flat"):
++        assert captured[1]["messages"] == captured[2]["messages"][:-1]
++        assert captured[2]["messages"][-1]["role"] == "user"
++        assert (
++            captured[3]["messages"][: len(captured[2]["messages"])]
++            == captured[2]["messages"]
++        )
++        assert server.diag.trigger == (
++            "length" if why == "length" else "read_only_stop"
++        )
++    else:
++        assert server.diag.trigger is None
++
++
++def selftest():
++    from concurrent.futures import ThreadPoolExecutor
++
++    def series(h):
++        for arm, reason in [
++            ("control", "length"),
++            ("repair", "length"),
++            ("repair", "stop"),
++            ("repair", "normal"),
++            ("flat", "length"),
++            ("flat", "stop"),
++            ("flat", "normal"),
++        ]:
++            fixture(h, arm, reason)
++
++    # Both servers share module-level functions. Restore them only once both clients have stopped.
++    actual_reserve = proxy.reserve
++    with (
++        patch.object(
++            proxy, "reserve", side_effect=lambda *a, **k: uuid.uuid4().hex
++        ) as reserved,
++        patch.object(proxy, "settle", return_value=0) as settled,
++        ThreadPoolExecutor(2) as pool,
++    ):
++        list(pool.map(series, ["pi", "opencode"]))
++    assert reserved.call_count == settled.call_count >= 20
++    assert len({c.args[0] for c in settled.call_args_list}) == reserved.call_count
++    assert proxy.reserve is actual_reserve
++    print(
++        "Both isolated clients passed continuation, unchanged-control and ordinary-write tests",
++        flush=True,
++    )
++
++
++if __name__ == "__main__":
++    selftest()

@@ -1,0 +1,10 @@
+[project]
+name = "atlas-matrix"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["repo2rlenv[harbor]==0.9.8", "openenv-core==0.3.0", "atif-scan==0.8.24", "tasksmith==0.1.0"]
+[dependency-groups]
+dev = ["pytest>=8.4,<10","ruff>=0.12"]
+
+[tool.uv.sources]
+tasksmith = { git = "https://github.com/huggingface/tasksmith.git", rev = "0bf446e1c933299df02cb90839133c394335f34c" }

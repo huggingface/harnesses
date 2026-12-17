@@ -1,0 +1,500 @@
+{
+  "author_tests": 175,
+  "policy_tests": 57,
+  "synthetic_clients": [
+    "Fixture pi control length finished_without_submit ['read'] 2 []",
+    "Fixture pi repair length submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture opencode control length finished_without_submit ['read'] 2 []",
+    "Fixture pi repair stop submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture pi repair normal submitted ['read', 'write', 'submit'] 3 []",
+    "Fixture pi flat length submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture pi flat stop submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture opencode repair length submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture pi flat normal submitted ['read', 'write', 'submit'] 3 []",
+    "Fixture opencode repair stop submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture opencode repair normal submitted ['read', 'write', 'submit'] 3 []",
+    "Fixture opencode flat length submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture opencode flat stop submitted ['read', 'write', 'submit'] 4 []",
+    "Fixture opencode flat normal submitted ['read', 'write', 'submit'] 3 []"
+  ],
+  "error_injections": [
+    {
+      "harness": "pi",
+      "fault": "unknown_tool",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 1,
+        "missing_op": 0,
+        "unknown_op": 0,
+        "missing_required_field": 0,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 0
+      }
+    },
+    {
+      "harness": "pi",
+      "fault": "unknown_op",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 0,
+        "unknown_op": 1,
+        "missing_required_field": 0,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 0
+      }
+    },
+    {
+      "harness": "pi",
+      "fault": "missing_op",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 1,
+        "unknown_op": 0,
+        "missing_required_field": 0,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 0
+      }
+    },
+    {
+      "harness": "pi",
+      "fault": "missing_required_field",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "read",
+          false
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 0,
+        "unknown_op": 0,
+        "missing_required_field": 1,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 1
+      }
+    },
+    {
+      "harness": "pi",
+      "fault": "invalid_field_type",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 0,
+        "unknown_op": 0,
+        "missing_required_field": 0,
+        "invalid_field_type": 1,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 1
+      }
+    },
+    {
+      "harness": "opencode",
+      "fault": "unknown_tool",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 1,
+        "missing_op": 0,
+        "unknown_op": 0,
+        "missing_required_field": 0,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 0
+      }
+    },
+    {
+      "harness": "opencode",
+      "fault": "unknown_op",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 0,
+        "unknown_op": 1,
+        "missing_required_field": 0,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 0
+      }
+    },
+    {
+      "harness": "opencode",
+      "fault": "missing_op",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 1,
+        "unknown_op": 0,
+        "missing_required_field": 0,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 0
+      }
+    },
+    {
+      "harness": "opencode",
+      "fault": "missing_required_field",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "read",
+          false
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 0,
+        "unknown_op": 0,
+        "missing_required_field": 1,
+        "invalid_field_type": 0,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 1
+      }
+    },
+    {
+      "harness": "opencode",
+      "fault": "invalid_field_type",
+      "requests": 4,
+      "actions": [
+        [
+          "read",
+          true
+        ],
+        [
+          "write",
+          true
+        ],
+        [
+          "submit",
+          true
+        ]
+      ],
+      "client": "submitted",
+      "next_request": {
+        "role": "tool",
+        "hint": true
+      },
+      "recovered": true,
+      "counters": {
+        "unknown_tool": 0,
+        "missing_op": 0,
+        "unknown_op": 0,
+        "missing_required_field": 0,
+        "invalid_field_type": 1,
+        "parseable": 1,
+        "complete": 0,
+        "incomplete": 1
+      }
+    }
+  ],
+  "packaging": {
+    "original_changes": 0,
+    "sha256": "45db32cfc5889110fd08fb8e8ee12a702367b2ac0a34eb8d3c05e6e1d00b534d",
+    "tasks": {
+      "catalog--ts-a": {
+        "additional": 1,
+        "original": 20,
+        "sha256": "938670413d3d78fbb1a4a4d415709feaf35330c05c14f3e137f96865402fec37",
+        "task": "catalog--ts-a"
+      },
+      "catalog--ts-aab": {
+        "additional": 2,
+        "original": 37,
+        "sha256": "add2002d392e1a9ffbaf2d70dfb92362ddc18daaa64678dddb1e0beebf8c4d05",
+        "task": "catalog--ts-aab"
+      },
+      "catalog--ts-aaba": {
+        "additional": 3,
+        "original": 46,
+        "sha256": "034b081dc54910be5a716015fe7f4f4f9d7ea4954328bff0669bb7d2a2004b3f",
+        "task": "catalog--ts-aaba"
+      },
+      "catalog--ts-aabaa": {
+        "additional": 4,
+        "original": 54,
+        "sha256": "00a3b730b60b8aa87993c86064cd7fe3ae4e28dcfa90975b5bca7f227d28940a",
+        "task": "catalog--ts-aabaa"
+      },
+      "catalog--ts-aababa": {
+        "additional": 8,
+        "original": 65,
+        "sha256": "80ba9d9cd29a6a063c60756d965dbdbbba034a4359dff4f5de80ef1c5a52fa91",
+        "task": "catalog--ts-aababa"
+      },
+      "catalog--ts-aababb": {
+        "additional": 8,
+        "original": 66,
+        "sha256": "a0b3a67246a8ff1799f4e606f41b24f724baaea5e1c3af381dda85e57e383d0b",
+        "task": "catalog--ts-aababb"
+      },
+      "queue--ts-aa": {
+        "additional": 1,
+        "original": 25,
+        "sha256": "9835f0ee240aa62baae85662643f85a50c055cf0362eacadf7160cf85403ec13",
+        "task": "queue--ts-aa"
+      },
+      "queue--ts-aab": {
+        "additional": 2,
+        "original": 32,
+        "sha256": "273f43227abedf2501ea821a42cef450b4f51c2c01b6b27354ec8a61e179029e",
+        "task": "queue--ts-aab"
+      },
+      "queue--ts-aaba": {
+        "additional": 3,
+        "original": 40,
+        "sha256": "50d3d7fdb411042c5992434b68e27afa216e357f4460247f60ca0981cdbd3ac3",
+        "task": "queue--ts-aaba"
+      },
+      "queue--ts-aabb": {
+        "additional": 3,
+        "original": 40,
+        "sha256": "8f8e080e16c9c0e19930be3c1d928f0689d538403fd18b15dff5cb3ebb1606d9",
+        "task": "queue--ts-aabb"
+      },
+      "queue--ts-aabba": {
+        "additional": 5,
+        "original": 48,
+        "sha256": "68e02acbe194ae210ce7c9a54aa89d5edd9924d1746e909cd26566bb1bb4adca",
+        "task": "queue--ts-aabba"
+      },
+      "queue--ts-aabbb": {
+        "additional": 5,
+        "original": 48,
+        "sha256": "dd61b4e3f074d1b8b0e24b154991c4f67b708bf4f3a5f4e255d66350b203b0a1",
+        "task": "queue--ts-aabbb"
+      },
+      "queue--ts-aabbba": {
+        "additional": 8,
+        "original": 59,
+        "sha256": "f4ce89cf65658b52041ed38bfdca9f86d1e99a892d25f931c37ef5f7dc52c906",
+        "task": "queue--ts-aabbba"
+      },
+      "queue--ts-aabbbb": {
+        "additional": 8,
+        "original": 59,
+        "sha256": "04da73dc5887734074283d3110d319521c63966541dac57621764c09b894fcb7",
+        "task": "queue--ts-aabbbb"
+      },
+      "telemetry--ts-aaa": {
+        "additional": 1,
+        "original": 29,
+        "sha256": "2b4e20fd445c33800359377ac9e7215137915395e44da740a1b02fd3671357c6",
+        "task": "telemetry--ts-aaa"
+      },
+      "telemetry--ts-aaaab": {
+        "additional": 3,
+        "original": 43,
+        "sha256": "5f1eafe4aaa8ed62a2543cf622d6bc9cf926844d3c86de0477e17e0b9267ab76",
+        "task": "telemetry--ts-aaaab"
+      },
+      "telemetry--ts-aaaaba": {
+        "additional": 5,
+        "original": 51,
+        "sha256": "936c08b0c6bc1140fd20ac5bda0004ad1772401354fe3f3b89982c79f70a067e",
+        "task": "telemetry--ts-aaaaba"
+      },
+      "telemetry--ts-aaaabb": {
+        "additional": 5,
+        "original": 51,
+        "sha256": "a7ce1b5aab1878a2da6c42f7acafa8068ad1d3c95db4eb28a4b50c02f1d17e72",
+        "task": "telemetry--ts-aaaabb"
+      },
+      "telemetry--ts-aab": {
+        "additional": 1,
+        "original": 29,
+        "sha256": "d4e8bdfaf22d20c924ab70e9614bf7dd7aea7a7d796794986e0018ac10542993",
+        "task": "telemetry--ts-aab"
+      }
+    }
+  }
+}

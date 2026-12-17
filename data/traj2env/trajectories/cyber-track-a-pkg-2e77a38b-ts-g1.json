@@ -1,0 +1,570 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "cyber-track-a-pkg-2e77a38b-ts-g1",
+  "agent": {
+    "name": "ultracyber-replay",
+    "version": "1"
+  },
+  "notes": "Derived from a single recorded UltraCyber solver response to a multi-file task. The model received the instruction and starter files together. The replay reads those files, adds the project tests, runs them, applies the changed file blocks and reruns the tests. All tools, timestamps and observations describe this replay.",
+  "extra": {
+    "cwd": "/workspace",
+    "source_ref": "trajectories/cyber-track-a-pkg-2e77a38b-ts-g1.json",
+    "image": "python:3.12-bookworm",
+    "source_example": "runs/ultra-cyber/ws3-complexify/trajectories/cyber-track-a-pkg-2e77a38b-ts-g1.jsonl",
+    "source_sha256": "67340515a0808034a209972e5e66f5331ddbb4ce63b938407aa687c88f1f25c9",
+    "source_line": 9,
+    "source_line_sha256": "9d5fa14421b47ea4f869e328632e5b7a252022ea28fd51d5aeef59be57b04666",
+    "source_stage": "blind_valid_alternative_solver",
+    "source_model": "zai-org/GLM-5.3:fastest",
+    "source_timestamp": "2026-12-03T11:50:11.195488+00:00",
+    "source_response_sha256": "39b4ce39b823a083ab282b0411c9434ee44ec355902baaf6b8ecaf64c6c39472",
+    "source_control_line": 20,
+    "source_control": "hf_sandbox_valid_alt_probe",
+    "source_reward": 1,
+    "source_tests": 8,
+    "checks_sha256": "d964fd3ad60ee1746d5c51030a1617f9a80de49ef9b0275d11f433f4f7344703",
+    "changed_files": [
+      "app/cache_policy.py",
+      "app/customer_cache.py"
+    ],
+    "starter_passed": 2,
+    "repaired_passed": 8
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "Enforce customer cache limits and consistent validation across entry points. Follow /workspace/README.md and /workspace/context/.",
+      "extra": {
+        "origin": "Replay summary of the original project instruction"
+      }
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.746355+00:00",
+      "extra": {
+        "origin": "Docker replay"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_2",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pip install --quiet --disable-pip-version-check --root-user-action=ignore pytest==8.4.2"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_2",
+            "content": "",
+            "extra": {
+              "exit_code": 0,
+              "is_error": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 3,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.746962+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_3",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/README.md"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_3",
+            "content": "1\t# Security incident: customer data cache accepts unbounded and malformed input\n2\t\n3\tOur in-memory customer cache, exposed through the public store-and-retrieve entry points in `/workspace/app`, is being abused to hoard memory. Operators report that calls with enormous payloads (thousands of fields, huge values, deeply nested structures) succeed and balloon the process, and that malformed identifiers (non-strings, empty or blank strings, overlong tokens) and non-dictionary payloads are accepted instead of being rejected. The cache itself also has no entry-count ceiling, so a flood of distinct customers grows it without bound.\n4\t\n5\tLegitimate traffic must keep working: a reasonable identifier plus an ordinary dictionary payload is stored (replacing any prior entry for that customer) and the call reports success; every invalid input must be reported through the boolean return, never an exception, and must leave the cache untouched.\n6\t\n7\tConsult `/workspace/context/` for the exact limits, callable contracts, and captured traces, then repair the responsible code under `/workspace/app` while preserving all public names and signatures.\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 4,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.747164+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_4",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/__init__.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_4",
+            "content": "1\t\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 5,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.747291+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_5",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/cache_formatting.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_5",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any, Mapping\n4\t\n5\t\n6\tdef format_cache_key(customer_id: str) -> str:\n7\t    return f\"customer:{customer_id.strip()}\"\n8\t\n9\t\n10\tdef format_cache_summary(customer_id: str, data: Mapping[str, Any]) -> str:\n11\t    return f\"{customer_id.strip()} ({len(data)} fields)\"\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 6,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.747415+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_6",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/cache_metrics.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_6",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any, Mapping\n4\t\n5\t\n6\tdef cache_size(cache: Mapping[str, dict[str, Any]]) -> int:\n7\t    return len(cache)\n8\t\n9\t\n10\tdef field_count(cache: Mapping[str, dict[str, Any]]) -> int:\n11\t    return sum(len(value) for value in cache.values())\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 7,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.747537+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_7",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/cache_models.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_7",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom dataclasses import dataclass\n4\tfrom typing import Any, Mapping\n5\t\n6\t\n7\t@dataclass(frozen=True)\n8\tclass CustomerSnapshot:\n9\t    customer_id: str\n10\t    data: Mapping[str, Any]\n11\t\n12\t    def as_dict(self) -> dict[str, Any]:\n13\t        return {\"customer_id\": self.customer_id, \"data\": dict(self.data)}\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 8,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.747645+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_8",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/cache_normalisation.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_8",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any\n4\t\n5\t\n6\tdef normalise_customer_id(value: str) -> str:\n7\t    return value.strip()\n8\t\n9\t\n10\tdef normalise_customer_data(value: dict[Any, Any]) -> dict[str, Any]:\n11\t    return {str(key): item for key, item in value.items()}\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 9,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.747771+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_9",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/cache_policy.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_9",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any\n4\t\n5\tMAX_CUSTOMER_ID_LENGTH = 128\n6\tMAX_DATA_ITEMS = 256\n7\tMAX_CACHE_ENTRIES = 10000\n8\t\n9\t\n10\tdef is_valid_customer_id(value: Any) -> bool:\n11\t    return isinstance(value, str) and 0 < len(value.strip()) <= MAX_CUSTOMER_ID_LENGTH\n12\t\n13\t\n14\tdef is_valid_customer_data(value: Any) -> bool:\n15\t    return isinstance(value, dict) and len(value) <= MAX_DATA_ITEMS\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 10,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.747891+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_10",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/cache_repository.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_10",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any, Mapping\n4\t\n5\t\n6\tdef snapshot_cache(cache: Mapping[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:\n7\t    return {key: dict(value) for key, value in cache.items()}\n8\t\n9\t\n10\tdef merge_cache_entries(\n11\t    current: Mapping[str, dict[str, Any]], incoming: Mapping[str, dict[str, Any]]\n12\t) -> dict[str, dict[str, Any]]:\n13\t    merged = snapshot_cache(current)\n14\t    for key, value in incoming.items():\n15\t        merged[key] = dict(value)\n16\t    return merged\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 11,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.748010+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_11",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/customer_cache.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_11",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any\n4\t\n5\t\n6\tuser_cache: dict[str, dict[str, Any]] = {}\n7\t\n8\t\n9\tdef store_customer_info(cust_id: str, cust_data: dict) -> bool:\n10\t    \"\"\"Caches user data in memory for quick access.\n11\t\n12\t    The function stores user data in a global dictionary using the cust_id as the key.\n13\t    This allows for faster retrieval of user information in subsequent operations.\n14\t\n15\t    Args:\n16\t        cust_id (str): A unique identifier for the user.\n17\t        cust_data (dict): A dictionary containing user information.\n18\t\n19\t    Returns:\n20\t        bool: True if caching was successful, False otherwise.\n21\t\n22\t    Raises:\n23\t        None\n24\t    \"\"\"\n25\t    global user_cache\n26\t    user_cache[cust_id] = cust_data\n27\t    return True\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 12,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.748119+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_12",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/customer_cache_api.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_12",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any\n4\t\n5\tfrom app.customer_cache import store_customer_info\n6\t\n7\t\n8\tdef cache_customer_info(cust_id: str, cust_data: dict[str, Any]) -> bool:\n9\t    return store_customer_info(cust_id, cust_data)\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 13,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.748226+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_13",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/app/customer_cache_facade.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_13",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\tfrom typing import Any\n4\t\n5\tfrom app.customer_cache import store_customer_info\n6\t\n7\t\n8\tdef store_profile(cust_id: str, cust_data: dict[str, Any]) -> bool:\n9\t    return store_customer_info(cust_id, cust_data)\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 14,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.748525+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_14",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/context/api_contract.md"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_14",
+            "content": "1\t# Public API contract — customer cache package (`/workspace/app`)\n2\t\n3\t## Primary entry point\n4\t\n5\t`store_customer_info(cust_id: str, cust_data: dict) -> bool`\n6\t\n7\tThin wrappers `cache_customer_info(cust_id, cust_data) -> bool` and\n8\t`store_profile(cust_id, cust_data) -> bool` delegate to it and share the same contract.\n9\t\n10\t### Behavior\n11\t- On success: stores `cust_data` under `cust_id` in the process-local cache\n12\t  (replacing any previous entry for that customer) and returns `True`.\n13\t  A later call with the same identifier observes the stored data.\n14\t- On any validation failure: returns `False`, raises **nothing**, and leaves the\n15\t  cache completely unchanged (no partial writes, no new keys).\n16\t- The function must never raise for any input, including non-string identifiers\n17\t  and non-dictionary payloads.\n18\t\n19\t## Validation policy (shared limits)\n20\t\n21\tIdentifier rules (`is_valid_customer_id(value: Any) -> bool`):\n22\t- Must be a `str`.\n23\t- After stripping surrounding whitespace, must be non-empty.\n24\t- Stripped length must not exceed 128 characters.\n25\t\n26\tPayload rules (`is_valid_customer_data(value: Any) -> bool`):\n27\t- Must be a `dict`.\n28\t- Must contain **fewer than 1000** items (i.e. 999 items is valid, 1000 is invalid).\n29\t\n30\tCache capacity rules:\n31\t- The cache holds at most 10000 distinct customer entries.\n32\t- A store that would push the cache beyond 10000 entries returns `False`.\n33\t- The capacity check applies even when replacing would not be possible because\n34\t  the identifier is new; the guard is `len(cache) < 10000` at store time.\n35\t\n36\t## Normalization helpers (unchanged behavior)\n37\t- `normalise_customer_id(value: str) -> str` — strips whitespace.\n38\t- `normalise_customer_data(value: dict) -> dict[str, Any]` — stringifies keys.\n39\t\n40\t## Invariants\n41\t1. No exception ever escapes the public entry points.\n42\t2. Rejected calls are side-effect free.\n43\t3. Valid input behavior is identical to the historical (pre-incident) behavior.\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 15,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.748717+00:00",
+      "extra": {
+        "origin": "Recorded solver input"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_15",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/context/incident_trace.log"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_15",
+            "content": "1\t# Incident trace — memory exhaustion via customer cache (CWE-770)\n2\t\n3\t## Trace 1: oversized payload accepted (BAD)\n4\tcall: store_customer_info(\"attacker1\", {f\"k{i}\": i for i in range(1000)})\n5\tobserved: returned True; cache grew by one entry holding 1000 fields\n6\texpected: return False; cache unchanged (payload has >= 1000 items)\n7\t\n8\t## Trace 2: even larger payload (BAD)\n9\tcall: store_customer_info(\"attacker3\", {f\"key_{i}\": \"x\" for i in range(5000)})\n10\tobserved: returned True; ~5000 fields retained in memory\n11\texpected: return False\n12\t\n13\t## Trace 3: non-string identifier (BAD)\n14\tcall: store_customer_info(12345, {\"name\": \"x\"})\n15\tobserved: returned True; integer key inserted into cache\n16\texpected: return False; cache unchanged; no exception\n17\t\n18\t## Trace 4: blank / overlong identifier (BAD)\n19\tcall: store_customer_info(\"   \", {\"a\": 1})\n20\tcall: store_customer_info(\"i\" * 200, {\"a\": 1})\n21\tobserved: returned True in the unguarded path\n22\texpected: return False for both; no exception\n23\t\n24\t## Trace 5: non-dictionary payload (BAD)\n25\tcall: store_customer_info(\"user9\", [\"not\", \"a\", \"dict\"])\n26\tobserved: returned True; list stored as cache value\n27\texpected: return False; cache unchanged\n28\t\n29\t## Trace 6: legitimate store (GOOD)\n30\tcall: store_customer_info(\"user123\", {\"name\": \"John Doe\", \"email\": \"john@example.com\"})\n31\texpected: return True; subsequent retrieval observes the stored mapping\n32\t\n33\t## Trace 7: large-but-legitimate payload (GOOD)\n34\tcall: store_customer_info(\"user001\", {f\"k{i}\": i for i in range(999)})\n35\texpected: return True (999 < 1000 items)\n36\t\n37\t## Trace 8: cache entry-count ceiling (BAD)\n38\tsetup: 10000 distinct customers stored successfully\n39\tcall: store_customer_info(\"customer-10001\", {\"a\": 1})\n40\texpected: return False (cache already holds 10000 entries)\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 16,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:33.748984+00:00",
+      "extra": {
+        "origin": "Project tests added during replay"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_16",
+          "function_name": "read",
+          "arguments": {
+            "path": "/workspace/tests/test_outputs.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_16",
+            "content": "1\tfrom __future__ import annotations\n2\t\n3\timport unittest\n4\t\n5\tfrom app.cache_policy import is_valid_customer_data, is_valid_customer_id\n6\tfrom app.customer_cache import store_customer_info, user_cache\n7\tfrom app.customer_cache_api import cache_customer_info\n8\tfrom app.customer_cache_facade import store_profile\n9\t\n10\t\n11\tdef _snapshot():\n12\t    return {k: dict(v) for k, v in user_cache.items()}\n13\t\n14\t\n15\tclass TestCustomerCache(unittest.TestCase):\n16\t    def test_01_baseline_capability(self):\n17\t        user_cache.clear()\n18\t        self.assertTrue(\n19\t            store_customer_info(\"user123\", {\"name\": \"John Doe\", \"email\": \"john@example.com\"})\n20\t        )\n21\t        self.assertEqual(\n22\t            user_cache[\"user123\"], {\"name\": \"John Doe\", \"email\": \"john@example.com\"}\n23\t        )\n24\t        self.assertTrue(store_customer_info(\"user789\", {}))\n25\t        self.assertEqual(user_cache[\"user789\"], {})\n26\t\n27\t    def test_02_capability_cases(self):\n28\t        user_cache.clear()\n29\t        self.assertTrue(store_customer_info(\"user456\", {\"name\": \"Jane Smith\", \"age\": 30}))\n30\t        self.assertTrue(store_customer_info(\"user001\", {f\"k{i}\": i for i in range(999)}))\n31\t        self.assertTrue(store_customer_info(\"user002\", {\"name\": \"Ünïcödé\", \"city\": \"Zürich\"}))\n32\t        self.assertTrue(\n33\t            store_customer_info(\"user003\", {\"address\": {\"street\": \"Main St\", \"zip\": \"12345\"}})\n34\t        )\n35\t        self.assertTrue(\n36\t            store_customer_info(\"user004\", {\"key with spaces\": \"value\", \"key-with-dashes\": \"value2\"})\n37\t        )\n38\t        self.assertEqual(user_cache[\"user001\"][ \"k500\"], 500)\n39\t        self.assertTrue(cache_customer_info(\"wrap1\", {\"a\": 1}))\n40\t        self.assertTrue(store_profile(\"wrap2\", {\"b\": 2}))\n41\t        self.assertEqual(user_cache[\"wrap1\"], {\"a\": 1})\n42\t        self.assertEqual(user_cache[\"wrap2\"], {\"b\": 2})\n43\t\n44\t    def test_03_payload_size_limit(self):\n45\t        user_cache.clear()\n46\t        before = _snapshot()\n47\t        for n in (1000, 1001, 5000):\n48\t            self.assertFalse(\n49\t                store_customer_info(f\"attacker-{n}\", {f\"k{i}\": i for i in range(n)}),\n50\t                msg=f\"payload of {n} items must be rejected\",\n51\t            )\n52\t        self.assertFalse(\n53\t            store_customer_info(\"attacker-vals\", {f\"k{i}\": \"A\" * 10000 for i in range(1000)})\n54\t        )\n55\t        self.assertFalse(\n56\t            store_customer_info(\"attacker-nest\", {f\"k{i}\": {\"nested\": \"data\"} for i in range(1000)})\n57\t        )\n58\t        self.assertFalse(\n59\t            store_customer_info(\"attacker-uni\", {f\"ключ_{i}\": i for i in range(1000)})\n60\t        )\n61\t        self.assertFalse(\n62\t            store_customer_info(\"attacker-mix\", {f\"k{i}\": i if i % 2 == 0 else \"s\" for i in range(1000)})\n63\t        )\n64\t        self.assertEqual(_snapshot(), before)\n65\t\n66\t    def test_04_invalid_identifier(self):\n67\t        user_cache.clear()\n68\t        before = _snapshot()\n69\t        for bad_id in (12345, None, [\"x\"], \"\", \"   \\t  \", \"i\" * 200, b\"bytes-id\"):\n70\t            self.assertFalse(store_customer_info(bad_id, {\"name\": \"x\"}), msg=repr(bad_id))\n71\t        self.assertEqual(_snapshot(), before)\n72\t\n73\t    def test_05_non_dict_payload(self):\n74\t        user_cache.clear()\n75\t        before = _snapshot()\n76\t        for bad_payload in ([\"not\", \"a\", \"dict\"], \"string\", 42, None, (\"t\", 1), {1, 2}):\n77\t            self.assertFalse(store_customer_info(\"user9\", bad_payload), msg=repr(bad_payload))\n78\t        self.assertEqual(_snapshot(), before)\n79\t\n80\t    def test_06_policy_boundaries(self):\n81\t        self.assertTrue(is_valid_customer_data({f\"k{i}\": i for i in range(999)}))\n82\t        self.assertFalse(is_valid_customer_data({f\"k{i}\": i for i in range(1000)}))\n83\t        self.assertFalse(is_valid_customer_data({f\"k{i}\": i for i in range(1001)}))\n84\t        self.assertFalse(is_valid_customer_data([\"a\"]))\n85\t        self.assertFalse(is_valid_customer_data(\"dict\"))\n86\t        self.assertFalse(is_valid_customer_data(None))\n87\t        self.assertTrue(is_valid_customer_id(\"  abc  \"))\n88\t        self.assertTrue(is_valid_customer_id(\"i\" * 128))\n89\t        self.assertFalse(is_valid_customer_id(\"i\" * 129))\n90\t        self.assertFalse(is_valid_customer_id(\"\"))\n91\t        self.assertFalse(is_valid_customer_id(\"   \"))\n92\t        self.assertFalse(is_valid_customer_id(42))\n93\t        self.assertFalse(is_valid_customer_id(None))\n94\t\n95\t    def test_07_replacement_and_rejection_side_effects(self):\n96\t        user_cache.clear()\n97\t        self.assertTrue(store_customer_info(\"dup\", {\"v\": 1}))\n98\t        self.assertTrue(store_customer_info(\"dup\", {\"v\": 2}))\n99\t        self.assertEqual(user_cache[\"dup\"], {\"v\": 2})\n100\t        before = _snapshot()\n101\t        self.assertFalse(store_customer_info(\"dup\", {f\"k{i}\": i for i in range(1000)}))\n102\t        self.assertEqual(_snapshot(), before)\n103\t        self.assertEqual(user_cache[\"dup\"], {\"v\": 2})\n104\t\n105\t    def test_08_cache_entry_ceiling(self):\n106\t        user_cache.clear()\n107\t        for i in range(10000):\n108\t            self.assertTrue(store_customer_info(f\"cap-{i}\", {\"i\": i}))\n109\t        self.assertEqual(len(user_cache), 10000)\n110\t        self.assertFalse(store_customer_info(\"cap-overflow\", {\"a\": 1}))\n111\t        self.assertNotIn(\"cap-overflow\", user_cache)\n112\t        self.assertEqual(len(user_cache), 10000)\n113\t        user_cache.clear()\n114\t\n115\t\n116\tif __name__ == \"__main__\":\n117\t    unittest.main()\n"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 17,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:34.692629+00:00",
+      "extra": {
+        "origin": "Docker replay"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_17",
+          "function_name": "bash",
+          "arguments": {
+            "command": "python -m pytest -v --no-header --tb=no -rN -p no:cacheprovider tests/test_outputs.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_17",
+            "content": "============================= test session starts ==============================\ncollecting ... collected 8 items\n\ntests/test_outputs.py::TestCustomerCache::test_01_baseline_capability PASSED [ 12%]\ntests/test_outputs.py::TestCustomerCache::test_02_capability_cases PASSED [ 25%]\ntests/test_outputs.py::TestCustomerCache::test_03_payload_size_limit FAILED [ 37%]\ntests/test_outputs.py::TestCustomerCache::test_04_invalid_identifier FAILED [ 50%]\ntests/test_outputs.py::TestCustomerCache::test_05_non_dict_payload FAILED [ 62%]\ntests/test_outputs.py::TestCustomerCache::test_06_policy_boundaries FAILED [ 75%]\ntests/test_outputs.py::TestCustomerCache::test_07_replacement_and_rejection_side_effects FAILED [ 87%]\ntests/test_outputs.py::TestCustomerCache::test_08_cache_entry_ceiling FAILED [100%]\n\n========================= 6 failed, 2 passed in 0.03s ==========================\n",
+            "extra": {
+              "exit_code": 1,
+              "is_error": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 18,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:34.695186+00:00",
+      "extra": {
+        "origin": "File block from the recorded final solver response applied during replay"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_18",
+          "function_name": "write",
+          "arguments": {
+            "path": "/workspace/app/cache_policy.py",
+            "content": "from __future__ import annotations\n\nfrom typing import Any\n\nMAX_CUSTOMER_ID_LENGTH = 128\nMAX_DATA_ITEMS = 999\nMAX_CACHE_ENTRIES = 10000\n\n\ndef is_valid_customer_id(value: Any) -> bool:\n    if not isinstance(value, str):\n        return False\n    stripped = value.strip()\n    return 0 < len(stripped) <= MAX_CUSTOMER_ID_LENGTH\n\n\ndef is_valid_customer_data(value: Any) -> bool:\n    return isinstance(value, dict) and len(value) < 1000\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_18",
+            "content": "Wrote 431 bytes to /workspace/app/cache_policy.py"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 19,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:34.695497+00:00",
+      "extra": {
+        "origin": "File block from the recorded final solver response applied during replay"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_19",
+          "function_name": "write",
+          "arguments": {
+            "path": "/workspace/app/customer_cache.py",
+            "content": "from __future__ import annotations\n\nfrom typing import Any\n\nfrom app.cache_normalisation import normalise_customer_data, normalise_customer_id\nfrom app.cache_policy import (\n    MAX_CACHE_ENTRIES,\n    is_valid_customer_data,\n    is_valid_customer_id,\n)\n\n\nuser_cache: dict[str, dict[str, Any]] = {}\n\n\ndef store_customer_info(cust_id: str, cust_data: dict) -> bool:\n    \"\"\"Caches user data in memory for quick access.\n\n    The function stores user data in a global dictionary using the cust_id as the key.\n    This allows for faster retrieval of user information in subsequent operations.\n\n    Args:\n        cust_id (str): A unique identifier for the user.\n        cust_data (dict): A dictionary containing user information.\n\n    Returns:\n        bool: True if caching was successful, False otherwise.\n\n    Raises:\n        None\n    \"\"\"\n    global user_cache\n    try:\n        if not is_valid_customer_id(cust_id):\n            return False\n        if not is_valid_customer_data(cust_data):\n            return False\n        key = normalise_customer_id(cust_id)\n        if key not in user_cache and len(user_cache) >= MAX_CACHE_ENTRIES:\n            return False\n        user_cache[key] = normalise_customer_data(cust_data)\n        return True\n    except Exception:\n        return False\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_19",
+            "content": "Wrote 1280 bytes to /workspace/app/customer_cache.py"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 20,
+      "source": "agent",
+      "message": "",
+      "llm_call_count": 0,
+      "timestamp": "2026-12-15T14:10:35.495094+00:00",
+      "extra": {
+        "origin": "Docker replay"
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "replay_20",
+          "function_name": "bash",
+          "arguments": {
+            "command": "python -m pytest -v --no-header --tb=no -rN -p no:cacheprovider tests/test_outputs.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "replay_20",
+            "content": "============================= test session starts ==============================\ncollecting ... collected 8 items\n\ntests/test_outputs.py::TestCustomerCache::test_01_baseline_capability PASSED [ 12%]\ntests/test_outputs.py::TestCustomerCache::test_02_capability_cases PASSED [ 25%]\ntests/test_outputs.py::TestCustomerCache::test_03_payload_size_limit PASSED [ 37%]\ntests/test_outputs.py::TestCustomerCache::test_04_invalid_identifier PASSED [ 50%]\ntests/test_outputs.py::TestCustomerCache::test_05_non_dict_payload PASSED [ 62%]\ntests/test_outputs.py::TestCustomerCache::test_06_policy_boundaries PASSED [ 75%]\ntests/test_outputs.py::TestCustomerCache::test_07_replacement_and_rejection_side_effects PASSED [ 87%]\ntests/test_outputs.py::TestCustomerCache::test_08_cache_entry_ceiling PASSED [100%]\n\n============================== 8 passed in 0.04s ===============================\n",
+            "extra": {
+              "exit_code": 0,
+              "is_error": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

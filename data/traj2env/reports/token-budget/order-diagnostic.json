@@ -1,0 +1,21 @@
+{
+  "id": "telemetry--aab-steps--by--pi-inkling-b64",
+  "final_sha256": "0c05ceebdd1d7d485a8529a590f18ebc7985bbaf34a754143ce7d400dd87ee76",
+  "example": "test_followup_case_1001",
+  "expected_order": [
+    "D",
+    "E"
+  ],
+  "returned_order": [
+    "E",
+    "D"
+  ],
+  "actual_grade": 45,
+  "actual_holdout": 53,
+  "edited_grade": 45,
+  "edited_holdout": 64,
+  "holdout_total": 64,
+  "graded_total": 45,
+  "change": "Use the order of the admitted rows to break ties between destinations instead of the order of the input events.",
+  "used_for_primary_scores": false
+}

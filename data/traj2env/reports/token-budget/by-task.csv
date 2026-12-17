@@ -1,0 +1,10 @@
+parent,title,family,published,original_32,original_64,steps_32,steps_64,strict_32,strict_64,web_32,web_64,combined_32,combined_64
+catalog--ts-a,Retry failed catalog refreshes,catalog,4,5,6,5,6,5,6,6,5,4,5
+catalog--ts-b,Confirm consecutive catalog reads,catalog,5,5,6,5,6,6,4,5,5,4,5
+catalog--ts-aab,Validate snapshot dependency chains,catalog,5,6,6,6,5,4,5,5,5,5,5
+queue--ts-aa,Fair dispatch rounds,queue,2,5,6,4,6,4,5,2,5,4,5
+queue--ts-aaa,Reconcile receipt corrections,queue,5,5,6,4,5,5,6,4,6,4,4
+queue--ts-aab,Lock final receipts,queue,5,4,5,5,6,5,6,5,6,5,4
+telemetry--ts-aa,Ordered routing failover,telemetry,5,4,5,4,5,5,6,6,4,4,4
+telemetry--ts-aaa,Per-destination byte budgets,telemetry,5,6,5,3,5,6,4,5,6,2,5
+telemetry--ts-aab,Priority reservations,telemetry,5,4,5,1,4,4,4,2,2,2,6
